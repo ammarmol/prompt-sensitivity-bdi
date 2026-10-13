@@ -1,0 +1,33 @@
+# BDI-II scoring consistency experiment. Model and sampling configuration
+
+models:
+  Qwen3.5-2B:
+    path: Qwen/Qwen3.5-2B
+    gpu_memory_utilization: 0.90
+    tensor_parallel_size: 1
+    max_model_len: 4096
+
+  Qwen3.5-9B:
+    path: Qwen/Qwen3.5-9B
+    gpu_memory_utilization: 0.90
+    tensor_parallel_size: 1
+    max_model_len: 4096
+
+  Qwen3.5-27B:
+    path: Qwen/Qwen3.5-27B
+    gpu_memory_utilization: 0.90
+    tensor_parallel_size: 4
+    max_model_len: 4096
+
+sampling:
+  temperature: 0.7
+  n_samples: 3          # Número de pasadas estocásticas por prompt
+  max_tokens: 1024       # Ajustado: suficiente para el JSON de 21 síntomas
+
+paths:
+  conversations: data/conversations/interactions_run1.json
+  ground_truth: data/ground_truth/patients_data.jsonl
+  symptoms_list: data/ground_truth/bdi_symptoms_list.json
+  symptom_mappings: data/ground_truth/symptom_mappings.json
+  results_dir: results/qwen_t07   # Directorio limpio para evitar mezclar con datos a T=0
+  error_log: results/qwen_t07/errors.log

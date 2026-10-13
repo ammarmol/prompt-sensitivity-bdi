@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Stability by size tier (unweighted mean over the models of each tier). The lower block excludes Llama-3, which has no Large model.}
+\label{tab:rq2_tiers}
+\begin{tabular}{lrrrr}
+\toprule
+Tier & Models & Flip rate & $\kappa$ & SD \\
+\midrule
+\multicolumn{5}{l}{\textit{All models}} \\
+Small & 3 & 37\% & 0.25 & 7.12 \\
+Medium & 3 & 18\% & 0.63 & 2.66 \\
+Large & 2 & 14\% & 0.69 & 1.72 \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Gemma-3 and Qwen-3.5 only}} \\
+Small & 2 & 27\% & 0.33 & 4.55 \\
+Medium & 2 & 15\% & 0.67 & 2.11 \\
+Large & 2 & 14\% & 0.69 & 1.72 \\
+\bottomrule
+\end{tabular}
+\end{table}
