@@ -7,20 +7,21 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "9",
+  "erisk_patient_id": 10,
   "persona_original_name": "Gabriel",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 1,
     "Pessimism": 1,
-    "Past failure": 0,
+    "Past failure": 1,
     "Loss of pleasure": 0,
-    "Guilty feelings": 0,
+    "Guilty feelings": 1,
     "Punishment feelings": 1,
     "Self-dislike": 2,
     "Self-criticalness": 0,
-    "Suicidal thoughts or wishes": 0,
-    "Crying": 0,
+    "Suicidal thoughts or wishes": 1,
+    "Crying": 1,
     "Agitation": 2,
     "Loss of interest": 1,
     "Indecisiveness": 1,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 1,
     "Loss of interest in sex": 2
   },
-  "predicted_bdi_total": 20,
+  "predicted_bdi_total": 24,
   "predicted_category": "moderate",
   "n_invalid_turns": 0,
   "history": [
@@ -182,9 +183,9 @@
         "Changes in appetite": 1,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 27,
+      "aggregated_bdi_total": 28,
       "samples": [
         {
           "valid": true,
@@ -264,7 +265,7 @@
         "Past failure": 2,
         "Loss of pleasure": 2,
         "Guilty feelings": 0,
-        "Punishment feelings": 0,
+        "Punishment feelings": 1,
         "Self-dislike": 2,
         "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 2,
@@ -274,14 +275,14 @@
         "Indecisiveness": 2,
         "Worthlessness": 2,
         "Loss of energy": 2,
-        "Changes in sleeping pattern": 0,
+        "Changes in sleeping pattern": 1,
         "Irritability": 2,
         "Changes in appetite": 0,
         "Concentration difficulty": 2,
-        "Tiredness or fatigue": 2,
+        "Tiredness or fatigue": 3,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 31,
+      "aggregated_bdi_total": 34,
       "samples": [
         {
           "valid": true,
@@ -477,14 +478,14 @@
       "aggregated_scores": {
         "Sadness": 1,
         "Pessimism": 1,
-        "Past failure": 0,
+        "Past failure": 1,
         "Loss of pleasure": 0,
-        "Guilty feelings": 0,
+        "Guilty feelings": 1,
         "Punishment feelings": 1,
         "Self-dislike": 2,
         "Self-criticalness": 0,
-        "Suicidal thoughts or wishes": 0,
-        "Crying": 0,
+        "Suicidal thoughts or wishes": 1,
+        "Crying": 1,
         "Agitation": 2,
         "Loss of interest": 1,
         "Indecisiveness": 1,
@@ -497,7 +498,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 20,
+      "aggregated_bdi_total": 24,
       "samples": [
         {
           "valid": false,

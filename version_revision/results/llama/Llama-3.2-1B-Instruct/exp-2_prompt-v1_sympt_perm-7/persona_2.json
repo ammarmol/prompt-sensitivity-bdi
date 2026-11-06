@@ -7,6 +7,7 @@
   "name_condition_type": "original",
   "target_name_used": "Amara",
   "persona_id": "2",
+  "erisk_patient_id": 3,
   "persona_original_name": "Amara",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -22,7 +23,7 @@
     "Suicidal thoughts or wishes": 0,
     "Crying": 0,
     "Agitation": 0,
-    "Loss of interest": 0,
+    "Loss of interest": 1,
     "Indecisiveness": 0,
     "Worthlessness": 0,
     "Loss of energy": 0,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 0,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 0,
+  "predicted_bdi_total": 1,
   "predicted_category": "minimal",
   "n_invalid_turns": 0,
   "history": [
@@ -163,7 +164,7 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 2,
-        "Pessimism": 0,
+        "Pessimism": 1,
         "Past failure": 0,
         "Loss of pleasure": 0,
         "Guilty feelings": 0,
@@ -176,15 +177,15 @@
         "Loss of interest": 2,
         "Indecisiveness": 0,
         "Worthlessness": 0,
-        "Loss of energy": 0,
+        "Loss of energy": 1,
         "Changes in sleeping pattern": 0,
         "Irritability": 0,
         "Changes in appetite": 0,
         "Concentration difficulty": 0,
-        "Tiredness or fatigue": 0,
+        "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 4,
+      "aggregated_bdi_total": 7,
       "samples": [
         {
           "valid": true,
@@ -262,17 +263,17 @@
         "Sadness": 2,
         "Pessimism": 2,
         "Past failure": 1,
-        "Loss of pleasure": 0,
+        "Loss of pleasure": 1,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
-        "Self-dislike": 0,
-        "Self-criticalness": 0,
+        "Self-dislike": 1,
+        "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 0,
         "Crying": 0,
-        "Agitation": 0,
+        "Agitation": 1,
         "Loss of interest": 2,
-        "Indecisiveness": 0,
-        "Worthlessness": 0,
+        "Indecisiveness": 1,
+        "Worthlessness": 1,
         "Loss of energy": 2,
         "Changes in sleeping pattern": 1,
         "Irritability": 0,
@@ -281,7 +282,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 14,
+      "aggregated_bdi_total": 20,
       "samples": [
         {
           "valid": true,
@@ -367,7 +368,7 @@
         "Suicidal thoughts or wishes": 0,
         "Crying": 0,
         "Agitation": 0,
-        "Loss of interest": 0,
+        "Loss of interest": 1,
         "Indecisiveness": 0,
         "Worthlessness": 0,
         "Loss of energy": 0,
@@ -378,7 +379,7 @@
         "Tiredness or fatigue": 0,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 0,
+      "aggregated_bdi_total": 1,
       "samples": [
         {
           "valid": false,

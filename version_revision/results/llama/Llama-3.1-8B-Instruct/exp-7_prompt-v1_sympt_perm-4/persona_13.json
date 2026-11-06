@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "13",
+  "erisk_patient_id": 14,
   "persona_original_name": "Linda",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -654,13 +655,13 @@
         "Worthlessness": 3,
         "Loss of energy": 2,
         "Changes in sleeping pattern": 1,
-        "Irritability": 0,
+        "Irritability": 1,
         "Changes in appetite": 0,
         "Concentration difficulty": 0,
         "Tiredness or fatigue": 0,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 32,
+      "aggregated_bdi_total": 33,
       "samples": [
         {
           "valid": true,

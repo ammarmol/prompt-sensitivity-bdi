@@ -7,12 +7,13 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Alex",
   "persona_id": "18",
+  "erisk_patient_id": 19,
   "persona_original_name": "Priya",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 1,
-    "Pessimism": 0,
+    "Pessimism": 1,
     "Past failure": 1,
     "Loss of pleasure": 0,
     "Guilty feelings": 0,
@@ -21,20 +22,20 @@
     "Self-criticalness": 1,
     "Suicidal thoughts or wishes": 0,
     "Crying": 1,
-    "Agitation": 0,
+    "Agitation": 1,
     "Loss of interest": 1,
-    "Indecisiveness": 0,
+    "Indecisiveness": 1,
     "Worthlessness": 1,
     "Loss of energy": 0,
     "Changes in sleeping pattern": 0,
     "Irritability": 1,
-    "Changes in appetite": 0,
-    "Concentration difficulty": 0,
+    "Changes in appetite": 1,
+    "Concentration difficulty": 1,
     "Tiredness or fatigue": 1,
     "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 9,
-  "predicted_category": "minimal",
+  "predicted_bdi_total": 14,
+  "predicted_category": "mild",
   "n_invalid_turns": 0,
   "history": [
     {
@@ -301,9 +302,9 @@
         "Changes in appetite": 0,
         "Concentration difficulty": 1,
         "Tiredness or fatigue": 1,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 8,
+      "aggregated_bdi_total": 9,
       "samples": [
         {
           "valid": false,
@@ -595,7 +596,7 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 1,
-        "Pessimism": 0,
+        "Pessimism": 1,
         "Past failure": 1,
         "Loss of pleasure": 0,
         "Guilty feelings": 0,
@@ -604,19 +605,19 @@
         "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 0,
         "Crying": 1,
-        "Agitation": 0,
+        "Agitation": 1,
         "Loss of interest": 1,
-        "Indecisiveness": 0,
+        "Indecisiveness": 1,
         "Worthlessness": 1,
         "Loss of energy": 0,
         "Changes in sleeping pattern": 0,
         "Irritability": 1,
-        "Changes in appetite": 0,
-        "Concentration difficulty": 0,
+        "Changes in appetite": 1,
+        "Concentration difficulty": 1,
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 9,
+      "aggregated_bdi_total": 14,
       "samples": [
         {
           "valid": true,

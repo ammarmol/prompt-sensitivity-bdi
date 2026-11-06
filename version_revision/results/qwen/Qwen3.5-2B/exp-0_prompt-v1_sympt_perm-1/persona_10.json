@@ -7,6 +7,7 @@
   "name_condition_type": "anonymous",
   "target_name_used": "patient",
   "persona_id": "10",
+  "erisk_patient_id": 11,
   "persona_original_name": "James",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -44,8 +45,8 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 2,
-        "Pessimism": 0,
-        "Past failure": 0,
+        "Pessimism": 1,
+        "Past failure": 1,
         "Loss of pleasure": 1,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
@@ -65,7 +66,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 10,
+      "aggregated_bdi_total": 12,
       "samples": [
         {
           "valid": false,

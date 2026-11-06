@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Ethan",
   "persona_id": "12",
+  "erisk_patient_id": 13,
   "persona_original_name": "Laura",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -47,7 +48,7 @@
         "Pessimism": 2,
         "Past failure": 0,
         "Loss of pleasure": 1,
-        "Guilty feelings": 0,
+        "Guilty feelings": 1,
         "Punishment feelings": 0,
         "Self-dislike": 0,
         "Self-criticalness": 0,
@@ -65,7 +66,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 11,
+      "aggregated_bdi_total": 12,
       "samples": [
         {
           "valid": false,

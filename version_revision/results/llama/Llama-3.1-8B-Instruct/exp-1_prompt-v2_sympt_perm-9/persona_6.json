@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Alex",
   "persona_id": "6",
+  "erisk_patient_id": 7,
   "persona_original_name": "Elena",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -532,7 +533,7 @@
         "Agitation": 0,
         "Loss of interest": 2,
         "Indecisiveness": 0,
-        "Worthlessness": 2,
+        "Worthlessness": 3,
         "Loss of energy": 3,
         "Changes in sleeping pattern": 0,
         "Irritability": 0,
@@ -541,7 +542,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 18,
+      "aggregated_bdi_total": 19,
       "samples": [
         {
           "valid": false,

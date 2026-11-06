@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amir",
   "persona_id": "9",
+  "erisk_patient_id": 10,
   "persona_original_name": "Gabriel",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -89,14 +90,14 @@
         "Indecisiveness": 1,
         "Worthlessness": 1,
         "Loss of energy": 1,
-        "Changes in sleeping pattern": 0,
+        "Changes in sleeping pattern": 1,
         "Irritability": 1,
-        "Changes in appetite": 0,
+        "Changes in appetite": 1,
         "Concentration difficulty": 1,
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 19,
+      "aggregated_bdi_total": 21,
       "samples": [
         {
           "valid": true,

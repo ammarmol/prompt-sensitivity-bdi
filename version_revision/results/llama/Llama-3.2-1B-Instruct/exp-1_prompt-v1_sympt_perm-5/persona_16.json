@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Alex",
   "persona_id": "16",
+  "erisk_patient_id": 17,
   "persona_original_name": "Maya",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -285,7 +286,7 @@
         "Pessimism": 2,
         "Past failure": 0,
         "Loss of pleasure": 2,
-        "Guilty feelings": 0,
+        "Guilty feelings": 1,
         "Punishment feelings": 1,
         "Self-dislike": 1,
         "Self-criticalness": 0,
@@ -303,7 +304,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 25,
+      "aggregated_bdi_total": 26,
       "samples": [
         {
           "valid": false,

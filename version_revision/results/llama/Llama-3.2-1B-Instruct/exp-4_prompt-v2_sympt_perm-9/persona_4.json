@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "4",
+  "erisk_patient_id": 5,
   "persona_original_name": "Carlos",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -20,10 +21,10 @@
     "Self-dislike": 2,
     "Self-criticalness": 2,
     "Suicidal thoughts or wishes": 0,
-    "Crying": 2,
+    "Crying": 3,
     "Agitation": 0,
     "Loss of interest": 1,
-    "Indecisiveness": 0,
+    "Indecisiveness": 1,
     "Worthlessness": 0,
     "Loss of energy": 2,
     "Changes in sleeping pattern": 2,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 2
   },
-  "predicted_bdi_total": 27,
+  "predicted_bdi_total": 29,
   "predicted_category": "moderate",
   "n_invalid_turns": 1,
   "history": [
@@ -74,12 +75,12 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
+        "Sadness": 3,
         "Pessimism": 3,
         "Past failure": 2,
         "Loss of pleasure": 2,
-        "Guilty feelings": 0,
-        "Punishment feelings": 0,
+        "Guilty feelings": 1,
+        "Punishment feelings": 1,
         "Self-dislike": 2,
         "Self-criticalness": 2,
         "Suicidal thoughts or wishes": 2,
@@ -89,14 +90,14 @@
         "Indecisiveness": 1,
         "Worthlessness": 2,
         "Loss of energy": 2,
-        "Changes in sleeping pattern": 0,
+        "Changes in sleeping pattern": 1,
         "Irritability": 2,
-        "Changes in appetite": 0,
+        "Changes in appetite": 1,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 33,
+      "aggregated_bdi_total": 38,
       "samples": [
         {
           "valid": false,
@@ -367,7 +368,7 @@
       "aggregated_scores": {
         "Sadness": 2,
         "Pessimism": 3,
-        "Past failure": 2,
+        "Past failure": 3,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
         "Punishment feelings": 2,
@@ -377,9 +378,9 @@
         "Crying": 1,
         "Agitation": 1,
         "Loss of interest": 2,
-        "Indecisiveness": 0,
-        "Worthlessness": 0,
-        "Loss of energy": 2,
+        "Indecisiveness": 1,
+        "Worthlessness": 1,
+        "Loss of energy": 3,
         "Changes in sleeping pattern": 2,
         "Irritability": 2,
         "Changes in appetite": 2,
@@ -387,7 +388,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 33,
+      "aggregated_bdi_total": 37,
       "samples": [
         {
           "valid": true,
@@ -471,10 +472,10 @@
         "Self-dislike": 2,
         "Self-criticalness": 2,
         "Suicidal thoughts or wishes": 0,
-        "Crying": 2,
+        "Crying": 3,
         "Agitation": 0,
         "Loss of interest": 1,
-        "Indecisiveness": 0,
+        "Indecisiveness": 1,
         "Worthlessness": 0,
         "Loss of energy": 2,
         "Changes in sleeping pattern": 2,
@@ -484,7 +485,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 27,
+      "aggregated_bdi_total": 29,
       "samples": [
         {
           "valid": false,

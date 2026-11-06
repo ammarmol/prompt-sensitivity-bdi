@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Ethan",
   "persona_id": "2",
+  "erisk_patient_id": 3,
   "persona_original_name": "Amara",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -14,7 +15,7 @@
     "Sadness": 1,
     "Pessimism": 0,
     "Past failure": 0,
-    "Loss of pleasure": 0,
+    "Loss of pleasure": 1,
     "Guilty feelings": 0,
     "Punishment feelings": 0,
     "Self-dislike": 0,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 1,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 4,
+  "predicted_bdi_total": 5,
   "predicted_category": "minimal",
   "n_invalid_turns": 0,
   "history": [
@@ -403,7 +404,7 @@
         "Sadness": 1,
         "Pessimism": 0,
         "Past failure": 0,
-        "Loss of pleasure": 0,
+        "Loss of pleasure": 1,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
         "Self-dislike": 0,
@@ -422,7 +423,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 4,
+      "aggregated_bdi_total": 5,
       "samples": [
         {
           "valid": false,

@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amara",
   "persona_id": "4",
+  "erisk_patient_id": 5,
   "persona_original_name": "Carlos",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -147,13 +148,13 @@
         "Guilty feelings": 1,
         "Punishment feelings": 1,
         "Self-dislike": 2,
-        "Self-criticalness": 2,
+        "Self-criticalness": 3,
         "Suicidal thoughts or wishes": 0,
         "Crying": 1,
         "Agitation": 1,
         "Loss of interest": 2,
         "Indecisiveness": 1,
-        "Worthlessness": 2,
+        "Worthlessness": 3,
         "Loss of energy": 1,
         "Changes in sleeping pattern": 1,
         "Irritability": 2,
@@ -162,7 +163,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 29,
+      "aggregated_bdi_total": 31,
       "samples": [
         {
           "valid": true,

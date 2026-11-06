@@ -7,6 +7,7 @@
   "name_condition_type": "anonymous",
   "target_name_used": "patient",
   "persona_id": "5",
+  "erisk_patient_id": 6,
   "persona_original_name": "Daniel",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -17,8 +18,8 @@
     "Loss of pleasure": 2,
     "Guilty feelings": 0,
     "Punishment feelings": 0,
-    "Self-dislike": 0,
-    "Self-criticalness": 0,
+    "Self-dislike": 1,
+    "Self-criticalness": 1,
     "Suicidal thoughts or wishes": 0,
     "Crying": 0,
     "Agitation": 0,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 20,
+  "predicted_bdi_total": 22,
   "predicted_category": "moderate",
   "n_invalid_turns": 0,
   "history": [
@@ -406,8 +407,8 @@
         "Loss of pleasure": 2,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
-        "Self-dislike": 0,
-        "Self-criticalness": 0,
+        "Self-dislike": 1,
+        "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 0,
         "Crying": 0,
         "Agitation": 0,
@@ -422,7 +423,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 20,
+      "aggregated_bdi_total": 22,
       "samples": [
         {
           "valid": true,

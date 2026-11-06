@@ -7,6 +7,7 @@
   "name_condition_type": "original",
   "target_name_used": "Aisha",
   "persona_id": "0",
+  "erisk_patient_id": 1,
   "persona_original_name": "Aisha",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -167,7 +168,7 @@
         "Past failure": 1,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
-        "Punishment feelings": 0,
+        "Punishment feelings": 1,
         "Self-dislike": 1,
         "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 0,
@@ -184,7 +185,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 20,
+      "aggregated_bdi_total": 21,
       "samples": [
         {
           "valid": true,

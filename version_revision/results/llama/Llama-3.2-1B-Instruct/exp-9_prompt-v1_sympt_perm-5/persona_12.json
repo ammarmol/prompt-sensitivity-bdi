@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Ethan",
   "persona_id": "12",
+  "erisk_patient_id": 13,
   "persona_original_name": "Laura",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -162,7 +163,7 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
+        "Sadness": 3,
         "Pessimism": 2,
         "Past failure": 1,
         "Loss of pleasure": 1,
@@ -181,10 +182,10 @@
         "Irritability": 2,
         "Changes in appetite": 1,
         "Concentration difficulty": 2,
-        "Tiredness or fatigue": 2,
+        "Tiredness or fatigue": 3,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 36,
+      "aggregated_bdi_total": 38,
       "samples": [
         {
           "valid": true,

@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Ethan",
   "persona_id": "16",
+  "erisk_patient_id": 17,
   "persona_original_name": "Maya",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -162,7 +163,7 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 0,
+        "Sadness": 1,
         "Pessimism": 0,
         "Past failure": 0,
         "Loss of pleasure": 1,
@@ -173,18 +174,18 @@
         "Suicidal thoughts or wishes": 0,
         "Crying": 0,
         "Agitation": 0,
-        "Loss of interest": 0,
+        "Loss of interest": 1,
         "Indecisiveness": 0,
         "Worthlessness": 0,
         "Loss of energy": 1,
         "Changes in sleeping pattern": 0,
-        "Irritability": 0,
+        "Irritability": 1,
         "Changes in appetite": 0,
         "Concentration difficulty": 1,
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 4,
+      "aggregated_bdi_total": 7,
       "samples": [
         {
           "valid": true,

@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amara",
   "persona_id": "8",
+  "erisk_patient_id": 9,
   "persona_original_name": "Ethan",
   "final_valid": true,
   "n_valid_samples": 1,
@@ -181,10 +182,10 @@
         "Irritability": 1,
         "Changes in appetite": 0,
         "Concentration difficulty": 1,
-        "Tiredness or fatigue": 0,
+        "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 20,
+      "aggregated_bdi_total": 21,
       "samples": [
         {
           "valid": false,

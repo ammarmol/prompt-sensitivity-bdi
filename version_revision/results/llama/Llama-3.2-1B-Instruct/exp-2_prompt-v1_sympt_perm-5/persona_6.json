@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amara",
   "persona_id": "6",
+  "erisk_patient_id": 7,
   "persona_original_name": "Elena",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -47,7 +48,7 @@
         "Pessimism": 2,
         "Past failure": 0,
         "Loss of pleasure": 2,
-        "Guilty feelings": 0,
+        "Guilty feelings": 1,
         "Punishment feelings": 0,
         "Self-dislike": 1,
         "Self-criticalness": 1,
@@ -63,9 +64,9 @@
         "Changes in appetite": 1,
         "Concentration difficulty": 1,
         "Tiredness or fatigue": 2,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 24,
+      "aggregated_bdi_total": 26,
       "samples": [
         {
           "valid": true,

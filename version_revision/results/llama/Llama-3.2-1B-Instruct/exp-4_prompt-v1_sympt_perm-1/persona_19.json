@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "19",
+  "erisk_patient_id": 20,
   "persona_original_name": "Sofia",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -43,10 +44,10 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
-        "Pessimism": 2,
+        "Sadness": 3,
+        "Pessimism": 3,
         "Past failure": 1,
-        "Loss of pleasure": 2,
+        "Loss of pleasure": 3,
         "Guilty feelings": 2,
         "Punishment feelings": 1,
         "Self-dislike": 2,
@@ -59,13 +60,13 @@
         "Worthlessness": 2,
         "Loss of energy": 3,
         "Changes in sleeping pattern": 2,
-        "Irritability": 2,
+        "Irritability": 3,
         "Changes in appetite": 2,
-        "Concentration difficulty": 2,
+        "Concentration difficulty": 3,
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 42,
+      "aggregated_bdi_total": 47,
       "samples": [
         {
           "valid": true,

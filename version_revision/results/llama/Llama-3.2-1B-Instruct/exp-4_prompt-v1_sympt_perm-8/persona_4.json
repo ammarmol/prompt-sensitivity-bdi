@@ -7,12 +7,13 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "4",
+  "erisk_patient_id": 5,
   "persona_original_name": "Carlos",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
-    "Sadness": 2,
-    "Pessimism": 2,
+    "Sadness": 3,
+    "Pessimism": 3,
     "Past failure": 0,
     "Loss of pleasure": 1,
     "Guilty feelings": 1,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 22,
+  "predicted_bdi_total": 24,
   "predicted_category": "moderate",
   "n_invalid_turns": 0,
   "history": [
@@ -594,8 +595,8 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
-        "Pessimism": 2,
+        "Sadness": 3,
+        "Pessimism": 3,
         "Past failure": 0,
         "Loss of pleasure": 1,
         "Guilty feelings": 1,
@@ -616,7 +617,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 22,
+      "aggregated_bdi_total": 24,
       "samples": [
         {
           "valid": false,

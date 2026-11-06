@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "18",
+  "erisk_patient_id": 19,
   "persona_original_name": "Priya",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -163,7 +164,7 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 0,
-        "Pessimism": 0,
+        "Pessimism": 1,
         "Past failure": 0,
         "Loss of pleasure": 1,
         "Guilty feelings": 0,
@@ -184,7 +185,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 6,
+      "aggregated_bdi_total": 7,
       "samples": [
         {
           "valid": true,

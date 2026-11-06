@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Daniel",
   "persona_id": "10",
+  "erisk_patient_id": 11,
   "persona_original_name": "James",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -19,10 +20,10 @@
     "Punishment feelings": 1,
     "Self-dislike": 2,
     "Self-criticalness": 1,
-    "Suicidal thoughts or wishes": 0,
+    "Suicidal thoughts or wishes": 1,
     "Crying": 1,
     "Agitation": 1,
-    "Loss of interest": 2,
+    "Loss of interest": 3,
     "Indecisiveness": 1,
     "Worthlessness": 2,
     "Loss of energy": 2,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 27,
+  "predicted_bdi_total": 29,
   "predicted_category": "moderate",
   "n_invalid_turns": 0,
   "history": [
@@ -527,10 +528,10 @@
         "Punishment feelings": 1,
         "Self-dislike": 2,
         "Self-criticalness": 1,
-        "Suicidal thoughts or wishes": 0,
+        "Suicidal thoughts or wishes": 1,
         "Crying": 1,
         "Agitation": 1,
-        "Loss of interest": 2,
+        "Loss of interest": 3,
         "Indecisiveness": 1,
         "Worthlessness": 2,
         "Loss of energy": 2,
@@ -541,7 +542,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 27,
+      "aggregated_bdi_total": 29,
       "samples": [
         {
           "valid": false,

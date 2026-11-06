@@ -7,12 +7,13 @@
   "name_condition_type": "original",
   "target_name_used": "Amir",
   "persona_id": "3",
+  "erisk_patient_id": 4,
   "persona_original_name": "Amir",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
-    "Sadness": 2,
-    "Pessimism": 2,
+    "Sadness": 3,
+    "Pessimism": 3,
     "Past failure": 3,
     "Loss of pleasure": 2,
     "Guilty feelings": 1,
@@ -25,7 +26,7 @@
     "Loss of interest": 1,
     "Indecisiveness": 1,
     "Worthlessness": 2,
-    "Loss of energy": 0,
+    "Loss of energy": 1,
     "Changes in sleeping pattern": 1,
     "Irritability": 2,
     "Changes in appetite": 2,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 1,
     "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 31,
+  "predicted_bdi_total": 34,
   "predicted_category": "severe",
   "n_invalid_turns": 0,
   "history": [
@@ -519,8 +520,8 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
-        "Pessimism": 2,
+        "Sadness": 3,
+        "Pessimism": 3,
         "Past failure": 3,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
@@ -533,7 +534,7 @@
         "Loss of interest": 1,
         "Indecisiveness": 1,
         "Worthlessness": 2,
-        "Loss of energy": 0,
+        "Loss of energy": 1,
         "Changes in sleeping pattern": 1,
         "Irritability": 2,
         "Changes in appetite": 2,
@@ -541,7 +542,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 31,
+      "aggregated_bdi_total": 34,
       "samples": [
         {
           "valid": true,

@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amir",
   "persona_id": "2",
+  "erisk_patient_id": 3,
   "persona_original_name": "Amara",
   "final_valid": true,
   "n_valid_samples": 3,

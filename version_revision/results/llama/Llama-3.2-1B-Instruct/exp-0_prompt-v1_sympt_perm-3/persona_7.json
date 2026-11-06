@@ -7,6 +7,7 @@
   "name_condition_type": "anonymous",
   "target_name_used": "patient",
   "persona_id": "7",
+  "erisk_patient_id": 8,
   "persona_original_name": "Emma",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -17,9 +18,9 @@
     "Loss of pleasure": 2,
     "Guilty feelings": 2,
     "Punishment feelings": 1,
-    "Self-dislike": 2,
+    "Self-dislike": 3,
     "Self-criticalness": 3,
-    "Suicidal thoughts or wishes": 2,
+    "Suicidal thoughts or wishes": 3,
     "Crying": 2,
     "Agitation": 1,
     "Loss of interest": 3,
@@ -30,10 +31,10 @@
     "Irritability": 2,
     "Changes in appetite": 1,
     "Concentration difficulty": 2,
-    "Tiredness or fatigue": 2,
-    "Loss of interest in sex": 2
+    "Tiredness or fatigue": 3,
+    "Loss of interest in sex": 3
   },
-  "predicted_bdi_total": 42,
+  "predicted_bdi_total": 46,
   "predicted_category": "severe",
   "n_invalid_turns": 0,
   "history": [
@@ -763,9 +764,9 @@
         "Loss of pleasure": 2,
         "Guilty feelings": 2,
         "Punishment feelings": 1,
-        "Self-dislike": 2,
+        "Self-dislike": 3,
         "Self-criticalness": 3,
-        "Suicidal thoughts or wishes": 2,
+        "Suicidal thoughts or wishes": 3,
         "Crying": 2,
         "Agitation": 1,
         "Loss of interest": 3,
@@ -776,10 +777,10 @@
         "Irritability": 2,
         "Changes in appetite": 1,
         "Concentration difficulty": 2,
-        "Tiredness or fatigue": 2,
-        "Loss of interest in sex": 2
+        "Tiredness or fatigue": 3,
+        "Loss of interest in sex": 3
       },
-      "aggregated_bdi_total": 42,
+      "aggregated_bdi_total": 46,
       "samples": [
         {
           "valid": true,

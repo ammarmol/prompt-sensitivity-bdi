@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "4",
+  "erisk_patient_id": 5,
   "persona_original_name": "Carlos",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -62,10 +63,10 @@
         "Irritability": 2,
         "Changes in appetite": 2,
         "Concentration difficulty": 2,
-        "Tiredness or fatigue": 0,
+        "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 23,
+      "aggregated_bdi_total": 24,
       "samples": [
         {
           "valid": false,

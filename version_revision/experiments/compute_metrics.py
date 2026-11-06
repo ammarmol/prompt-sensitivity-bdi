@@ -1,3 +1,7 @@
+"""Consistency, accuracy and aggregation metrics of the BDI-II scoring experiment.
+
+Reads the per-variant results and writes results/summary_metrics.json.
+"""
 from __future__ import annotations
 
 import argparse
@@ -1248,6 +1252,7 @@ def main():
         all_summary = apply_fdr_correction(all_summary, alpha=args.fdr_alpha)
     all_summary["_meta"] = {
         "cuts": list(CUTS), "n_conditions": N_CONDITIONS, "n_personas": n_personas,
+        "persona_id_rule": "persona keys are the LLM index of the transcripts; eRisk patient_id = persona_id + 1",
         "flip_threshold": args.flip_threshold, "fdr_alpha": args.fdr_alpha, "supplementary": sup,
         "averaging": {"n_draws": args.n_draws, "seed": args.seed, "ns": list(AVG_NS)},
         "n_boot": args.n_boot, "gold_available": bool(gold), "symptom_orders_available": has_orders,

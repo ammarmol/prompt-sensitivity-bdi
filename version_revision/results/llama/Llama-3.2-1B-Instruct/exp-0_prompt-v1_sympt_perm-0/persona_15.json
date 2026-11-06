@@ -7,6 +7,7 @@
   "name_condition_type": "anonymous",
   "target_name_used": "patient",
   "persona_id": "15",
+  "erisk_patient_id": 16,
   "persona_original_name": "Maria",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -285,25 +286,25 @@
         "Pessimism": 2,
         "Past failure": 2,
         "Loss of pleasure": 1,
-        "Guilty feelings": 0,
-        "Punishment feelings": 0,
+        "Guilty feelings": 1,
+        "Punishment feelings": 1,
         "Self-dislike": 1,
         "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 2,
         "Crying": 1,
-        "Agitation": 0,
+        "Agitation": 1,
         "Loss of interest": 1,
         "Indecisiveness": 1,
-        "Worthlessness": 0,
+        "Worthlessness": 1,
         "Loss of energy": 2,
-        "Changes in sleeping pattern": 0,
-        "Irritability": 0,
-        "Changes in appetite": 0,
+        "Changes in sleeping pattern": 1,
+        "Irritability": 1,
+        "Changes in appetite": 1,
         "Concentration difficulty": 1,
         "Tiredness or fatigue": 1,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 18,
+      "aggregated_bdi_total": 26,
       "samples": [
         {
           "valid": false,
@@ -624,8 +625,8 @@
         "Punishment feelings": 0,
         "Self-dislike": 0,
         "Self-criticalness": 0,
-        "Suicidal thoughts or wishes": 0,
-        "Crying": 0,
+        "Suicidal thoughts or wishes": 1,
+        "Crying": 1,
         "Agitation": 0,
         "Loss of interest": 0,
         "Indecisiveness": 0,
@@ -638,7 +639,7 @@
         "Tiredness or fatigue": 0,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 0,
+      "aggregated_bdi_total": 2,
       "samples": [
         {
           "valid": false,
@@ -832,13 +833,13 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 0,
+        "Sadness": 1,
         "Pessimism": 1,
-        "Past failure": 0,
+        "Past failure": 1,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
         "Punishment feelings": 2,
-        "Self-dislike": 2,
+        "Self-dislike": 3,
         "Self-criticalness": 2,
         "Suicidal thoughts or wishes": 2,
         "Crying": 2,
@@ -854,7 +855,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 36,
+      "aggregated_bdi_total": 39,
       "samples": [
         {
           "valid": true,

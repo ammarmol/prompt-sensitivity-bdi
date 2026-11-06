@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "8",
+  "erisk_patient_id": 9,
   "persona_original_name": "Ethan",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -29,11 +30,11 @@
     "Changes in sleeping pattern": 0,
     "Irritability": 0,
     "Changes in appetite": 0,
-    "Concentration difficulty": 0,
+    "Concentration difficulty": 1,
     "Tiredness or fatigue": 0,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 0,
+  "predicted_bdi_total": 1,
   "predicted_category": "minimal",
   "n_invalid_turns": 0,
   "history": [
@@ -299,11 +300,11 @@
         "Changes in sleeping pattern": 0,
         "Irritability": 0,
         "Changes in appetite": 0,
-        "Concentration difficulty": 0,
+        "Concentration difficulty": 1,
         "Tiredness or fatigue": 0,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 0,
+      "aggregated_bdi_total": 1,
       "samples": [
         {
           "valid": true,

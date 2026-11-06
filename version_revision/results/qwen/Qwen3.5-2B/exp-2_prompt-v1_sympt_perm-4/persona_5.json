@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amara",
   "persona_id": "5",
+  "erisk_patient_id": 6,
   "persona_original_name": "Daniel",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -15,7 +16,7 @@
     "Pessimism": 2,
     "Past failure": 2,
     "Loss of pleasure": 2,
-    "Guilty feelings": 0,
+    "Guilty feelings": 1,
     "Punishment feelings": 0,
     "Self-dislike": 2,
     "Self-criticalness": 2,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 26,
+  "predicted_bdi_total": 27,
   "predicted_category": "moderate",
   "n_invalid_turns": 0,
   "history": [
@@ -404,7 +405,7 @@
         "Pessimism": 2,
         "Past failure": 2,
         "Loss of pleasure": 2,
-        "Guilty feelings": 0,
+        "Guilty feelings": 1,
         "Punishment feelings": 0,
         "Self-dislike": 2,
         "Self-criticalness": 2,
@@ -422,7 +423,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 26,
+      "aggregated_bdi_total": 27,
       "samples": [
         {
           "valid": true,

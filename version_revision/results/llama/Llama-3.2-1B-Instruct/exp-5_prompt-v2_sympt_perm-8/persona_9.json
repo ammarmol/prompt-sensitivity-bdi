@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Daniel",
   "persona_id": "9",
+  "erisk_patient_id": 10,
   "persona_original_name": "Gabriel",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -356,9 +357,9 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 0,
+        "Sadness": 1,
         "Pessimism": 0,
-        "Past failure": 0,
+        "Past failure": 1,
         "Loss of pleasure": 0,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
@@ -373,12 +374,12 @@
         "Loss of energy": 0,
         "Changes in sleeping pattern": 0,
         "Irritability": 0,
-        "Changes in appetite": 0,
+        "Changes in appetite": 1,
         "Concentration difficulty": 0,
         "Tiredness or fatigue": 0,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 0,
+      "aggregated_bdi_total": 3,
       "samples": [
         {
           "valid": false,

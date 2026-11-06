@@ -7,17 +7,18 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "0",
+  "erisk_patient_id": 1,
   "persona_original_name": "Aisha",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 1,
     "Pessimism": 1,
-    "Past failure": 0,
+    "Past failure": 1,
     "Loss of pleasure": 2,
     "Guilty feelings": 0,
     "Punishment feelings": 0,
-    "Self-dislike": 0,
+    "Self-dislike": 1,
     "Self-criticalness": 1,
     "Suicidal thoughts or wishes": 0,
     "Crying": 0,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 1,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 13,
+  "predicted_bdi_total": 15,
   "predicted_category": "mild",
   "n_invalid_turns": 0,
   "history": [
@@ -261,11 +262,11 @@
       "aggregated_scores": {
         "Sadness": 1,
         "Pessimism": 1,
-        "Past failure": 0,
+        "Past failure": 1,
         "Loss of pleasure": 2,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
-        "Self-dislike": 0,
+        "Self-dislike": 1,
         "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 0,
         "Crying": 0,
@@ -281,7 +282,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 13,
+      "aggregated_bdi_total": 15,
       "samples": [
         {
           "valid": false,

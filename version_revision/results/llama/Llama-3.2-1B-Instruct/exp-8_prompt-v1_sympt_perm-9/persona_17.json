@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Emma",
   "persona_id": "17",
+  "erisk_patient_id": 18,
   "persona_original_name": "Noah",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -119,9 +120,9 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 2,
-        "Pessimism": 2,
+        "Pessimism": 3,
         "Past failure": 2,
-        "Loss of pleasure": 2,
+        "Loss of pleasure": 3,
         "Guilty feelings": 1,
         "Punishment feelings": 2,
         "Self-dislike": 2,
@@ -131,16 +132,16 @@
         "Agitation": 2,
         "Loss of interest": 2,
         "Indecisiveness": 2,
-        "Worthlessness": 2,
-        "Loss of energy": 2,
-        "Changes in sleeping pattern": 0,
-        "Irritability": 2,
-        "Changes in appetite": 0,
+        "Worthlessness": 3,
+        "Loss of energy": 3,
+        "Changes in sleeping pattern": 1,
+        "Irritability": 3,
+        "Changes in appetite": 1,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 35,
+      "aggregated_bdi_total": 43,
       "samples": [
         {
           "valid": true,

@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "11",
+  "erisk_patient_id": 12,
   "persona_original_name": "Javier",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -289,7 +290,7 @@
         "Punishment feelings": 2,
         "Self-dislike": 2,
         "Self-criticalness": 2,
-        "Suicidal thoughts or wishes": 2,
+        "Suicidal thoughts or wishes": 3,
         "Crying": 1,
         "Agitation": 2,
         "Loss of interest": 2,
@@ -298,12 +299,12 @@
         "Loss of energy": 1,
         "Changes in sleeping pattern": 0,
         "Irritability": 1,
-        "Changes in appetite": 0,
+        "Changes in appetite": 1,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 35,
+      "aggregated_bdi_total": 37,
       "samples": [
         {
           "valid": false,
@@ -499,7 +500,7 @@
       "aggregated_scores": {
         "Sadness": 2,
         "Pessimism": 2,
-        "Past failure": 2,
+        "Past failure": 3,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
         "Punishment feelings": 2,
@@ -519,7 +520,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 32,
+      "aggregated_bdi_total": 33,
       "samples": [
         {
           "valid": true,

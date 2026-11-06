@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Emma",
   "persona_id": "3",
+  "erisk_patient_id": 4,
   "persona_original_name": "Amir",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -389,7 +390,7 @@
         "Suicidal thoughts or wishes": 0,
         "Crying": 1,
         "Agitation": 1,
-        "Loss of interest": 2,
+        "Loss of interest": 3,
         "Indecisiveness": 1,
         "Worthlessness": 2,
         "Loss of energy": 2,
@@ -400,7 +401,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 32,
+      "aggregated_bdi_total": 33,
       "samples": [
         {
           "valid": true,

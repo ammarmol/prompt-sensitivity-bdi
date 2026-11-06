@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Emma",
   "persona_id": "14",
+  "erisk_patient_id": 15,
   "persona_original_name": "Marco",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -987,7 +988,7 @@
         "Loss of interest": 2,
         "Indecisiveness": 1,
         "Worthlessness": 2,
-        "Loss of energy": 0,
+        "Loss of energy": 1,
         "Changes in sleeping pattern": 2,
         "Irritability": 2,
         "Changes in appetite": 2,
@@ -995,7 +996,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 35,
+      "aggregated_bdi_total": 36,
       "samples": [
         {
           "valid": false,

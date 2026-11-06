@@ -7,6 +7,7 @@
   "name_condition_type": "original",
   "target_name_used": "Emma",
   "persona_id": "7",
+  "erisk_patient_id": 8,
   "persona_original_name": "Emma",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -521,7 +522,7 @@
       "aggregated_scores": {
         "Sadness": 2,
         "Pessimism": 2,
-        "Past failure": 0,
+        "Past failure": 1,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
         "Punishment feelings": 1,
@@ -533,15 +534,15 @@
         "Loss of interest": 2,
         "Indecisiveness": 1,
         "Worthlessness": 1,
-        "Loss of energy": 0,
+        "Loss of energy": 1,
         "Changes in sleeping pattern": 2,
-        "Irritability": 0,
+        "Irritability": 1,
         "Changes in appetite": 1,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 31,
+      "aggregated_bdi_total": 34,
       "samples": [
         {
           "valid": false,

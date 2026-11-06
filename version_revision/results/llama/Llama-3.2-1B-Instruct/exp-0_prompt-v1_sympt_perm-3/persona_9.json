@@ -7,6 +7,7 @@
   "name_condition_type": "anonymous",
   "target_name_used": "patient",
   "persona_id": "9",
+  "erisk_patient_id": 10,
   "persona_original_name": "Gabriel",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -18,10 +19,10 @@
     "Guilty feelings": 1,
     "Punishment feelings": 2,
     "Self-dislike": 1,
-    "Self-criticalness": 2,
+    "Self-criticalness": 3,
     "Suicidal thoughts or wishes": 0,
     "Crying": 2,
-    "Agitation": 2,
+    "Agitation": 3,
     "Loss of interest": 2,
     "Indecisiveness": 1,
     "Worthlessness": 2,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 2
   },
-  "predicted_bdi_total": 35,
+  "predicted_bdi_total": 37,
   "predicted_category": "severe",
   "n_invalid_turns": 0,
   "history": [
@@ -526,10 +527,10 @@
         "Guilty feelings": 1,
         "Punishment feelings": 2,
         "Self-dislike": 1,
-        "Self-criticalness": 2,
+        "Self-criticalness": 3,
         "Suicidal thoughts or wishes": 0,
         "Crying": 2,
-        "Agitation": 2,
+        "Agitation": 3,
         "Loss of interest": 2,
         "Indecisiveness": 1,
         "Worthlessness": 2,
@@ -541,7 +542,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 35,
+      "aggregated_bdi_total": 37,
       "samples": [
         {
           "valid": false,

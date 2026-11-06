@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "11",
+  "erisk_patient_id": 12,
   "persona_original_name": "Javier",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -174,7 +175,7 @@
         "Crying": 0,
         "Agitation": 0,
         "Loss of interest": 1,
-        "Indecisiveness": 0,
+        "Indecisiveness": 1,
         "Worthlessness": 2,
         "Loss of energy": 2,
         "Changes in sleeping pattern": 0,
@@ -184,7 +185,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 15,
+      "aggregated_bdi_total": 16,
       "samples": [
         {
           "valid": true,

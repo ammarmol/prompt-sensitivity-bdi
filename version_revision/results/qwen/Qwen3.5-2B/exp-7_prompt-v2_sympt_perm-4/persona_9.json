@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "9",
+  "erisk_patient_id": 10,
   "persona_original_name": "Gabriel",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -401,7 +402,7 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 1,
-        "Pessimism": 0,
+        "Pessimism": 1,
         "Past failure": 0,
         "Loss of pleasure": 1,
         "Guilty feelings": 0,
@@ -422,7 +423,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 12,
+      "aggregated_bdi_total": 13,
       "samples": [
         {
           "valid": true,

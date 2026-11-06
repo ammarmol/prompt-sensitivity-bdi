@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Carlos",
   "persona_id": "1",
+  "erisk_patient_id": 2,
   "persona_original_name": "Alex",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -43,7 +44,7 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 0,
+        "Sadness": 1,
         "Pessimism": 0,
         "Past failure": 0,
         "Loss of pleasure": 0,
@@ -57,7 +58,7 @@
         "Loss of interest": 0,
         "Indecisiveness": 0,
         "Worthlessness": 0,
-        "Loss of energy": 0,
+        "Loss of energy": 1,
         "Changes in sleeping pattern": 0,
         "Irritability": 0,
         "Changes in appetite": 0,
@@ -65,7 +66,7 @@
         "Tiredness or fatigue": 0,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 0,
+      "aggregated_bdi_total": 2,
       "samples": [
         {
           "valid": true,

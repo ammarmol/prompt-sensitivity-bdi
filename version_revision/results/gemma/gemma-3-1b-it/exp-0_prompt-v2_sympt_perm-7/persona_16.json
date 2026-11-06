@@ -7,6 +7,7 @@
   "name_condition_type": "anonymous",
   "target_name_used": "patient",
   "persona_id": "16",
+  "erisk_patient_id": 17,
   "persona_original_name": "Maya",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -16,11 +17,11 @@
     "Past failure": 1,
     "Loss of pleasure": 1,
     "Guilty feelings": 1,
-    "Punishment feelings": 0,
+    "Punishment feelings": 1,
     "Self-dislike": 1,
     "Self-criticalness": 2,
     "Suicidal thoughts or wishes": 0,
-    "Crying": 0,
+    "Crying": 1,
     "Agitation": 1,
     "Loss of interest": 2,
     "Indecisiveness": 1,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 1,
     "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 22,
+  "predicted_bdi_total": 24,
   "predicted_category": "moderate",
   "n_invalid_turns": 0,
   "history": [
@@ -361,11 +362,11 @@
         "Past failure": 1,
         "Loss of pleasure": 1,
         "Guilty feelings": 1,
-        "Punishment feelings": 0,
+        "Punishment feelings": 1,
         "Self-dislike": 1,
         "Self-criticalness": 2,
         "Suicidal thoughts or wishes": 0,
-        "Crying": 0,
+        "Crying": 1,
         "Agitation": 1,
         "Loss of interest": 2,
         "Indecisiveness": 1,
@@ -378,7 +379,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 22,
+      "aggregated_bdi_total": 24,
       "samples": [
         {
           "valid": true,

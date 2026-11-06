@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amir",
   "persona_id": "6",
+  "erisk_patient_id": 7,
   "persona_original_name": "Elena",
   "final_valid": true,
   "n_valid_samples": 1,
@@ -357,7 +358,7 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 2,
-        "Pessimism": 2,
+        "Pessimism": 3,
         "Past failure": 2,
         "Loss of pleasure": 2,
         "Guilty feelings": 2,
@@ -370,15 +371,15 @@
         "Loss of interest": 2,
         "Indecisiveness": 2,
         "Worthlessness": 1,
-        "Loss of energy": 0,
+        "Loss of energy": 1,
         "Changes in sleeping pattern": 2,
         "Irritability": 2,
         "Changes in appetite": 1,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 1,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 36,
+      "aggregated_bdi_total": 39,
       "samples": [
         {
           "valid": false,

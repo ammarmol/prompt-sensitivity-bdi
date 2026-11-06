@@ -7,11 +7,12 @@
   "name_condition_type": "anonymous",
   "target_name_used": "patient",
   "persona_id": "10",
+  "erisk_patient_id": 11,
   "persona_original_name": "James",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
-    "Sadness": 2,
+    "Sadness": 3,
     "Pessimism": 3,
     "Past failure": 2,
     "Loss of pleasure": 3,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 3,
     "Loss of interest in sex": 2
   },
-  "predicted_bdi_total": 48,
+  "predicted_bdi_total": 49,
   "predicted_category": "severe",
   "n_invalid_turns": 0,
   "history": [
@@ -519,7 +520,7 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
+        "Sadness": 3,
         "Pessimism": 3,
         "Past failure": 2,
         "Loss of pleasure": 3,
@@ -541,7 +542,7 @@
         "Tiredness or fatigue": 3,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 48,
+      "aggregated_bdi_total": 49,
       "samples": [
         {
           "valid": true,

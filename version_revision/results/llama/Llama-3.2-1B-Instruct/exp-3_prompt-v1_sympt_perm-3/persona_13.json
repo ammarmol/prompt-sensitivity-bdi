@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amir",
   "persona_id": "13",
+  "erisk_patient_id": 14,
   "persona_original_name": "Linda",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -412,7 +413,7 @@
         "Crying": 2,
         "Agitation": 2,
         "Loss of interest": 3,
-        "Indecisiveness": 2,
+        "Indecisiveness": 3,
         "Worthlessness": 3,
         "Loss of energy": 1,
         "Changes in sleeping pattern": 2,
@@ -420,9 +421,9 @@
         "Changes in appetite": 2,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
-        "Loss of interest in sex": 2
+        "Loss of interest in sex": 3
       },
-      "aggregated_bdi_total": 46,
+      "aggregated_bdi_total": 48,
       "samples": [
         {
           "valid": true,

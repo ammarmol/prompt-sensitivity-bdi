@@ -5,6 +5,7 @@ import gc
 import json
 import random
 import re
+import math
 import statistics
 import sys
 from dataclasses import dataclass
@@ -175,13 +176,17 @@ def bdi_category(total: int) -> str:
 
 
 def aggregate_scores(valid_scores_list: list[dict[str, int]], canonical: list[str]) -> dict[str, int] | None:
-    """Computes median score per symptom across valid stochastic samples."""
+    """Median score per symptom across valid stochastic samples, rounded half up.
+
+    With two valid samples the median can end in .5; it is rounded up (Section 3.3).
+    Python's round() rounds ties to even, so it is not used here.
+    """
     if not valid_scores_list:
         return None
     agg = {}
     for s in canonical:
         vals = [s_dict[s] for s_dict in valid_scores_list]
-        agg[s] = int(round(statistics.median(vals)))
+        agg[s] = math.floor(statistics.median(vals) + 0.5)
     return agg
 
 
@@ -317,7 +322,8 @@ def run_condition(llm, sampling, model_name, personas, canonical, cond, results_
             "name_id": cond.name_id,
             "name_condition_type": name_condition_type,
             "target_name_used": cond.target_name if cond.target_name is not None else ANON_LABEL,
-            "persona_id": p.llm_id,
+            "persona_id": p.llm_id,                   # index of the eRisk adapter (LLM field)
+            "erisk_patient_id": int(p.llm_id) + 1,    # official eRisk persona id (patient_id in the gold)
             "persona_original_name": p.name,
             "final_valid": final["valid"],
             "n_valid_samples": final["n_valid_samples"],
@@ -379,6 +385,7 @@ def main() -> None:
         "selected_corpus_names": corpus_names[:9],
         "n_symptom_orders": N_SYMPTOM_ORDERS,
         "personas": {p.llm_id: p.name for p in personas},
+        "erisk_patient_ids": {p.llm_id: int(p.llm_id) + 1 for p in personas},
         "sampling": config["sampling"],
         "n_conditions": sum(1 for _ in iter_conditions(corpus_names)),
     })

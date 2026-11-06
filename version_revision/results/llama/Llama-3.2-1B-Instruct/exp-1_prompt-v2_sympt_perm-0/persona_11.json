@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Alex",
   "persona_id": "11",
+  "erisk_patient_id": 12,
   "persona_original_name": "Javier",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -357,7 +358,7 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 0,
-        "Pessimism": 0,
+        "Pessimism": 1,
         "Past failure": 2,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
@@ -367,18 +368,18 @@
         "Suicidal thoughts or wishes": 3,
         "Crying": 3,
         "Agitation": 0,
-        "Loss of interest": 2,
+        "Loss of interest": 3,
         "Indecisiveness": 2,
         "Worthlessness": 1,
         "Loss of energy": 2,
         "Changes in sleeping pattern": 2,
         "Irritability": 2,
-        "Changes in appetite": 0,
+        "Changes in appetite": 1,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 33,
+      "aggregated_bdi_total": 36,
       "samples": [
         {
           "valid": false,

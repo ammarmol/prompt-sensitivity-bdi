@@ -7,6 +7,7 @@
   "name_condition_type": "original",
   "target_name_used": "Elena",
   "persona_id": "6",
+  "erisk_patient_id": 7,
   "persona_original_name": "Elena",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -162,13 +163,13 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
-        "Pessimism": 2,
+        "Sadness": 3,
+        "Pessimism": 3,
         "Past failure": 2,
         "Loss of pleasure": 2,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
-        "Self-dislike": 2,
+        "Self-dislike": 3,
         "Self-criticalness": 2,
         "Suicidal thoughts or wishes": 0,
         "Crying": 1,
@@ -181,10 +182,10 @@
         "Irritability": 2,
         "Changes in appetite": 2,
         "Concentration difficulty": 2,
-        "Tiredness or fatigue": 2,
+        "Tiredness or fatigue": 3,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 31,
+      "aggregated_bdi_total": 35,
       "samples": [
         {
           "valid": false,
@@ -378,7 +379,7 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
+        "Sadness": 3,
         "Pessimism": 2,
         "Past failure": 2,
         "Loss of pleasure": 2,
@@ -398,9 +399,9 @@
         "Changes in appetite": 0,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 26,
+      "aggregated_bdi_total": 28,
       "samples": [
         {
           "valid": false,

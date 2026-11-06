@@ -7,14 +7,15 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Carlos",
   "persona_id": "7",
+  "erisk_patient_id": 8,
   "persona_original_name": "Emma",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 2,
-    "Pessimism": 2,
+    "Pessimism": 3,
     "Past failure": 2,
-    "Loss of pleasure": 2,
+    "Loss of pleasure": 3,
     "Guilty feelings": 2,
     "Punishment feelings": 0,
     "Self-dislike": 2,
@@ -29,12 +30,12 @@
     "Changes in sleeping pattern": 0,
     "Irritability": 1,
     "Changes in appetite": 0,
-    "Concentration difficulty": 0,
+    "Concentration difficulty": 1,
     "Tiredness or fatigue": 1,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 28,
-  "predicted_category": "moderate",
+  "predicted_bdi_total": 31,
+  "predicted_category": "severe",
   "n_invalid_turns": 0,
   "history": [
     {
@@ -758,9 +759,9 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 2,
-        "Pessimism": 2,
+        "Pessimism": 3,
         "Past failure": 2,
-        "Loss of pleasure": 2,
+        "Loss of pleasure": 3,
         "Guilty feelings": 2,
         "Punishment feelings": 0,
         "Self-dislike": 2,
@@ -775,11 +776,11 @@
         "Changes in sleeping pattern": 0,
         "Irritability": 1,
         "Changes in appetite": 0,
-        "Concentration difficulty": 0,
+        "Concentration difficulty": 1,
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 28,
+      "aggregated_bdi_total": 31,
       "samples": [
         {
           "valid": true,

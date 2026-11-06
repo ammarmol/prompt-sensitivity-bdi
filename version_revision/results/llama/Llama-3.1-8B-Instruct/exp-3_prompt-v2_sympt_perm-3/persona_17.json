@@ -7,12 +7,13 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amir",
   "persona_id": "17",
+  "erisk_patient_id": 18,
   "persona_original_name": "Noah",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 0,
-    "Pessimism": 0,
+    "Pessimism": 1,
     "Past failure": 1,
     "Loss of pleasure": 2,
     "Guilty feelings": 1,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 0,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 11,
+  "predicted_bdi_total": 12,
   "predicted_category": "mild",
   "n_invalid_turns": 0,
   "history": [
@@ -282,7 +283,7 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 0,
-        "Pessimism": 0,
+        "Pessimism": 1,
         "Past failure": 1,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
@@ -303,7 +304,7 @@
         "Tiredness or fatigue": 0,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 11,
+      "aggregated_bdi_total": 12,
       "samples": [
         {
           "valid": false,

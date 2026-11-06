@@ -7,6 +7,7 @@
   "name_condition_type": "anonymous",
   "target_name_used": "patient",
   "persona_id": "10",
+  "erisk_patient_id": 11,
   "persona_original_name": "James",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -293,7 +294,7 @@
         "Crying": 2,
         "Agitation": 2,
         "Loss of interest": 2,
-        "Indecisiveness": 2,
+        "Indecisiveness": 3,
         "Worthlessness": 1,
         "Loss of energy": 3,
         "Changes in sleeping pattern": 2,
@@ -303,7 +304,7 @@
         "Tiredness or fatigue": 3,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 41,
+      "aggregated_bdi_total": 42,
       "samples": [
         {
           "valid": false,

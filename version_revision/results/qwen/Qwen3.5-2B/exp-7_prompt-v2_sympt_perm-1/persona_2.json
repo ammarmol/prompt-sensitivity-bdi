@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "2",
+  "erisk_patient_id": 3,
   "persona_original_name": "Amara",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -26,14 +27,14 @@
     "Indecisiveness": 0,
     "Worthlessness": 0,
     "Loss of energy": 1,
-    "Changes in sleeping pattern": 0,
+    "Changes in sleeping pattern": 1,
     "Irritability": 0,
     "Changes in appetite": 0,
     "Concentration difficulty": 0,
     "Tiredness or fatigue": 1,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 4,
+  "predicted_bdi_total": 5,
   "predicted_category": "minimal",
   "n_invalid_turns": 0,
   "history": [
@@ -415,14 +416,14 @@
         "Indecisiveness": 0,
         "Worthlessness": 0,
         "Loss of energy": 1,
-        "Changes in sleeping pattern": 0,
+        "Changes in sleeping pattern": 1,
         "Irritability": 0,
         "Changes in appetite": 0,
         "Concentration difficulty": 0,
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 4,
+      "aggregated_bdi_total": 5,
       "samples": [
         {
           "valid": false,

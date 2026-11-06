@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Emma",
   "persona_id": "5",
+  "erisk_patient_id": 6,
   "persona_original_name": "Daniel",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -164,10 +165,10 @@
       "aggregated_scores": {
         "Sadness": 1,
         "Pessimism": 2,
-        "Past failure": 0,
+        "Past failure": 1,
         "Loss of pleasure": 1,
         "Guilty feelings": 1,
-        "Punishment feelings": 0,
+        "Punishment feelings": 1,
         "Self-dislike": 1,
         "Self-criticalness": 2,
         "Suicidal thoughts or wishes": 0,
@@ -178,13 +179,13 @@
         "Worthlessness": 2,
         "Loss of energy": 1,
         "Changes in sleeping pattern": 2,
-        "Irritability": 0,
-        "Changes in appetite": 0,
+        "Irritability": 1,
+        "Changes in appetite": 1,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 23,
+      "aggregated_bdi_total": 27,
       "samples": [
         {
           "valid": false,

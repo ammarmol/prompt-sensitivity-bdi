@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "15",
+  "erisk_patient_id": 16,
   "persona_original_name": "Maria",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -24,7 +25,7 @@
     "Agitation": 1,
     "Loss of interest": 3,
     "Indecisiveness": 1,
-    "Worthlessness": 2,
+    "Worthlessness": 3,
     "Loss of energy": 2,
     "Changes in sleeping pattern": 1,
     "Irritability": 2,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 30,
+  "predicted_bdi_total": 31,
   "predicted_category": "severe",
   "n_invalid_turns": 2,
   "history": [
@@ -612,7 +613,7 @@
         "Agitation": 1,
         "Loss of interest": 3,
         "Indecisiveness": 1,
-        "Worthlessness": 2,
+        "Worthlessness": 3,
         "Loss of energy": 2,
         "Changes in sleeping pattern": 1,
         "Irritability": 2,
@@ -621,7 +622,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 30,
+      "aggregated_bdi_total": 31,
       "samples": [
         {
           "valid": true,

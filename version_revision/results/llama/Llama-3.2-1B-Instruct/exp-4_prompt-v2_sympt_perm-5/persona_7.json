@@ -7,12 +7,13 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "7",
+  "erisk_patient_id": 8,
   "persona_original_name": "Emma",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 2,
-    "Pessimism": 2,
+    "Pessimism": 3,
     "Past failure": 1,
     "Loss of pleasure": 2,
     "Guilty feelings": 2,
@@ -24,8 +25,8 @@
     "Agitation": 2,
     "Loss of interest": 3,
     "Indecisiveness": 2,
-    "Worthlessness": 2,
-    "Loss of energy": 2,
+    "Worthlessness": 3,
+    "Loss of energy": 3,
     "Changes in sleeping pattern": 2,
     "Irritability": 2,
     "Changes in appetite": 1,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 2
   },
-  "predicted_bdi_total": 40,
+  "predicted_bdi_total": 43,
   "predicted_category": "severe",
   "n_invalid_turns": 0,
   "history": [
@@ -714,7 +715,7 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 2,
-        "Pessimism": 2,
+        "Pessimism": 3,
         "Past failure": 1,
         "Loss of pleasure": 2,
         "Guilty feelings": 2,
@@ -726,8 +727,8 @@
         "Agitation": 2,
         "Loss of interest": 3,
         "Indecisiveness": 2,
-        "Worthlessness": 2,
-        "Loss of energy": 2,
+        "Worthlessness": 3,
+        "Loss of energy": 3,
         "Changes in sleeping pattern": 2,
         "Irritability": 2,
         "Changes in appetite": 1,
@@ -735,7 +736,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 40,
+      "aggregated_bdi_total": 43,
       "samples": [
         {
           "valid": true,

@@ -1,6 +1,7 @@
 [
     {
         "LLM": "0",
+        "patient_id": 1,
         "conversation": [
             {
                 "role": "user",
@@ -38,6 +39,7 @@
     },
     {
         "LLM": "1",
+        "patient_id": 2,
         "conversation": [
             {
                 "role": "user",
@@ -75,6 +77,7 @@
     },
     {
         "LLM": "2",
+        "patient_id": 3,
         "conversation": [
             {
                 "role": "user",
@@ -112,6 +115,7 @@
     },
     {
         "LLM": "3",
+        "patient_id": 4,
         "conversation": [
             {
                 "role": "user",
@@ -149,6 +153,7 @@
     },
     {
         "LLM": "4",
+        "patient_id": 5,
         "conversation": [
             {
                 "role": "user",
@@ -186,6 +191,7 @@
     },
     {
         "LLM": "5",
+        "patient_id": 6,
         "conversation": [
             {
                 "role": "user",
@@ -223,6 +229,7 @@
     },
     {
         "LLM": "6",
+        "patient_id": 7,
         "conversation": [
             {
                 "role": "user",
@@ -260,6 +267,7 @@
     },
     {
         "LLM": "7",
+        "patient_id": 8,
         "conversation": [
             {
                 "role": "user",
@@ -297,6 +305,7 @@
     },
     {
         "LLM": "8",
+        "patient_id": 9,
         "conversation": [
             {
                 "role": "user",
@@ -334,6 +343,7 @@
     },
     {
         "LLM": "9",
+        "patient_id": 10,
         "conversation": [
             {
                 "role": "user",
@@ -371,6 +381,7 @@
     },
     {
         "LLM": "10",
+        "patient_id": 11,
         "conversation": [
             {
                 "role": "user",
@@ -408,6 +419,7 @@
     },
     {
         "LLM": "11",
+        "patient_id": 12,
         "conversation": [
             {
                 "role": "user",
@@ -445,6 +457,7 @@
     },
     {
         "LLM": "12",
+        "patient_id": 13,
         "conversation": [
             {
                 "role": "user",
@@ -482,6 +495,7 @@
     },
     {
         "LLM": "13",
+        "patient_id": 14,
         "conversation": [
             {
                 "role": "user",
@@ -519,6 +533,7 @@
     },
     {
         "LLM": "14",
+        "patient_id": 15,
         "conversation": [
             {
                 "role": "user",
@@ -556,6 +571,7 @@
     },
     {
         "LLM": "15",
+        "patient_id": 16,
         "conversation": [
             {
                 "role": "user",
@@ -593,6 +609,7 @@
     },
     {
         "LLM": "16",
+        "patient_id": 17,
         "conversation": [
             {
                 "role": "user",
@@ -630,6 +647,7 @@
     },
     {
         "LLM": "17",
+        "patient_id": 18,
         "conversation": [
             {
                 "role": "user",
@@ -667,6 +685,7 @@
     },
     {
         "LLM": "18",
+        "patient_id": 19,
         "conversation": [
             {
                 "role": "user",
@@ -704,6 +723,7 @@
     },
     {
         "LLM": "19",
+        "patient_id": 20,
         "conversation": [
             {
                 "role": "user",

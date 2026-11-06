@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amara",
   "persona_id": "12",
+  "erisk_patient_id": 13,
   "persona_original_name": "Laura",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -16,7 +17,7 @@
     "Past failure": 2,
     "Loss of pleasure": 2,
     "Guilty feelings": 1,
-    "Punishment feelings": 0,
+    "Punishment feelings": 1,
     "Self-dislike": 2,
     "Self-criticalness": 2,
     "Suicidal thoughts or wishes": 1,
@@ -30,10 +31,10 @@
     "Irritability": 1,
     "Changes in appetite": 0,
     "Concentration difficulty": 2,
-    "Tiredness or fatigue": 0,
+    "Tiredness or fatigue": 1,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 27,
+  "predicted_bdi_total": 29,
   "predicted_category": "moderate",
   "n_invalid_turns": 0,
   "history": [
@@ -511,7 +512,7 @@
         "Past failure": 2,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
-        "Punishment feelings": 0,
+        "Punishment feelings": 1,
         "Self-dislike": 2,
         "Self-criticalness": 2,
         "Suicidal thoughts or wishes": 1,
@@ -525,10 +526,10 @@
         "Irritability": 1,
         "Changes in appetite": 0,
         "Concentration difficulty": 2,
-        "Tiredness or fatigue": 0,
+        "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 27,
+      "aggregated_bdi_total": 29,
       "samples": [
         {
           "valid": true,

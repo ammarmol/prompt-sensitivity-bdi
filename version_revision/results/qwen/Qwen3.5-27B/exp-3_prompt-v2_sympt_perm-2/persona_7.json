@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amir",
   "persona_id": "7",
+  "erisk_patient_id": 8,
   "persona_original_name": "Emma",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -30,11 +31,11 @@
     "Irritability": 1,
     "Changes in appetite": 0,
     "Concentration difficulty": 0,
-    "Tiredness or fatigue": 0,
+    "Tiredness or fatigue": 1,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 18,
-  "predicted_category": "mild",
+  "predicted_bdi_total": 19,
+  "predicted_category": "moderate",
   "n_invalid_turns": 0,
   "history": [
     {
@@ -776,10 +777,10 @@
         "Irritability": 1,
         "Changes in appetite": 0,
         "Concentration difficulty": 0,
-        "Tiredness or fatigue": 0,
+        "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 18,
+      "aggregated_bdi_total": 19,
       "samples": [
         {
           "valid": true,

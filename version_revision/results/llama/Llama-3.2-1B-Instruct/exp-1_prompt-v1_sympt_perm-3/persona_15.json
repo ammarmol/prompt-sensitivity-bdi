@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Alex",
   "persona_id": "15",
+  "erisk_patient_id": 16,
   "persona_original_name": "Maria",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -22,19 +23,19 @@
     "Suicidal thoughts or wishes": 2,
     "Crying": 1,
     "Agitation": 1,
-    "Loss of interest": 2,
+    "Loss of interest": 3,
     "Indecisiveness": 1,
     "Worthlessness": 1,
     "Loss of energy": 2,
     "Changes in sleeping pattern": 1,
     "Irritability": 1,
-    "Changes in appetite": 0,
+    "Changes in appetite": 1,
     "Concentration difficulty": 1,
-    "Tiredness or fatigue": 2,
-    "Loss of interest in sex": 0
+    "Tiredness or fatigue": 3,
+    "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 27,
-  "predicted_category": "moderate",
+  "predicted_bdi_total": 31,
+  "predicted_category": "severe",
   "n_invalid_turns": 0,
   "history": [
     {
@@ -292,7 +293,7 @@
         "Suicidal thoughts or wishes": 2,
         "Crying": 1,
         "Agitation": 1,
-        "Loss of interest": 2,
+        "Loss of interest": 3,
         "Indecisiveness": 1,
         "Worthlessness": 1,
         "Loss of energy": 2,
@@ -300,10 +301,10 @@
         "Irritability": 1,
         "Changes in appetite": 1,
         "Concentration difficulty": 2,
-        "Tiredness or fatigue": 2,
+        "Tiredness or fatigue": 3,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 32,
+      "aggregated_bdi_total": 34,
       "samples": [
         {
           "valid": true,
@@ -735,13 +736,13 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
+        "Sadness": 3,
         "Pessimism": 3,
         "Past failure": 2,
         "Loss of pleasure": 2,
         "Guilty feelings": 2,
         "Punishment feelings": 2,
-        "Self-dislike": 2,
+        "Self-dislike": 3,
         "Self-criticalness": 3,
         "Suicidal thoughts or wishes": 3,
         "Crying": 2,
@@ -757,7 +758,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 47,
+      "aggregated_bdi_total": 49,
       "samples": [
         {
           "valid": false,
@@ -962,18 +963,18 @@
         "Suicidal thoughts or wishes": 2,
         "Crying": 1,
         "Agitation": 1,
-        "Loss of interest": 2,
+        "Loss of interest": 3,
         "Indecisiveness": 1,
         "Worthlessness": 1,
         "Loss of energy": 2,
         "Changes in sleeping pattern": 1,
         "Irritability": 1,
-        "Changes in appetite": 0,
+        "Changes in appetite": 1,
         "Concentration difficulty": 1,
-        "Tiredness or fatigue": 2,
-        "Loss of interest in sex": 0
+        "Tiredness or fatigue": 3,
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 27,
+      "aggregated_bdi_total": 31,
       "samples": [
         {
           "valid": true,

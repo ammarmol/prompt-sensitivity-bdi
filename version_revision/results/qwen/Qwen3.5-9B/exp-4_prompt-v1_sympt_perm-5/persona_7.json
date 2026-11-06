@@ -7,13 +7,14 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "7",
+  "erisk_patient_id": 8,
   "persona_original_name": "Emma",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 2,
     "Pessimism": 2,
-    "Past failure": 0,
+    "Past failure": 1,
     "Loss of pleasure": 2,
     "Guilty feelings": 0,
     "Punishment feelings": 0,
@@ -22,7 +23,7 @@
     "Suicidal thoughts or wishes": 0,
     "Crying": 0,
     "Agitation": 0,
-    "Loss of interest": 2,
+    "Loss of interest": 3,
     "Indecisiveness": 1,
     "Worthlessness": 2,
     "Loss of energy": 1,
@@ -30,11 +31,11 @@
     "Irritability": 0,
     "Changes in appetite": 0,
     "Concentration difficulty": 0,
-    "Tiredness or fatigue": 0,
-    "Loss of interest in sex": 0
+    "Tiredness or fatigue": 1,
+    "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 16,
-  "predicted_category": "mild",
+  "predicted_bdi_total": 20,
+  "predicted_category": "moderate",
   "n_invalid_turns": 0,
   "history": [
     {
@@ -759,7 +760,7 @@
       "aggregated_scores": {
         "Sadness": 2,
         "Pessimism": 2,
-        "Past failure": 0,
+        "Past failure": 1,
         "Loss of pleasure": 2,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
@@ -768,7 +769,7 @@
         "Suicidal thoughts or wishes": 0,
         "Crying": 0,
         "Agitation": 0,
-        "Loss of interest": 2,
+        "Loss of interest": 3,
         "Indecisiveness": 1,
         "Worthlessness": 2,
         "Loss of energy": 1,
@@ -776,10 +777,10 @@
         "Irritability": 0,
         "Changes in appetite": 0,
         "Concentration difficulty": 0,
-        "Tiredness or fatigue": 0,
-        "Loss of interest in sex": 0
+        "Tiredness or fatigue": 1,
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 16,
+      "aggregated_bdi_total": 20,
       "samples": [
         {
           "valid": true,

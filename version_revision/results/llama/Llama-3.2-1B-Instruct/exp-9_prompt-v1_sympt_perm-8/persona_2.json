@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Ethan",
   "persona_id": "2",
+  "erisk_patient_id": 3,
   "persona_original_name": "Amara",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -52,7 +53,7 @@
         "Self-dislike": 0,
         "Self-criticalness": 0,
         "Suicidal thoughts or wishes": 0,
-        "Crying": 0,
+        "Crying": 1,
         "Agitation": 0,
         "Loss of interest": 0,
         "Indecisiveness": 0,
@@ -65,7 +66,7 @@
         "Tiredness or fatigue": 0,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 2,
+      "aggregated_bdi_total": 3,
       "samples": [
         {
           "valid": true,

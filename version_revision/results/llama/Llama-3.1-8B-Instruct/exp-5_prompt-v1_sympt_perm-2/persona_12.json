@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Daniel",
   "persona_id": "12",
+  "erisk_patient_id": 13,
   "persona_original_name": "Laura",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -402,10 +403,10 @@
       "aggregated_scores": {
         "Sadness": 2,
         "Pessimism": 2,
-        "Past failure": 0,
+        "Past failure": 1,
         "Loss of pleasure": 1,
-        "Guilty feelings": 0,
-        "Punishment feelings": 0,
+        "Guilty feelings": 1,
+        "Punishment feelings": 1,
         "Self-dislike": 1,
         "Self-criticalness": 0,
         "Suicidal thoughts or wishes": 0,
@@ -422,7 +423,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 19,
+      "aggregated_bdi_total": 22,
       "samples": [
         {
           "valid": true,

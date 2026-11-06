@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "14",
+  "erisk_patient_id": 15,
   "persona_original_name": "Marco",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -995,11 +996,11 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
+        "Sadness": 3,
         "Pessimism": 3,
         "Past failure": 3,
         "Loss of pleasure": 3,
-        "Guilty feelings": 0,
+        "Guilty feelings": 1,
         "Punishment feelings": 0,
         "Self-dislike": 3,
         "Self-criticalness": 3,
@@ -1017,7 +1018,7 @@
         "Tiredness or fatigue": 3,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 33,
+      "aggregated_bdi_total": 35,
       "samples": [
         {
           "valid": false,

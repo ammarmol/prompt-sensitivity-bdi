@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Emma",
   "persona_id": "4",
+  "erisk_patient_id": 5,
   "persona_original_name": "Carlos",
   "final_valid": true,
   "n_valid_samples": 1,
@@ -252,14 +253,14 @@
         "Indecisiveness": 2,
         "Worthlessness": 2,
         "Loss of energy": 3,
-        "Changes in sleeping pattern": 2,
+        "Changes in sleeping pattern": 3,
         "Irritability": 2,
         "Changes in appetite": 2,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 3,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 40,
+      "aggregated_bdi_total": 41,
       "samples": [
         {
           "valid": true,
@@ -334,8 +335,8 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
-        "Pessimism": 2,
+        "Sadness": 3,
+        "Pessimism": 3,
         "Past failure": 2,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
@@ -345,18 +346,18 @@
         "Suicidal thoughts or wishes": 0,
         "Crying": 1,
         "Agitation": 1,
-        "Loss of interest": 2,
+        "Loss of interest": 3,
         "Indecisiveness": 2,
         "Worthlessness": 2,
-        "Loss of energy": 2,
+        "Loss of energy": 3,
         "Changes in sleeping pattern": 2,
         "Irritability": 2,
         "Changes in appetite": 1,
         "Concentration difficulty": 1,
-        "Tiredness or fatigue": 2,
+        "Tiredness or fatigue": 3,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 33,
+      "aggregated_bdi_total": 38,
       "samples": [
         {
           "valid": true,
@@ -431,7 +432,7 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
+        "Sadness": 3,
         "Pessimism": 2,
         "Past failure": 2,
         "Loss of pleasure": 2,
@@ -453,7 +454,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 32,
+      "aggregated_bdi_total": 33,
       "samples": [
         {
           "valid": true,

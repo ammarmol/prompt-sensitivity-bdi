@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Ethan",
   "persona_id": "16",
+  "erisk_patient_id": 17,
   "persona_original_name": "Maya",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -182,9 +183,9 @@
         "Changes in appetite": 0,
         "Concentration difficulty": 1,
         "Tiredness or fatigue": 0,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 13,
+      "aggregated_bdi_total": 14,
       "samples": [
         {
           "valid": true,

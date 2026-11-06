@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amara",
   "persona_id": "10",
+  "erisk_patient_id": 11,
   "persona_original_name": "James",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -29,11 +30,11 @@
     "Changes in sleeping pattern": 0,
     "Irritability": 0,
     "Changes in appetite": 0,
-    "Concentration difficulty": 0,
+    "Concentration difficulty": 1,
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 10,
+  "predicted_bdi_total": 11,
   "predicted_category": "mild",
   "n_invalid_turns": 0,
   "history": [
@@ -493,11 +494,11 @@
         "Changes in sleeping pattern": 0,
         "Irritability": 0,
         "Changes in appetite": 0,
-        "Concentration difficulty": 0,
+        "Concentration difficulty": 1,
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 10,
+      "aggregated_bdi_total": 11,
       "samples": [
         {
           "valid": true,

@@ -7,6 +7,7 @@
   "name_condition_type": "anonymous",
   "target_name_used": "patient",
   "persona_id": "15",
+  "erisk_patient_id": 16,
   "persona_original_name": "Maria",
   "final_valid": true,
   "n_valid_samples": 1,
@@ -388,7 +389,7 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 2,
-        "Pessimism": 2,
+        "Pessimism": 3,
         "Past failure": 2,
         "Loss of pleasure": 1,
         "Guilty feelings": 0,
@@ -404,12 +405,12 @@
         "Loss of energy": 1,
         "Changes in sleeping pattern": 1,
         "Irritability": 2,
-        "Changes in appetite": 0,
+        "Changes in appetite": 1,
         "Concentration difficulty": 1,
         "Tiredness or fatigue": 1,
-        "Loss of interest in sex": 2
+        "Loss of interest in sex": 3
       },
-      "aggregated_bdi_total": 25,
+      "aggregated_bdi_total": 28,
       "samples": [
         {
           "valid": true,

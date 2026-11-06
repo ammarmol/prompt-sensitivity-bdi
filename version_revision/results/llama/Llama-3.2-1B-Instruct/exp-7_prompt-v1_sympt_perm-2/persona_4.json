@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "4",
+  "erisk_patient_id": 5,
   "persona_original_name": "Carlos",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -16,14 +17,14 @@
     "Past failure": 1,
     "Loss of pleasure": 1,
     "Guilty feelings": 1,
-    "Punishment feelings": 0,
+    "Punishment feelings": 1,
     "Self-dislike": 2,
     "Self-criticalness": 1,
     "Suicidal thoughts or wishes": 2,
     "Crying": 2,
     "Agitation": 1,
     "Loss of interest": 2,
-    "Indecisiveness": 0,
+    "Indecisiveness": 1,
     "Worthlessness": 2,
     "Loss of energy": 2,
     "Changes in sleeping pattern": 2,
@@ -31,10 +32,10 @@
     "Changes in appetite": 1,
     "Concentration difficulty": 2,
     "Tiredness or fatigue": 2,
-    "Loss of interest in sex": 0
+    "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 29,
-  "predicted_category": "moderate",
+  "predicted_bdi_total": 32,
+  "predicted_category": "severe",
   "n_invalid_turns": 0,
   "history": [
     {
@@ -643,14 +644,14 @@
         "Past failure": 1,
         "Loss of pleasure": 1,
         "Guilty feelings": 1,
-        "Punishment feelings": 0,
+        "Punishment feelings": 1,
         "Self-dislike": 2,
         "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 2,
         "Crying": 2,
         "Agitation": 1,
         "Loss of interest": 2,
-        "Indecisiveness": 0,
+        "Indecisiveness": 1,
         "Worthlessness": 2,
         "Loss of energy": 2,
         "Changes in sleeping pattern": 2,
@@ -658,9 +659,9 @@
         "Changes in appetite": 1,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 29,
+      "aggregated_bdi_total": 32,
       "samples": [
         {
           "valid": true,

@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Alex",
   "persona_id": "16",
+  "erisk_patient_id": 17,
   "persona_original_name": "Maya",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -20,7 +21,7 @@
     "Self-dislike": 1,
     "Self-criticalness": 1,
     "Suicidal thoughts or wishes": 0,
-    "Crying": 0,
+    "Crying": 1,
     "Agitation": 1,
     "Loss of interest": 1,
     "Indecisiveness": 1,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 1,
     "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 19,
+  "predicted_bdi_total": 20,
   "predicted_category": "moderate",
   "n_invalid_turns": 1,
   "history": [
@@ -299,7 +300,7 @@
         "Self-dislike": 1,
         "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 0,
-        "Crying": 0,
+        "Crying": 1,
         "Agitation": 1,
         "Loss of interest": 1,
         "Indecisiveness": 1,
@@ -312,7 +313,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 19,
+      "aggregated_bdi_total": 20,
       "samples": [
         {
           "valid": true,

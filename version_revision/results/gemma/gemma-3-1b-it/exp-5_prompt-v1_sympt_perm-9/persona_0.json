@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Daniel",
   "persona_id": "0",
+  "erisk_patient_id": 1,
   "persona_original_name": "Aisha",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -20,7 +21,7 @@
     "Self-dislike": 1,
     "Self-criticalness": 1,
     "Suicidal thoughts or wishes": 0,
-    "Crying": 0,
+    "Crying": 1,
     "Agitation": 1,
     "Loss of interest": 1,
     "Indecisiveness": 1,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 22,
+  "predicted_bdi_total": 23,
   "predicted_category": "moderate",
   "n_invalid_turns": 2,
   "history": [
@@ -114,7 +115,7 @@
         "Self-dislike": 1,
         "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 0,
-        "Crying": 0,
+        "Crying": 1,
         "Agitation": 1,
         "Loss of interest": 1,
         "Indecisiveness": 1,
@@ -127,7 +128,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 22,
+      "aggregated_bdi_total": 23,
       "samples": [
         {
           "valid": true,

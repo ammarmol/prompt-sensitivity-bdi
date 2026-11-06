@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Daniel",
   "persona_id": "2",
+  "erisk_patient_id": 3,
   "persona_original_name": "Amara",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -22,7 +23,7 @@
     "Suicidal thoughts or wishes": 0,
     "Crying": 0,
     "Agitation": 0,
-    "Loss of interest": 0,
+    "Loss of interest": 1,
     "Indecisiveness": 0,
     "Worthlessness": 0,
     "Loss of energy": 0,
@@ -31,9 +32,9 @@
     "Changes in appetite": 0,
     "Concentration difficulty": 0,
     "Tiredness or fatigue": 0,
-    "Loss of interest in sex": 0
+    "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 0,
+  "predicted_bdi_total": 2,
   "predicted_category": "minimal",
   "n_invalid_turns": 0,
   "history": [
@@ -118,29 +119,29 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
+        "Sadness": 3,
         "Pessimism": 2,
         "Past failure": 2,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
-        "Punishment feelings": 0,
+        "Punishment feelings": 1,
         "Self-dislike": 2,
-        "Self-criticalness": 0,
+        "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 2,
         "Crying": 0,
-        "Agitation": 0,
+        "Agitation": 1,
         "Loss of interest": 1,
         "Indecisiveness": 1,
         "Worthlessness": 2,
         "Loss of energy": 2,
         "Changes in sleeping pattern": 2,
-        "Irritability": 0,
+        "Irritability": 1,
         "Changes in appetite": 0,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 26,
+      "aggregated_bdi_total": 31,
       "samples": [
         {
           "valid": true,
@@ -345,7 +346,7 @@
         "Suicidal thoughts or wishes": 0,
         "Crying": 0,
         "Agitation": 0,
-        "Loss of interest": 0,
+        "Loss of interest": 1,
         "Indecisiveness": 0,
         "Worthlessness": 0,
         "Loss of energy": 0,
@@ -354,9 +355,9 @@
         "Changes in appetite": 0,
         "Concentration difficulty": 0,
         "Tiredness or fatigue": 0,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 0,
+      "aggregated_bdi_total": 2,
       "samples": [
         {
           "valid": true,

@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amir",
   "persona_id": "12",
+  "erisk_patient_id": 13,
   "persona_original_name": "Laura",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -287,7 +288,7 @@
         "Loss of pleasure": 0,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
-        "Self-dislike": 0,
+        "Self-dislike": 1,
         "Self-criticalness": 0,
         "Suicidal thoughts or wishes": 0,
         "Crying": 2,
@@ -303,7 +304,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 13,
+      "aggregated_bdi_total": 14,
       "samples": [
         {
           "valid": true,
@@ -500,9 +501,9 @@
         "Sadness": 2,
         "Pessimism": 2,
         "Past failure": 1,
-        "Loss of pleasure": 0,
+        "Loss of pleasure": 1,
         "Guilty feelings": 2,
-        "Punishment feelings": 0,
+        "Punishment feelings": 1,
         "Self-dislike": 2,
         "Self-criticalness": 2,
         "Suicidal thoughts or wishes": 2,
@@ -512,14 +513,14 @@
         "Indecisiveness": 1,
         "Worthlessness": 2,
         "Loss of energy": 1,
-        "Changes in sleeping pattern": 0,
-        "Irritability": 0,
+        "Changes in sleeping pattern": 1,
+        "Irritability": 1,
         "Changes in appetite": 0,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 27,
+      "aggregated_bdi_total": 31,
       "samples": [
         {
           "valid": false,

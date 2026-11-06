@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "8",
+  "erisk_patient_id": 9,
   "persona_original_name": "Ethan",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -28,12 +29,12 @@
     "Loss of energy": 0,
     "Changes in sleeping pattern": 0,
     "Irritability": 0,
-    "Changes in appetite": 0,
+    "Changes in appetite": 1,
     "Concentration difficulty": 0,
     "Tiredness or fatigue": 0,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 4,
+  "predicted_bdi_total": 5,
   "predicted_category": "minimal",
   "n_invalid_turns": 0,
   "history": [
@@ -210,12 +211,12 @@
         "Loss of energy": 0,
         "Changes in sleeping pattern": 0,
         "Irritability": 0,
-        "Changes in appetite": 0,
+        "Changes in appetite": 1,
         "Concentration difficulty": 0,
         "Tiredness or fatigue": 0,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 4,
+      "aggregated_bdi_total": 5,
       "samples": [
         {
           "valid": false,

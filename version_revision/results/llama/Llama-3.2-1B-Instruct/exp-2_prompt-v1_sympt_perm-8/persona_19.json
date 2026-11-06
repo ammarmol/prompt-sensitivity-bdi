@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amara",
   "persona_id": "19",
+  "erisk_patient_id": 20,
   "persona_original_name": "Sofia",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -43,19 +44,19 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
+        "Sadness": 3,
         "Pessimism": 2,
         "Past failure": 0,
         "Loss of pleasure": 1,
         "Guilty feelings": 0,
         "Punishment feelings": 2,
-        "Self-dislike": 0,
+        "Self-dislike": 1,
         "Self-criticalness": 1,
-        "Suicidal thoughts or wishes": 0,
+        "Suicidal thoughts or wishes": 1,
         "Crying": 2,
         "Agitation": 1,
         "Loss of interest": 1,
-        "Indecisiveness": 0,
+        "Indecisiveness": 1,
         "Worthlessness": 0,
         "Loss of energy": 1,
         "Changes in sleeping pattern": 1,
@@ -63,9 +64,9 @@
         "Changes in appetite": 1,
         "Concentration difficulty": 1,
         "Tiredness or fatigue": 1,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 19,
+      "aggregated_bdi_total": 24,
       "samples": [
         {
           "valid": true,

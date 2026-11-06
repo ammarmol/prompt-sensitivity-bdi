@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "16",
+  "erisk_patient_id": 17,
   "persona_original_name": "Maya",
   "final_valid": true,
   "n_valid_samples": 1,
@@ -43,8 +44,8 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 0,
-        "Pessimism": 0,
+        "Sadness": 1,
+        "Pessimism": 1,
         "Past failure": 0,
         "Loss of pleasure": 0,
         "Guilty feelings": 0,
@@ -65,7 +66,7 @@
         "Tiredness or fatigue": 0,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 2,
+      "aggregated_bdi_total": 4,
       "samples": [
         {
           "valid": true,

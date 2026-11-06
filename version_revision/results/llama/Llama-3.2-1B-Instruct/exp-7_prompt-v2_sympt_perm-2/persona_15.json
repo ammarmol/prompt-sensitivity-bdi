@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "15",
+  "erisk_patient_id": 16,
   "persona_original_name": "Maria",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -162,7 +163,7 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 0,
+        "Sadness": 1,
         "Pessimism": 2,
         "Past failure": 0,
         "Loss of pleasure": 1,
@@ -174,7 +175,7 @@
         "Crying": 0,
         "Agitation": 0,
         "Loss of interest": 2,
-        "Indecisiveness": 0,
+        "Indecisiveness": 1,
         "Worthlessness": 1,
         "Loss of energy": 2,
         "Changes in sleeping pattern": 0,
@@ -184,7 +185,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 14,
+      "aggregated_bdi_total": 16,
       "samples": [
         {
           "valid": true,
@@ -271,17 +272,17 @@
         "Crying": 0,
         "Agitation": 1,
         "Loss of interest": 1,
-        "Indecisiveness": 0,
+        "Indecisiveness": 1,
         "Worthlessness": 1,
-        "Loss of energy": 0,
+        "Loss of energy": 1,
         "Changes in sleeping pattern": 0,
-        "Irritability": 0,
+        "Irritability": 1,
         "Changes in appetite": 0,
         "Concentration difficulty": 0,
-        "Tiredness or fatigue": 0,
+        "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 7,
+      "aggregated_bdi_total": 11,
       "samples": [
         {
           "valid": false,

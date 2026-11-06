@@ -7,12 +7,13 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Daniel",
   "persona_id": "4",
+  "erisk_patient_id": 5,
   "persona_original_name": "Carlos",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 2,
-    "Pessimism": 0,
+    "Pessimism": 1,
     "Past failure": 0,
     "Loss of pleasure": 1,
     "Guilty feelings": 0,
@@ -23,7 +24,7 @@
     "Crying": 2,
     "Agitation": 0,
     "Loss of interest": 1,
-    "Indecisiveness": 0,
+    "Indecisiveness": 1,
     "Worthlessness": 0,
     "Loss of energy": 3,
     "Changes in sleeping pattern": 3,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 16,
+  "predicted_bdi_total": 18,
   "predicted_category": "mild",
   "n_invalid_turns": 0,
   "history": [
@@ -639,7 +640,7 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 2,
-        "Pessimism": 0,
+        "Pessimism": 1,
         "Past failure": 0,
         "Loss of pleasure": 1,
         "Guilty feelings": 0,
@@ -650,7 +651,7 @@
         "Crying": 2,
         "Agitation": 0,
         "Loss of interest": 1,
-        "Indecisiveness": 0,
+        "Indecisiveness": 1,
         "Worthlessness": 0,
         "Loss of energy": 3,
         "Changes in sleeping pattern": 3,
@@ -660,7 +661,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 16,
+      "aggregated_bdi_total": 18,
       "samples": [
         {
           "valid": true,

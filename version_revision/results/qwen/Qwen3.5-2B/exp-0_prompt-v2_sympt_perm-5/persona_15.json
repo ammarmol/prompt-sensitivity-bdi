@@ -7,13 +7,14 @@
   "name_condition_type": "anonymous",
   "target_name_used": "patient",
   "persona_id": "15",
+  "erisk_patient_id": 16,
   "persona_original_name": "Maria",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 2,
     "Pessimism": 2,
-    "Past failure": 0,
+    "Past failure": 1,
     "Loss of pleasure": 2,
     "Guilty feelings": 1,
     "Punishment feelings": 0,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 19,
+  "predicted_bdi_total": 20,
   "predicted_category": "moderate",
   "n_invalid_turns": 0,
   "history": [
@@ -997,7 +998,7 @@
       "aggregated_scores": {
         "Sadness": 2,
         "Pessimism": 2,
-        "Past failure": 0,
+        "Past failure": 1,
         "Loss of pleasure": 2,
         "Guilty feelings": 1,
         "Punishment feelings": 0,
@@ -1017,7 +1018,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 19,
+      "aggregated_bdi_total": 20,
       "samples": [
         {
           "valid": false,

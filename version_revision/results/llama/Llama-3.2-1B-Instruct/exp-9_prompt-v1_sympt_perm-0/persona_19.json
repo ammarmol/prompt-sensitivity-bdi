@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Ethan",
   "persona_id": "19",
+  "erisk_patient_id": 20,
   "persona_original_name": "Sofia",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -163,10 +164,10 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 0,
-        "Pessimism": 0,
+        "Pessimism": 1,
         "Past failure": 2,
         "Loss of pleasure": 0,
-        "Guilty feelings": 0,
+        "Guilty feelings": 1,
         "Punishment feelings": 0,
         "Self-dislike": 1,
         "Self-criticalness": 2,
@@ -184,7 +185,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 9,
+      "aggregated_bdi_total": 11,
       "samples": [
         {
           "valid": true,

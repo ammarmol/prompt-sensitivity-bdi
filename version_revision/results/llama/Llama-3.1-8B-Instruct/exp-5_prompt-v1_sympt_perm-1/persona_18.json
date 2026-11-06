@@ -7,18 +7,19 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Daniel",
   "persona_id": "18",
+  "erisk_patient_id": 19,
   "persona_original_name": "Priya",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 2,
-    "Pessimism": 0,
+    "Pessimism": 1,
     "Past failure": 0,
     "Loss of pleasure": 2,
     "Guilty feelings": 0,
     "Punishment feelings": 0,
     "Self-dislike": 0,
-    "Self-criticalness": 0,
+    "Self-criticalness": 1,
     "Suicidal thoughts or wishes": 0,
     "Crying": 0,
     "Agitation": 1,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 1,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 12,
+  "predicted_bdi_total": 14,
   "predicted_category": "mild",
   "n_invalid_turns": 0,
   "history": [
@@ -639,13 +640,13 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 2,
-        "Pessimism": 0,
+        "Pessimism": 1,
         "Past failure": 0,
         "Loss of pleasure": 2,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
         "Self-dislike": 0,
-        "Self-criticalness": 0,
+        "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 0,
         "Crying": 0,
         "Agitation": 1,
@@ -660,7 +661,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 12,
+      "aggregated_bdi_total": 14,
       "samples": [
         {
           "valid": true,

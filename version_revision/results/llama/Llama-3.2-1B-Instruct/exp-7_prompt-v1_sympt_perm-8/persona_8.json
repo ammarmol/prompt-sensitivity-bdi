@@ -7,13 +7,14 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "8",
+  "erisk_patient_id": 9,
   "persona_original_name": "Ethan",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 1,
     "Pessimism": 2,
-    "Past failure": 0,
+    "Past failure": 1,
     "Loss of pleasure": 1,
     "Guilty feelings": 0,
     "Punishment feelings": 0,
@@ -31,9 +32,9 @@
     "Changes in appetite": 0,
     "Concentration difficulty": 1,
     "Tiredness or fatigue": 2,
-    "Loss of interest in sex": 0
+    "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 20,
+  "predicted_bdi_total": 22,
   "predicted_category": "moderate",
   "n_invalid_turns": 0,
   "history": [
@@ -171,7 +172,7 @@
         "Self-dislike": 0,
         "Self-criticalness": 0,
         "Suicidal thoughts or wishes": 0,
-        "Crying": 0,
+        "Crying": 1,
         "Agitation": 0,
         "Loss of interest": 0,
         "Indecisiveness": 0,
@@ -184,7 +185,7 @@
         "Tiredness or fatigue": 0,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 0,
+      "aggregated_bdi_total": 1,
       "samples": [
         {
           "valid": true,
@@ -261,7 +262,7 @@
       "aggregated_scores": {
         "Sadness": 1,
         "Pessimism": 2,
-        "Past failure": 0,
+        "Past failure": 1,
         "Loss of pleasure": 1,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
@@ -279,9 +280,9 @@
         "Changes in appetite": 0,
         "Concentration difficulty": 1,
         "Tiredness or fatigue": 2,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 20,
+      "aggregated_bdi_total": 22,
       "samples": [
         {
           "valid": true,

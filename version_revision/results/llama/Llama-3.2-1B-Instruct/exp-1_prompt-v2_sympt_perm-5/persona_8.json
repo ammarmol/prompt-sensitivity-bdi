@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Alex",
   "persona_id": "8",
+  "erisk_patient_id": 9,
   "persona_original_name": "Ethan",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -56,16 +57,16 @@
         "Agitation": 2,
         "Loss of interest": 2,
         "Indecisiveness": 2,
-        "Worthlessness": 2,
-        "Loss of energy": 2,
-        "Changes in sleeping pattern": 0,
+        "Worthlessness": 3,
+        "Loss of energy": 3,
+        "Changes in sleeping pattern": 1,
         "Irritability": 2,
         "Changes in appetite": 0,
         "Concentration difficulty": 2,
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 34,
+      "aggregated_bdi_total": 37,
       "samples": [
         {
           "valid": true,

@@ -73,8 +73,21 @@ def load_corpus(path):
         data = json.load(f)
     return data
 
+def erisk_category(s):
+    """Severity category with the eRisk 2026 cut-offs (Eq. 1 of the paper), the ones used
+    by the official evaluation. They differ from the BDI-II manual cut-offs (0-13, 14-19,
+    20-28, 29-63)."""
+    if s <= 9: return "minimal"
+    if s <= 18: return "mild"
+    if s <= 29: return "moderate"
+    return "severe"
+
 def load_gold(path):
-    """Optional: jsonl with at least {persona_id / LLM, bdi_score, ...}."""
+    """Gold profiles keyed by the transcript id (`LLM` field).
+
+    `LLM` is the index of the official eRisk adapter (patient-00 ... patient-19) and the
+    official persona id is `LLM + 1` (`patient_id` in the gold file), the same join used by
+    the official evaluation and by evaluate.py / compute_metrics.py."""
     if path is None: return {}
     gold = {}
     with open(path, encoding="utf-8") as f:
@@ -82,18 +95,9 @@ def load_gold(path):
             line = line.strip()
             if not line: continue
             rec = json.loads(line)
-            pid = str(rec.get("LLM", rec.get("persona_id", rec.get("patient_id"))))
-            
-            # Infer depression category if not present
             if "bdi_score" in rec and "depression_category" not in rec:
-                s = rec["bdi_score"]
-                if s <= 13: cat = "minimal"
-                elif s <= 19: cat = "mild"
-                elif s <= 28: cat = "moderate"
-                else: cat = "severe"
-                rec["depression_category"] = cat
-                
-            gold[pid] = rec
+                rec["depression_category"] = erisk_category(rec["bdi_score"])
+            gold[str(int(rec["patient_id"]) - 1)] = rec
     return gold
 
 # Build per-message / per-conversation dataframes
@@ -254,7 +258,7 @@ def report_gold_data(gold, out_dir):
     for pid, g in gold.items():
         symps = ", ".join(g.get("patient_key_symptoms", []))
         rows.append({
-            "ID": pid,
+            "ID": str(g.get("patient_id", pid)),
             "Name": g.get("patient_name", f"Patient {pid}"),
             "BDI-II Score": g.get("bdi_score", np.nan),
             "Severity": g.get("depression_category", "N/A"),
@@ -322,6 +326,13 @@ def main():
 
     # Export tables for the paper (LaTeX-ready)
     summary_tex = conv_df[["persona_id","n_exchanges","total_words"]].round(1)
+    if gold:
+        summary_tex.insert(0, "patient_id", summary_tex["persona_id"].map(lambda p: gold[p]["patient_id"]))
+        summary_tex.insert(1, "name", summary_tex["persona_id"].map(lambda p: gold[p]["patient_name"]))
+        summary_tex.insert(2, "bdi", summary_tex["persona_id"].map(lambda p: gold[p]["bdi_score"]))
+        summary_tex.insert(3, "severity", summary_tex["persona_id"].map(lambda p: gold[p]["depression_category"]))
+        summary_tex = summary_tex.rename(columns={"persona_id": "LLM"}).sort_values("patient_id")
+        summary_tex.to_csv(out_dir / "table_corpus_per_persona.csv", index=False)
     summary_tex.to_latex(out_dir / "table_corpus_per_persona.tex", index=False)
     print(f"\n  → LaTeX table saved to {out_dir / 'table_corpus_per_persona.tex'}")
 

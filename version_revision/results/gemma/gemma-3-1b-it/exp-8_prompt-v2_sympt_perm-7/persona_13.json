@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Emma",
   "persona_id": "13",
+  "erisk_patient_id": 14,
   "persona_original_name": "Linda",
   "final_valid": true,
   "n_valid_samples": 1,
@@ -387,7 +388,7 @@
         "Self-dislike": 2,
         "Self-criticalness": 2,
         "Suicidal thoughts or wishes": 0,
-        "Crying": 0,
+        "Crying": 1,
         "Agitation": 1,
         "Loss of interest": 2,
         "Indecisiveness": 1,
@@ -398,9 +399,9 @@
         "Changes in appetite": 1,
         "Concentration difficulty": 1,
         "Tiredness or fatigue": 1,
-        "Loss of interest in sex": 0
+        "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 26,
+      "aggregated_bdi_total": 28,
       "samples": [
         {
           "valid": false,

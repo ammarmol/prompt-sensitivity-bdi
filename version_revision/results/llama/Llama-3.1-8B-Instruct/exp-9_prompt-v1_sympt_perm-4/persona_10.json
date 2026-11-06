@@ -7,13 +7,14 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Ethan",
   "persona_id": "10",
+  "erisk_patient_id": 11,
   "persona_original_name": "James",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
     "Sadness": 3,
     "Pessimism": 3,
-    "Past failure": 2,
+    "Past failure": 3,
     "Loss of pleasure": 2,
     "Guilty feelings": 3,
     "Punishment feelings": 2,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 3,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 34,
+  "predicted_bdi_total": 35,
   "predicted_category": "severe",
   "n_invalid_turns": 0,
   "history": [
@@ -521,7 +522,7 @@
       "aggregated_scores": {
         "Sadness": 3,
         "Pessimism": 3,
-        "Past failure": 2,
+        "Past failure": 3,
         "Loss of pleasure": 2,
         "Guilty feelings": 3,
         "Punishment feelings": 2,
@@ -541,7 +542,7 @@
         "Tiredness or fatigue": 3,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 34,
+      "aggregated_bdi_total": 35,
       "samples": [
         {
           "valid": false,

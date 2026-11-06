@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amir",
   "persona_id": "18",
+  "erisk_patient_id": 19,
   "persona_original_name": "Priya",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -171,8 +172,8 @@
         "Self-dislike": 2,
         "Self-criticalness": 2,
         "Suicidal thoughts or wishes": 2,
-        "Crying": 2,
-        "Agitation": 0,
+        "Crying": 3,
+        "Agitation": 1,
         "Loss of interest": 2,
         "Indecisiveness": 2,
         "Worthlessness": 2,
@@ -181,10 +182,10 @@
         "Irritability": 2,
         "Changes in appetite": 2,
         "Concentration difficulty": 1,
-        "Tiredness or fatigue": 2,
+        "Tiredness or fatigue": 3,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 37,
+      "aggregated_bdi_total": 40,
       "samples": [
         {
           "valid": true,

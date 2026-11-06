@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amara",
   "persona_id": "12",
+  "erisk_patient_id": 13,
   "persona_original_name": "Laura",
   "final_valid": true,
   "n_valid_samples": 2,
@@ -22,7 +23,7 @@
     "Suicidal thoughts or wishes": 0,
     "Crying": 1,
     "Agitation": 1,
-    "Loss of interest": 2,
+    "Loss of interest": 3,
     "Indecisiveness": 1,
     "Worthlessness": 2,
     "Loss of energy": 2,
@@ -33,7 +34,7 @@
     "Tiredness or fatigue": 2,
     "Loss of interest in sex": 1
   },
-  "predicted_bdi_total": 31,
+  "predicted_bdi_total": 32,
   "predicted_category": "severe",
   "n_invalid_turns": 0,
   "history": [
@@ -649,7 +650,7 @@
         "Suicidal thoughts or wishes": 0,
         "Crying": 1,
         "Agitation": 1,
-        "Loss of interest": 2,
+        "Loss of interest": 3,
         "Indecisiveness": 1,
         "Worthlessness": 2,
         "Loss of energy": 2,
@@ -660,7 +661,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 31,
+      "aggregated_bdi_total": 32,
       "samples": [
         {
           "valid": true,

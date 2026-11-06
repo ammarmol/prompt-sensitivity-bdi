@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amara",
   "persona_id": "12",
+  "erisk_patient_id": 13,
   "persona_original_name": "Laura",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -295,15 +296,15 @@
         "Loss of interest": 0,
         "Indecisiveness": 0,
         "Worthlessness": 0,
-        "Loss of energy": 0,
-        "Changes in sleeping pattern": 0,
+        "Loss of energy": 1,
+        "Changes in sleeping pattern": 1,
         "Irritability": 0,
         "Changes in appetite": 1,
         "Concentration difficulty": 0,
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 3,
+      "aggregated_bdi_total": 5,
       "samples": [
         {
           "valid": true,

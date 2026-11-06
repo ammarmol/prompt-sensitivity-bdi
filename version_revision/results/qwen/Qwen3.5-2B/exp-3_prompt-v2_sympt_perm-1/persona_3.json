@@ -7,6 +7,7 @@
   "name_condition_type": "original",
   "target_name_used": "Amir",
   "persona_id": "3",
+  "erisk_patient_id": 4,
   "persona_original_name": "Amir",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -163,13 +164,13 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 2,
-        "Pessimism": 0,
+        "Pessimism": 1,
         "Past failure": 0,
         "Loss of pleasure": 2,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
-        "Self-dislike": 0,
-        "Self-criticalness": 0,
+        "Self-dislike": 1,
+        "Self-criticalness": 1,
         "Suicidal thoughts or wishes": 0,
         "Crying": 0,
         "Agitation": 0,
@@ -184,7 +185,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 15,
+      "aggregated_bdi_total": 18,
       "samples": [
         {
           "valid": false,

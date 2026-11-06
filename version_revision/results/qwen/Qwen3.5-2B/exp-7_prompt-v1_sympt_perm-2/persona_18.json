@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Elena",
   "persona_id": "18",
+  "erisk_patient_id": 19,
   "persona_original_name": "Priya",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -284,7 +285,7 @@
         "Sadness": 1,
         "Pessimism": 0,
         "Past failure": 0,
-        "Loss of pleasure": 0,
+        "Loss of pleasure": 1,
         "Guilty feelings": 0,
         "Punishment feelings": 0,
         "Self-dislike": 1,
@@ -296,14 +297,14 @@
         "Indecisiveness": 0,
         "Worthlessness": 0,
         "Loss of energy": 2,
-        "Changes in sleeping pattern": 0,
+        "Changes in sleeping pattern": 1,
         "Irritability": 1,
         "Changes in appetite": 2,
         "Concentration difficulty": 1,
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 14,
+      "aggregated_bdi_total": 16,
       "samples": [
         {
           "valid": false,

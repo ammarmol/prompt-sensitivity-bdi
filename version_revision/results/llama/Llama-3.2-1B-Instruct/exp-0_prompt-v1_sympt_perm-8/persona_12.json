@@ -7,6 +7,7 @@
   "name_condition_type": "anonymous",
   "target_name_used": "patient",
   "persona_id": "12",
+  "erisk_patient_id": 13,
   "persona_original_name": "Laura",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -519,11 +520,11 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 2,
+        "Sadness": 3,
         "Pessimism": 3,
-        "Past failure": 2,
-        "Loss of pleasure": 2,
-        "Guilty feelings": 2,
+        "Past failure": 3,
+        "Loss of pleasure": 3,
+        "Guilty feelings": 3,
         "Punishment feelings": 2,
         "Self-dislike": 3,
         "Self-criticalness": 3,
@@ -531,8 +532,8 @@
         "Crying": 2,
         "Agitation": 2,
         "Loss of interest": 3,
-        "Indecisiveness": 2,
-        "Worthlessness": 2,
+        "Indecisiveness": 3,
+        "Worthlessness": 3,
         "Loss of energy": 2,
         "Changes in sleeping pattern": 2,
         "Irritability": 2,
@@ -541,7 +542,7 @@
         "Tiredness or fatigue": 2,
         "Loss of interest in sex": 2
       },
-      "aggregated_bdi_total": 47,
+      "aggregated_bdi_total": 53,
       "samples": [
         {
           "valid": false,

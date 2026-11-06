@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amir",
   "persona_id": "11",
+  "erisk_patient_id": 12,
   "persona_original_name": "Javier",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -113,7 +114,7 @@
         "Punishment feelings": 1,
         "Self-dislike": 1,
         "Self-criticalness": 1,
-        "Suicidal thoughts or wishes": 0,
+        "Suicidal thoughts or wishes": 1,
         "Crying": 1,
         "Agitation": 1,
         "Loss of interest": 1,
@@ -127,7 +128,7 @@
         "Tiredness or fatigue": 1,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 21,
+      "aggregated_bdi_total": 22,
       "samples": [
         {
           "valid": true,

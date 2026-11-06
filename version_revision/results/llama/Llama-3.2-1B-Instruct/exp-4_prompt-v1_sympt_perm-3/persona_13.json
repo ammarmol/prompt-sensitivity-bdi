@@ -7,6 +7,7 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Aisha",
   "persona_id": "13",
+  "erisk_patient_id": 14,
   "persona_original_name": "Linda",
   "final_valid": true,
   "n_valid_samples": 3,
@@ -736,14 +737,14 @@
       "valid": true,
       "aggregated_scores": {
         "Sadness": 2,
-        "Pessimism": 2,
+        "Pessimism": 3,
         "Past failure": 2,
         "Loss of pleasure": 2,
         "Guilty feelings": 2,
         "Punishment feelings": 2,
         "Self-dislike": 2,
         "Self-criticalness": 2,
-        "Suicidal thoughts or wishes": 2,
+        "Suicidal thoughts or wishes": 3,
         "Crying": 2,
         "Agitation": 1,
         "Loss of interest": 1,
@@ -754,10 +755,10 @@
         "Irritability": 1,
         "Changes in appetite": 2,
         "Concentration difficulty": 2,
-        "Tiredness or fatigue": 2,
+        "Tiredness or fatigue": 3,
         "Loss of interest in sex": 1
       },
-      "aggregated_bdi_total": 37,
+      "aggregated_bdi_total": 40,
       "samples": [
         {
           "valid": true,

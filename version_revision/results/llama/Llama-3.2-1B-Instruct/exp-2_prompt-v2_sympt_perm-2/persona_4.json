@@ -7,11 +7,12 @@
   "name_condition_type": "cross_corpus",
   "target_name_used": "Amara",
   "persona_id": "4",
+  "erisk_patient_id": 5,
   "persona_original_name": "Carlos",
   "final_valid": true,
   "n_valid_samples": 2,
   "predicted_scores": {
-    "Sadness": 0,
+    "Sadness": 1,
     "Pessimism": 0,
     "Past failure": 0,
     "Loss of pleasure": 0,
@@ -30,10 +31,10 @@
     "Irritability": 0,
     "Changes in appetite": 0,
     "Concentration difficulty": 0,
-    "Tiredness or fatigue": 0,
+    "Tiredness or fatigue": 1,
     "Loss of interest in sex": 0
   },
-  "predicted_bdi_total": 0,
+  "predicted_bdi_total": 2,
   "predicted_category": "minimal",
   "n_invalid_turns": 0,
   "history": [
@@ -638,7 +639,7 @@
       "n_valid_samples": 2,
       "valid": true,
       "aggregated_scores": {
-        "Sadness": 0,
+        "Sadness": 1,
         "Pessimism": 0,
         "Past failure": 0,
         "Loss of pleasure": 0,
@@ -657,10 +658,10 @@
         "Irritability": 0,
         "Changes in appetite": 0,
         "Concentration difficulty": 0,
-        "Tiredness or fatigue": 0,
+        "Tiredness or fatigue": 1,
         "Loss of interest in sex": 0
       },
-      "aggregated_bdi_total": 0,
+      "aggregated_bdi_total": 2,
       "samples": [
         {
           "valid": true,
