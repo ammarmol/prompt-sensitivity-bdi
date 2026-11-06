@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Averaging $n$ variants (mean aggregator) drawn from all 200. Agreement: same category from two disjoint sets of $n$ variants. $n_{0.9}$: variants needed for agreement $\geq 0.90$. Bias: mean predicted minus gold total (points); Bias/MAE: share of the mean absolute error accounted for by the absolute bias.}
+\label{tab:rq4}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Agreement} & \multicolumn{2}{c}{Accuracy, $n{=}10$} & & \multicolumn{2}{c}{Systematic error} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){9-10}
+Model & Size & $n{=}1$ & $n{=}5$ & $n{=}10$ & DCHR & ADODL & $n_{0.9}$ & Bias & Bias/MAE \\
+\midrule
+Gemma-3 & 1B & 0.65 & 0.80 & 0.86 & 0.36 & 0.839 & 40 & +5.4 & 51\% \\
+Gemma-3 & 12B & 0.80 & 0.93 & 0.97 & 0.29 & 0.841 & 5 & -8.6 & 85\% \\
+Gemma-3 & 27B & 0.77 & 0.89 & 0.93 & 0.46 & 0.862 & 10 & -8.1 & 91\% \\
+\addlinespace
+Llama-3 & 1B & 0.35 & 0.48 & 0.58 & 0.42 & 0.875 & -- & -4.4 & 35\% \\
+Llama-3 & 8B & 0.67 & 0.82 & 0.85 & 0.35 & 0.881 & 40 & +1.2 & 14\% \\
+\addlinespace
+Qwen-3.5 & 2B & 0.59 & 0.80 & 0.86 & 0.41 & 0.879 & 20 & -2.2 & 26\% \\
+Qwen-3.5 & 9B & 0.76 & 0.88 & 0.91 & 0.43 & 0.882 & 10 & -4.6 & 59\% \\
+Qwen-3.5 & 27B & 0.84 & 0.92 & 0.95 & 0.39 & 0.848 & 3 & -9.0 & 93\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

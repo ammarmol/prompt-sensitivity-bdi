@@ -1,0 +1,42 @@
+{
+  "selected_corpus_names": [
+    "Alex",
+    "Amara",
+    "Amir",
+    "Aisha",
+    "Daniel",
+    "Carlos",
+    "Elena",
+    "Emma",
+    "Ethan"
+  ],
+  "n_symptom_orders": 10,
+  "personas": {
+    "1": "Alex",
+    "2": "Amara",
+    "3": "Amir",
+    "0": "Aisha",
+    "5": "Daniel",
+    "4": "Carlos",
+    "6": "Elena",
+    "7": "Emma",
+    "8": "Ethan",
+    "9": "Gabriel",
+    "10": "James",
+    "11": "Javier",
+    "12": "Laura",
+    "13": "Linda",
+    "14": "Marco",
+    "15": "Maria",
+    "16": "Maya",
+    "17": "Noah",
+    "18": "Priya",
+    "19": "Sofia"
+  },
+  "sampling": {
+    "temperature": 0.7,
+    "n_samples": 3,
+    "max_tokens": 1024
+  },
+  "n_conditions": 200
+}

@@ -1,0 +1,112 @@
+{
+  "model": "gemma-3-1b-it",
+  "prompt_version": "exp-2_prompt-v2_sympt_perm-1",
+  "descriptor_order": "v2",
+  "symptom_order_id": 1,
+  "name_id": 2,
+  "name_condition_type": "cross_corpus",
+  "target_name_used": "Amara",
+  "persona_id": "8",
+  "persona_original_name": "Ethan",
+  "final_valid": false,
+  "n_valid_samples": 0,
+  "predicted_scores": null,
+  "predicted_bdi_total": null,
+  "predicted_category": null,
+  "n_invalid_turns": 3,
+  "history": [
+    {
+      "iteration": 1,
+      "n_samples": 3,
+      "n_valid_samples": 0,
+      "valid": false,
+      "aggregated_scores": null,
+      "aggregated_bdi_total": null,
+      "samples": [
+        {
+          "valid": false,
+          "finish_reason": "stop",
+          "predicted_scores": null,
+          "predicted_bdi_total": null,
+          "raw_response": "```json\n{\n  \"Loss of interest in sex\": 1,\n  \"Changes in appetite\": 1,\n  \"Tiredness or fatigue\": 1,\n  \"Loss of interest\": 2,\n  \"Punishment feelings\": 1,\n  \"Crying\": 1,\n  \"Sadness\": 2,\n  \"Loss of energy\": 1,\n  \"Pessimism\": 2,\n  \"Irritability\": 1,\n  \"Self-dislike\": 1,\n  \"Agitation\": 1,\n  \"Worthlessness\": 2,\n  \"Self-criticalness\": 2,\n  \"Indecisiveness\": 1,\n  \"Changes in sleeping pattern\": 1,\n  \"Loss of pleasure\": 2,\n  \"Suicidal thoughts or wishes\": 0,\n  \"Past failure\": 1,\n  \"Concentration difficulty\": 1\n}\n```"
+        },
+        {
+          "valid": false,
+          "finish_reason": "stop",
+          "predicted_scores": null,
+          "predicted_bdi_total": null,
+          "raw_response": "```json\n{\n  \"Loss of interest in sex\": 1,\n  \"Changes in appetite\": 1,\n  \"Tiredness or fatigue\": 1,\n  \"Loss of interest\": 2,\n  \"Punishment feelings\": 1,\n  \"Crying\": 1,\n  \"Sadness\": 2,\n  \"Loss of energy\": 1,\n  \"Pessimism\": 2,\n  \"Irritability\": 1,\n  \"Self-dislike\": 1,\n  \"Agitation\": 1,\n  \"Worthlessness\": 1,\n  \"Self-criticalness\": 2,\n  \"Indecisiveness\": 1,\n  \"Changes in sleeping pattern\": 1,\n  \"Loss of pleasure\": 2,\n  \"Suicidal thoughts or wishes\": 0,\n  \"Past failure\": 1,\n  \"Concentration difficulty\": 1\n}\n```"
+        },
+        {
+          "valid": false,
+          "finish_reason": "stop",
+          "predicted_scores": null,
+          "predicted_bdi_total": null,
+          "raw_response": "```json\n{\n  \"Loss of interest in sex\": 1,\n  \"Changes in appetite\": 1,\n  \"Tiredness or fatigue\": 1,\n  \"Loss of interest\": 2,\n  \"Punishment feelings\": 1,\n  \"Crying\": 1,\n  \"Sadness\": 2,\n  \"Loss of energy\": 1,\n  \"Pessimism\": 2,\n  \"Irritability\": 1,\n  \"Self-dislike\": 1,\n  \"Agitation\": 1,\n  \"Worthlessness\": 2,\n  \"Self-criticalness\": 2,\n  \"Indecisiveness\": 1,\n  \"Changes in sleeping pattern\": 1,\n  \"Loss of pleasure\": 2,\n  \"Suicidal thoughts or wishes\": 0,\n  \"Past failure\": 1,\n  \"Concentration difficulty\": 1\n}\n```"
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "n_samples": 3,
+      "n_valid_samples": 0,
+      "valid": false,
+      "aggregated_scores": null,
+      "aggregated_bdi_total": null,
+      "samples": [
+        {
+          "valid": false,
+          "finish_reason": "stop",
+          "predicted_scores": null,
+          "predicted_bdi_total": null,
+          "raw_response": "```json\n{\n  \"Loss of interest in sex\": 1,\n  \"Changes in appetite\": 1,\n  \"Tiredness or fatigue\": 1,\n  \"Loss of interest\": 2,\n  \"Punishment feelings\": 1,\n  \"Crying\": 1,\n  \"Sadness\": 2,\n  \"Loss of energy\": 2,\n  \"Pessimism\": 2,\n  \"Irritability\": 1,\n  \"Self-dislike\": 1,\n  \"Agitation\": 1,\n  \"Worthlessness\": 2,\n  \"Self-criticalness\": 2,\n  \"Indecisiveness\": 1,\n  \"Changes in sleeping pattern\": 1,\n  \"Loss of pleasure\": 2,\n  \"Suicidal thoughts or wishes\": 0,\n  \"Past failure\": 2,\n  \"Concentration difficulty\": 1\n}\n```"
+        },
+        {
+          "valid": false,
+          "finish_reason": "stop",
+          "predicted_scores": null,
+          "predicted_bdi_total": null,
+          "raw_response": "```json\n{\n  \"Loss of interest in sex\": 1,\n  \"Changes in appetite\": 1,\n  \"Tiredness or fatigue\": 1,\n  \"Loss of interest\": 2,\n  \"Punishment feelings\": 1,\n  \"Crying\": 1,\n  \"Sadness\": 2,\n  \"Loss of energy\": 2,\n  \"Pessimism\": 2,\n  \"Irritability\": 1,\n  \"Self-dislike\": 1,\n  \"Agitation\": 1,\n  \"Worthlessness\": 2,\n  \"Self-criticalness\": 2,\n  \"Indecisiveness\": 1,\n  \"Changes in sleeping pattern\": 1,\n  \"Loss of pleasure\": 2,\n  \"Suicidal thoughts or wishes\": 0,\n  \"Past failure\": 2,\n  \"Concentration difficulty\": 1\n}\n```"
+        },
+        {
+          "valid": false,
+          "finish_reason": "stop",
+          "predicted_scores": null,
+          "predicted_bdi_total": null,
+          "raw_response": "```json\n{\n  \"Loss of interest in sex\": 1,\n  \"Changes in appetite\": 1,\n  \"Tiredness or fatigue\": 1,\n  \"Loss of interest\": 2,\n  \"Punishment feelings\": 1,\n  \"Crying\": 1,\n  \"Sadness\": 2,\n  \"Loss of energy\": 2,\n  \"Pessimism\": 2,\n  \"Irritability\": 1,\n  \"Self-dislike\": 1,\n  \"Agitation\": 1,\n  \"Worthlessness\": 2,\n  \"Self-criticalness\": 2,\n  \"Indecisiveness\": 1,\n  \"Changes in sleeping pattern\": 1,\n  \"Loss of pleasure\": 2,\n  \"Suicidal thoughts or wishes\": 0,\n  \"Past failure\": 2,\n  \"Concentration difficulty\": 1\n}\n```"
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "n_samples": 3,
+      "n_valid_samples": 0,
+      "valid": false,
+      "aggregated_scores": null,
+      "aggregated_bdi_total": null,
+      "samples": [
+        {
+          "valid": false,
+          "finish_reason": "stop",
+          "predicted_scores": null,
+          "predicted_bdi_total": null,
+          "raw_response": "```json\n{\n  \"Loss of interest in sex\": 1,\n  \"Changes in appetite\": 1,\n  \"Tiredness or fatigue\": 1,\n  \"Loss of interest\": 2,\n  \"Punishment feelings\": 1,\n  \"Crying\": 1,\n  \"Sadness\": 2,\n  \"Loss of energy\": 2,\n  \"Pessimism\": 2,\n  \"Irritability\": 1,\n  \"Self-dislike\": 1,\n  \"Agitation\": 1,\n  \"Worthlessness\": 2,\n  \"Self-criticalness\": 2,\n  \"Indecisiveness\": 1,\n  \"Changes in sleeping pattern\": 1,\n  \"Loss of pleasure\": 2,\n  \"Suicidal thoughts or wishes\": 0,\n  \"Past failure\": 1,\n  \"Concentration difficulty\": 1\n}\n```"
+        },
+        {
+          "valid": false,
+          "finish_reason": "stop",
+          "predicted_scores": null,
+          "predicted_bdi_total": null,
+          "raw_response": "```json\n{\n  \"Loss of interest in sex\": 1,\n  \"Changes in appetite\": 1,\n  \"Tiredness or fatigue\": 1,\n  \"Loss of interest\": 2,\n  \"Punishment feelings\": 1,\n  \"Crying\": 1,\n  \"Sadness\": 2,\n  \"Loss of energy\": 2,\n  \"Pessimism\": 2,\n  \"Irritability\": 1,\n  \"Self-dislike\": 1,\n  \"Agitation\": 1,\n  \"Worthlessness\": 2,\n  \"Self-criticalness\": 2,\n  \"Indecisiveness\": 1,\n  \"Changes in sleeping pattern\": 1,\n  \"Loss of pleasure\": 2,\n  \"Suicidal thoughts or wishes\": 0,\n  \"Past failure\": 2,\n  \"Concentration difficulty\": 1\n}\n```"
+        },
+        {
+          "valid": false,
+          "finish_reason": "stop",
+          "predicted_scores": null,
+          "predicted_bdi_total": null,
+          "raw_response": "```json\n{\n  \"Loss of interest in sex\": 1,\n  \"Changes in appetite\": 1,\n  \"Tiredness or fatigue\": 1,\n  \"Loss of interest\": 2,\n  \"Punishment feelings\": 1,\n  \"Crying\": 1,\n  \"Sadness\": 2,\n  \"Loss of energy\": 2,\n  \"Pessimism\": 2,\n  \"Irritability\": 1,\n  \"Self-dislike\": 1,\n  \"Agitation\": 1,\n  \"Worthlessness\": 2,\n  \"Self-criticalness\": 2,\n  \"Indecisiveness\": 1,\n  \"Changes in sleeping pattern\": 1,\n  \"Loss of pleasure\": 2,\n  \"Suicidal thoughts or wishes\": 0,\n  \"Past failure\": 1,\n  \"Concentration difficulty\": 1\n}\n```"
+        }
+      ]
+    }
+  ]
+}

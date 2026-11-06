@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Variance of the total score attributable to each perturbation factor (main effect plus persona$\times$factor interaction; points$^2$), signed descriptor effect (V2$-$V1, points) and difference between symptom order and the other two factors. Brackets: 95\% persona-bootstrap intervals. Full decomposition in Table~\ref{tab:app_variance_decomposition}.}
+\label{tab:rq1_factors}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Factor variance (points$^2$)} & \multicolumn{2}{c}{Symptom order minus} & Descriptor effect \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Model & Size & Descriptor & Symptom & Name & Name & Descriptor & V2$-$V1 (points) \\
+\midrule
+Gemma-3 & 1B & 5.30 & 9.29 & 0.06 & 9.24 [6.77, 11.89] & 3.99 [0.59, 7.65] & 2.86 [2.18, 3.60] \\
+Gemma-3 & 12B & 0.75 & 3.10 & 0.04 & 3.06 [1.76, 4.52] & 2.35 [0.85, 4.02] & 0.64 [0.19, 1.15] \\
+Gemma-3 & 27B & 0.98 & 2.92 & 0.03 & 2.89 [1.85, 3.97] & 1.94 [1.15, 2.79] & -1.11 [-1.50, -0.73] \\
+\addlinespace
+Llama-3 & 1B & 31.79 & 36.99 & 0.00 & 36.99 [28.30, 44.41] & 5.20 [-0.62, 11.91] & -7.75 [-8.76, -6.65] \\
+Llama-3 & 8B & 0.14 & 4.81 & 0.21 & 4.60 [2.58, 6.91] & 4.67 [2.64, 7.14] & 0.42 [0.19, 0.69] \\
+\addlinespace
+Qwen-3.5 & 2B & 1.47 & 8.56 & 0.43 & 8.13 [6.05, 10.33] & 7.08 [4.94, 9.47] & -1.45 [-1.87, -0.96] \\
+Qwen-3.5 & 9B & 0.04 & 0.98 & 0.01 & 0.98 [0.52, 1.47] & 0.94 [0.50, 1.48] & 0.09 [-0.08, 0.28] \\
+Qwen-3.5 & 27B & 0.08 & 0.60 & 0.02 & 0.59 [0.28, 0.95] & 0.53 [0.24, 0.88] & -0.23 [-0.40, -0.07] \\
+\bottomrule
+\end{tabular}
+\end{table*}

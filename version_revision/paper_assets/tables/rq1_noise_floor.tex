@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Sampling noise vs.\ prompt effect, both from single completions (not medians). Disagreement: probability that two completions fall in different categories (same prompt vs.\ different variants of the same persona); ratio = within/between. Variance shares as a percentage of the total variance of the completion totals.}
+\label{tab:noise}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Disagreement} & \multicolumn{3}{c}{Variance share} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Model & Size & Within & Between & Ratio & Persona & Perturbation & Sampling \\
+\midrule
+Gemma-3 & 1B & 7.4\% & 35.9\% & 0.21 & 35\% & 55\% & 10\% \\
+Gemma-3 & 12B & 8.6\% & 21.9\% & 0.39 & 88\% & 9\% & 3\% \\
+Gemma-3 & 27B & 6.8\% & 23.2\% & 0.29 & 92\% & 6\% & 2\% \\
+\addlinespace
+Llama-3 & 1B & 60.9\% & 66.5\% & 0.92 & 11\% & 18\% & 71\% \\
+Llama-3 & 8B & 37.2\% & 40.7\% & 0.91 & 80\% & 3\% & 17\% \\
+\addlinespace
+Qwen-3.5 & 2B & 46.7\% & 51.2\% & 0.91 & 61\% & 8\% & 31\% \\
+Qwen-3.5 & 9B & 30.1\% & 31.9\% & 0.94 & 88\% & 1\% & 11\% \\
+Qwen-3.5 & 27B & 21.2\% & 22.6\% & 0.94 & 91\% & 1\% & 8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
