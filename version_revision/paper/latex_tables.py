@@ -78,10 +78,15 @@ OBSOLETE_FIGURES = [
 CAPTIONS = {
     "overview_dispersion": (
         rf"Score dispersion, agreement and category flip rate per model across the {N_VARIANTS} prompt variants. "
-        r"SD and MAD are the standard deviation and the median absolute deviation of the total score within "
-        r"each persona (BDI-II points, mean over personas). $\kappa$ is Fleiss' kappa over the four categories "
-        r"and ICC is ICC(A,1) of the total score, both over the variants valid for all personas. "
-        r"$\phi^{*}$ is the flip rate counting invalid variants as flips."),
+        r"SD is the standard deviation of the total score within each persona (BDI-II points, mean over "
+        r"personas). $\kappa$ is Fleiss' kappa over the four categories and ICC is ICC(A,1) of the total score, "
+        r"both over the variants valid for all personas. Brackets: 95\% persona-bootstrap percentile intervals "
+        r"(1{,}000 resamples of the 20 personas). MAD, the flip rate counting invalid variants as flips and the "
+        r"share of invalid variants are in Table~\ref{tab:app_dispersion_extra}."),
+    "dispersion_extra": (
+        r"Additional dispersion metrics of Table~\ref{tab:dispersion}. MAD is the median absolute deviation of "
+        r"the total score within each persona (BDI-II points, mean over personas). $\phi^{*}$ is the flip rate "
+        r"counting invalid variants as flips, and Inv.\ the share of invalid variants."),
     "rq1_factors": (
         r"Variance of the total score attributable to each perturbation factor (main effect plus "
         r"persona$\times$factor interaction; points$^2$), signed descriptor effect (V2$-$V1, points) and "
@@ -124,8 +129,6 @@ CAPTIONS = {
                  r"(points$^2$) as in Table~\ref{tab:rq1_factors}; ratio as in Table~\ref{tab:noise}; bias as in "
                  r"Table~\ref{tab:erisk_metrics}. Invalid variants are imputed as in Table~\ref{tab:rq1_factors} "
                  r"(4.4\% in Llama-3 1B, 1.4\% in Gemma-3 1B, at most 0.6\% in the other models)."),
-    "stability_ci": (r"Model-level stability metrics of Table~\ref{tab:dispersion} with 95\% persona-bootstrap "
-                     r"percentile intervals (1{,}000 resamples of the 20 personas with replacement)."),
     "zero_coverage": (r"Items scored 0, averaged over all 200 variants. Bias: mean predicted minus gold total "
                       r"(points). Items at 0: of the 21. Key symptoms at 0: share of the four gold key symptoms "
                       r"scored 0. Gold total unreachable: share of variants whose items not scored 0 could not "
@@ -282,24 +285,22 @@ def save_figure(fig, path, tight=True):
 
 def table_overview_dispersion(df, path):
     def cells(r):
-        flip, files = r["flip_summary"], r["file_stats"]
+        flip, c = r["flip_summary"], r["stab_ci"] or {}
         n20 = flip.get("n_personas_over_20pct")
-        return [fmt(r["mean_bdi"], 1), fmt(r["mean_sd"], 2), fmt(r["mean_mad"], 2),
-                fmt(r["fleiss_kappa"]), fmt(r["icc_a1"]),
-                pct(flip["mean_phi"]), pct(flip["median_phi"]),
+        fl = c.get("mean_flip_ci")
+        flip_ci = "--" if not fl else f"{flip['mean_phi'] * 100:.1f} [{fl[0] * 100:.1f}, {fl[1] * 100:.1f}]"
+        return [fmt(r["mean_bdi"], 1), fmt(r["mean_sd"], 2),
+                fmt_ci(r["fleiss_kappa"], c.get("fleiss_kappa_ci"), 3), fmt_ci(r["icc_a1"], c.get("icc_a1_ci"), 3),
+                flip_ci, f"{flip['median_phi'] * 100:.1f}",
                 "--" if n20 is None else str(n20),
-                str(flip.get("n_personas_over_threshold", "--")),
-                f"{pct(flip['max_phi'])} ({flip['max_phi_persona_name']})",
-                pct(r["flip_cons"]), pct(files.get("pct_invalid") or 0)]
+                f"{flip['max_phi'] * 100:.1f} ({flip['max_phi_persona_name']})"]
 
     header = [
-        r" & & \multicolumn{3}{c}{Score dispersion} & \multicolumn{2}{c}{Agreement} & \multicolumn{5}{c}{Flip rate ($\phi$)} & "
-        r"\multicolumn{2}{c}{Invalid variants} \\",
-        r"\cmidrule(lr){3-5} \cmidrule(lr){6-7} \cmidrule(lr){8-12} \cmidrule(lr){13-14}",
-        r"Model & Size & Mean BDI & SD & MAD & $\kappa$ & ICC & Mean & Median & \# Pers.\ $>20\%$ & "
-        r"\# Pers.\ $>50\%$ & Max (persona) & $\phi^{*}$ & Inv.\ \\"]
+        r" & & \multicolumn{2}{c}{Score} & \multicolumn{2}{c}{Agreement} & \multicolumn{4}{c}{Flip rate $\phi$ (\%)} \\",
+        r"\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-10}",
+        r"Model & Size & Mean BDI & SD & $\kappa$ & ICC & Mean & Median & \# Pers.\ $>20\%$ & Max (persona) \\"]
     write_table(path, CAPTIONS["overview_dispersion"], "tab:dispersion",
-                "ll" + "rrr" + "rr" + "rrrrl" + "rr", header, model_rows(df, cells), wide=True)
+                "ll" + "rr" + "rr" + "rrrl", header, model_rows(df, cells), wide=True)
 
 
 def table_rq1_factor_variance(df, path):
@@ -454,19 +455,15 @@ def table_app_valid_strata(df, path):
                 model_rows(df, cells), wide=True)
 
 
-def table_app_stability_ci(df, path):
-    """Model-level stability metrics with 95% persona-bootstrap intervals."""
+def table_app_dispersion_extra(df, path):
+    """Dispersion metrics moved out of Table 1: MAD, personas above 50%, flip rate with invalid as flips."""
     def cells(r):
-        c = r["stab_ci"]
-        if not c:
-            return None
-        fl = c["mean_flip_ci"]
-        return [f"{pct(r['flip_rate'])} [{pct(fl[0])}, {pct(fl[1])}]",
-                fmt_ci(r["fleiss_kappa"], c["fleiss_kappa_ci"], 3),
-                fmt_ci(r["icc_a1"], c["icc_a1_ci"], 3)]
+        flip, files = r["flip_summary"], r["file_stats"]
+        return [fmt(r["mean_mad"], 2), str(flip.get("n_personas_over_threshold", "--")),
+                pct(r["flip_cons"]), pct(files.get("pct_invalid") or 0)]
 
-    header = [r"Model & Size & Mean flip rate $\phi$ & Fleiss' $\kappa$ & ICC(A,1) \\"]
-    write_table(path, CAPTIONS["stability_ci"], "tab:app_stability_ci", "ll" + "rrr", header,
+    header = [r"Model & Size & MAD & \# Pers.\ $\phi>50\%$ & $\phi^{*}$ & Inv.\ \\"]
+    write_table(path, CAPTIONS["dispersion_extra"], "tab:app_dispersion_extra", "ll" + "rrrr", header,
                 model_rows(df, cells))
 
 
@@ -864,14 +861,12 @@ def main():
         ("rq1_factor_variance", table_rq1_factor_variance, (df, tables / "rq1_factor_variance.tex")),
         ("rq1_noise_floor", table_rq1_noise, (df, tables / "rq1_noise_floor.tex", serving)),
         ("rq1_decoding", table_decoding, (df, decoding, tables / "rq1_decoding.tex")),
-        ("rq2_tiers", table_rq2_tiers, (df, tables / "rq2_tiers.tex")),
         ("rq3_erisk_metrics", table_erisk_metrics, (df, cross, tables / "rq3_erisk_metrics.tex")),
         ("rq3_consistency_accuracy", table_rq3_consistency_accuracy,
          (cross, tables / "rq3_consistency_accuracy.tex")),
         ("rq3_zero_rule", table_zero_rule, (df, ablation, changes, tables / "rq3_zero_rule.tex")),
         ("rq4_averaging_all", table_averaging, (df, tables / "rq4_averaging_all.tex")),
         ("rq4_fixed_prompt", table_fixed_prompt, (df, fixed, tables / "rq4_fixed_prompt.tex")),
-        ("rq4_new_variants", table_new_variants, (df, new, tables / "rq4_new_variants.tex")),
         # Main text: figures
         ("overview_score_distribution", fig_score_distribution, (df, figures / "overview_score_distribution.png")),
         ("rq1_factor_variance_fig", fig_factor_variance, (df, figures / "rq1_factor_variance.png")),
@@ -883,9 +878,11 @@ def main():
          (df, tables / "app_variance_decomposition.tex")),
         ("app_rq3_pairs", table_app_rq3_pairs, (cross, tables / "app_rq3_pairs.tex")),
         ("app_valid_strata", table_app_valid_strata, (df, tables / "app_valid_strata.tex")),
-        ("app_stability_ci", table_app_stability_ci, (df, tables / "app_stability_ci.tex")),
+        ("app_dispersion_extra", table_app_dispersion_extra, (df, tables / "app_dispersion_extra.tex")),
         ("app_zero_coverage", table_app_zero_coverage, (df, tables / "app_zero_coverage.tex")),
         ("app_external", table_app_external, (df, ext, tables / "app_external.tex")),
+        ("rq2_tiers", table_rq2_tiers, (df, tables / "rq2_tiers.tex")),
+        ("rq4_new_variants", table_new_variants, (df, new, tables / "rq4_new_variants.tex")),
         ("app_symptom_descriptor_delta", fig_app_symptom_delta,
          (df, figures / "app_symptom_descriptor_delta.png")),
     ]
