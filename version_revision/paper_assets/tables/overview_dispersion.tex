@@ -1,24 +1,24 @@
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{Score dispersion and category flip rate per model across the 200 prompt variants. $\phi^{*}$: flip rate counting invalid variants as flips; $\kappa$: Fleiss' kappa over the variants valid for all personas.}
+\caption{Score dispersion, agreement and category flip rate per model across the 200 prompt variants. SD and MAD are the standard deviation and the median absolute deviation of the total score within each persona (BDI-II points, mean over personas). $\kappa$ is Fleiss' kappa over the four categories and ICC is ICC(A,1) of the total score, both over the variants valid for all personas. $\phi^{*}$ is the flip rate counting invalid variants as flips.}
 \label{tab:dispersion}
-\begin{tabular}{llrrrrrrrlrr}
+\begin{tabular}{llrrrrrrrrrlrr}
 \toprule
- & & \multicolumn{2}{c}{Dispersion} & Agreement & \multicolumn{5}{c}{Flip rate ($\phi$)} & \multicolumn{2}{c}{Invalid variants} \\
-\cmidrule(lr){3-4} \cmidrule(lr){5-5} \cmidrule(lr){6-10} \cmidrule(lr){11-12}
-Model & Size & Mean BDI & SD & $\kappa$ & Mean & Median & \# Pers.\ $>20\%$ & \# Pers.\ $>50\%$ & Max (persona) & $\phi^{*}$ & Inv.\ \\
+ & & \multicolumn{3}{c}{Score dispersion} & \multicolumn{2}{c}{Agreement} & \multicolumn{5}{c}{Flip rate ($\phi$)} & \multicolumn{2}{c}{Invalid variants} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-7} \cmidrule(lr){8-12} \cmidrule(lr){13-14}
+Model & Size & Mean BDI & SD & MAD & $\kappa$ & ICC & Mean & Median & \# Pers.\ $>20\%$ & \# Pers.\ $>50\%$ & Max (persona) & $\phi^{*}$ & Inv.\ \\
 \midrule
-Gemma-3 & 1B & 26.2 & 4.47 & 0.253 & 24.9\% & 22.0\% & 11 & 0 & 47.4\% (Maria) & 30.8\% & 7.6\% \\
-Gemma-3 & 12B & 11.9 & 2.03 & 0.668 & 13.5\% & 12.2\% & 5 & 0 & 39.5\% (Amir) & 13.8\% & 0.2\% \\
-Gemma-3 & 27B & 12.3 & 1.92 & 0.647 & 16.4\% & 16.2\% & 8 & 0 & 49.0\% (Marco) & 16.4\% & 0.0\% \\
+Gemma-3 & 1B & 26.2 & 4.47 & 2.17 & 0.253 & 0.321 & 24.9\% & 22.0\% & 11 & 0 & 47.4\% (Maria) & 30.8\% & 7.6\% \\
+Gemma-3 & 12B & 11.9 & 2.03 & 1.20 & 0.668 & 0.892 & 13.5\% & 12.2\% & 5 & 0 & 39.5\% (Amir) & 13.8\% & 0.2\% \\
+Gemma-3 & 27B & 12.3 & 1.92 & 1.25 & 0.647 & 0.930 & 16.4\% & 16.2\% & 8 & 0 & 49.0\% (Marco) & 16.4\% & 0.0\% \\
 \addlinespace
-Llama-3 & 1B & 17.4 & 12.65 & 0.081 & 56.9\% & 63.2\% & 19 & 15 & 72.0\% (Aisha) & 57.1\% & 0.3\% \\
-Llama-3 & 8B & 21.6 & 3.75 & 0.558 & 24.3\% & 20.5\% & 10 & 0 & 49.0\% (Maria) & 24.3\% & 0.0\% \\
+Llama-3 & 1B & 17.4 & 12.65 & 9.07 & 0.081 & 0.187 & 56.9\% & 63.2\% & 19 & 15 & 72.0\% (Aisha) & 57.1\% & 0.3\% \\
+Llama-3 & 8B & 21.6 & 3.75 & 2.38 & 0.558 & 0.880 & 24.3\% & 20.5\% & 10 & 0 & 49.0\% (Maria) & 24.3\% & 0.0\% \\
 \addlinespace
-Qwen-3.5 & 2B & 18.4 & 4.66 & 0.410 & 30.2\% & 37.0\% & 15 & 0 & 49.5\% (Noah) & 30.2\% & 0.0\% \\
-Qwen-3.5 & 9B & 15.9 & 2.21 & 0.665 & 16.9\% & 11.2\% & 7 & 0 & 47.0\% (Daniel) & 16.9\% & 0.0\% \\
-Qwen-3.5 & 27B & 11.4 & 1.52 & 0.739 & 10.9\% & 5.0\% & 6 & 0 & 39.0\% (Aisha) & 10.9\% & 0.0\% \\
+Qwen-3.5 & 2B & 18.4 & 4.66 & 3.02 & 0.410 & 0.759 & 30.2\% & 37.0\% & 15 & 0 & 49.5\% (Noah) & 30.2\% & 0.0\% \\
+Qwen-3.5 & 9B & 15.9 & 2.21 & 1.40 & 0.665 & 0.938 & 16.9\% & 11.2\% & 7 & 0 & 47.0\% (Daniel) & 16.9\% & 0.0\% \\
+Qwen-3.5 & 27B & 11.4 & 1.52 & 0.95 & 0.739 & 0.953 & 10.9\% & 5.0\% & 6 & 0 & 39.0\% (Aisha) & 10.9\% & 0.0\% \\
 \bottomrule
 \end{tabular}
 \end{table*}

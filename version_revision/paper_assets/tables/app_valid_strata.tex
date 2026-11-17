@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Stability by number of valid completions per variant. Variants with no valid completion (0) are excluded from all statistics. The off-mode rate of a stratum is the share of its variants whose category differs from the modal category of the persona over all its valid variants (shown for strata with at least 50 variants). \textit{Three valid} recomputes the flip rate on the variants with three valid completions only, and \textit{One completion} with one randomly chosen valid completion per variant (mean of 20 draws).}
+\label{tab:app_valid_strata}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+ & & \multicolumn{4}{c}{Variants by valid completions} & \multicolumn{3}{c}{Off-mode rate by stratum} & \multicolumn{3}{c}{Flip rate $\phi$} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}
+Model & Size & 0 & 1 & 2 & 3 & 1 & 2 & 3 & Three valid & One completion & Table~\ref{tab:dispersion} \\
+\midrule
+Gemma-3 & 1B & 306 & 199 & 171 & 3324 & 22.1\% & 18.1\% & 25.6\% & 25.5\% & 25.1\% & 24.9\% \\
+Gemma-3 & 12B & 10 & 2 & 4 & 3984 & -- & -- & 13.6\% & 13.5\% & 14.3\% & 13.5\% \\
+Gemma-3 & 27B & 0 & 0 & 0 & 4000 & -- & -- & 16.4\% & 16.4\% & 16.8\% & 16.4\% \\
+\addlinespace
+Llama-3 & 1B & 13 & 413 & 1138 & 2436 & 59.1\% & 61.7\% & 54.4\% & 53.4\% & 55.7\% & 56.9\% \\
+Llama-3 & 8B & 0 & 1 & 30 & 3969 & -- & -- & 24.1\% & 24.2\% & 31.3\% & 24.3\% \\
+\addlinespace
+Qwen-3.5 & 2B & 0 & 2 & 110 & 3888 & -- & 35.5\% & 30.0\% & 30.1\% & 39.8\% & 30.2\% \\
+Qwen-3.5 & 9B & 0 & 1 & 21 & 3978 & -- & -- & 16.9\% & 16.9\% & 22.9\% & 16.9\% \\
+Qwen-3.5 & 27B & 0 & 0 & 3 & 3997 & -- & -- & 10.9\% & 10.9\% & 16.1\% & 10.9\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

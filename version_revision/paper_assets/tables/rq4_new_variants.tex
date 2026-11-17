@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Agreement of the averaged category on 40 new variants (10 new symptom orders, two names not used as a name level, two descriptor orders; T $=0.7$, three completions), mean aggregator. \textit{Main}: two disjoint sets of $n$ of the 200 variants, as in Table~\ref{tab:rq4}. \textit{New}: two disjoint sets of $n$ new variants. \textit{Across}: $n$ new variants against $n$ of the 200. Same category: share of personas whose mean over the new variants falls in the category of the mean over the 200 variants.}
+\label{tab:new_variants}
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Agreement, $n{=}5$} & \multicolumn{3}{c}{Agreement, $n{=}10$} & Same \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Model & Size & Main & New & Across & Main & New & Across & category (\%) \\
+\midrule
+Gemma-3 & 1B & 0.80 & 0.83 & 0.76 & 0.86 & 0.89 & 0.80 & 90 \\
+Gemma-3 & 12B & 0.93 & 0.93 & 0.91 & 0.97 & 0.97 & 0.94 & 95 \\
+Gemma-3 & 27B & 0.89 & 0.93 & 0.89 & 0.93 & 0.97 & 0.93 & 100 \\
+\addlinespace
+Llama-3 & 1B & 0.47 & 0.49 & 0.47 & 0.58 & 0.57 & 0.56 & 75 \\
+Llama-3 & 8B & 0.82 & 0.87 & 0.81 & 0.85 & 0.91 & 0.84 & 90 \\
+\addlinespace
+Qwen-3.5 & 2B & 0.80 & 0.79 & 0.78 & 0.85 & 0.82 & 0.83 & 90 \\
+Qwen-3.5 & 9B & 0.88 & 0.87 & 0.88 & 0.91 & 0.91 & 0.91 & 100 \\
+Qwen-3.5 & 27B & 0.92 & 0.94 & 0.93 & 0.95 & 0.98 & 0.96 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}

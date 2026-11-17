@@ -1,24 +1,24 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Sampling noise vs.\ prompt effect, both from single completions (not medians). Disagreement: probability that two completions fall in different categories (same prompt vs.\ different variants of the same persona); ratio = within/between. Variance shares as a percentage of the total variance of the completion totals.}
+\caption{Sampling noise vs.\ prompt effect. Disagreement is the probability that two scores fall in different categories (same prompt vs.\ different variants of the same persona). The first block uses single completions and ratio = within/between. \textit{Median} gives the between-variant disagreement of the median scores used in Table~\ref{tab:dispersion}, on the same prompts. Variance shares are a percentage of the total variance of the completion totals. \textit{Serving stack} gives the category disagreement between two greedy runs of the same prompt (the larger of batch size 1 vs.\ batch size 1 and batch size 1 vs.\ batched, on 20 variants $\times$ 20 personas) and the ratio after subtracting it from the within-prompt disagreement, an approximate lower bound.}
 \label{tab:noise}
-\begin{tabular}{llrrrrrr}
+\begin{tabular}{llrrrrrrrrr}
 \toprule
- & & \multicolumn{3}{c}{Disagreement} & \multicolumn{3}{c}{Variance share} \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-8}
-Model & Size & Within & Between & Ratio & Persona & Perturbation & Sampling \\
+ & & \multicolumn{3}{c}{Disagreement, single completions} & Median & \multicolumn{3}{c}{Variance share} & \multicolumn{2}{c}{Serving stack} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+Model & Size & Within & Between & Ratio & Between & Persona & Perturbation & Sampling & Disagr. & Ratio \\
 \midrule
-Gemma-3 & 1B & 7.4\% & 35.9\% & 0.21 & 35\% & 55\% & 10\% \\
-Gemma-3 & 12B & 8.6\% & 21.9\% & 0.39 & 88\% & 9\% & 3\% \\
-Gemma-3 & 27B & 6.8\% & 23.2\% & 0.29 & 92\% & 6\% & 2\% \\
+Gemma-3 & 1B & 7.4\% & 35.9\% & 0.21 & 35.5\% & 35\% & 55\% & 10\% & 4.1\% & 0.09 \\
+Gemma-3 & 12B & 8.6\% & 21.9\% & 0.39 & 20.8\% & 88\% & 9\% & 3\% & 2.0\% & 0.30 \\
+Gemma-3 & 27B & 6.8\% & 23.2\% & 0.29 & 22.8\% & 92\% & 6\% & 2\% & 2.0\% & 0.21 \\
 \addlinespace
-Llama-3 & 1B & 60.9\% & 66.5\% & 0.92 & 11\% & 18\% & 71\% \\
-Llama-3 & 8B & 37.2\% & 40.7\% & 0.91 & 80\% & 3\% & 17\% \\
+Llama-3 & 1B & 60.9\% & 66.5\% & 0.92 & 66.8\% & 11\% & 18\% & 71\% & 4.2\% & 0.85 \\
+Llama-3 & 8B & 37.2\% & 40.7\% & 0.91 & 32.5\% & 80\% & 3\% & 17\% & 5.5\% & 0.78 \\
 \addlinespace
-Qwen-3.5 & 2B & 46.7\% & 51.2\% & 0.91 & 61\% & 8\% & 31\% \\
-Qwen-3.5 & 9B & 30.1\% & 31.9\% & 0.94 & 88\% & 1\% & 11\% \\
-Qwen-3.5 & 27B & 21.2\% & 22.6\% & 0.94 & 91\% & 1\% & 8\% \\
+Qwen-3.5 & 2B & 46.7\% & 51.2\% & 0.91 & 41.7\% & 61\% & 8\% & 31\% & 3.5\% & 0.84 \\
+Qwen-3.5 & 9B & 30.1\% & 31.9\% & 0.94 & 23.5\% & 88\% & 1\% & 11\% & 1.8\% & 0.89 \\
+Qwen-3.5 & 27B & 21.2\% & 22.6\% & 0.94 & 16.0\% & 91\% & 1\% & 8\% & 1.5\% & 0.87 \\
 \bottomrule
 \end{tabular}
 \end{table}

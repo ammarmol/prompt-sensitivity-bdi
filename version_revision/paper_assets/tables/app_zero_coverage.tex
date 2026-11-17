@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Items scored 0, averaged over all 200 variants. Bias: mean predicted minus gold total (points). Items at 0: of the 21. Key symptoms at 0: share of the four gold key symptoms scored 0. Gold total unreachable: share of variants whose items not scored 0 could not reach the gold total even at the maximum score of 3.}
+\label{tab:app_zero_coverage}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Size & Bias & Items at 0 & Key symptoms at 0 & Gold total unreachable \\
+\midrule
+Gemma-3 & 1B & +5.4 & 2.2 & 4\% & 2\% \\
+Gemma-3 & 12B & -8.6 & 13.6 & 50\% & 52\% \\
+Gemma-3 & 27B & -8.1 & 13.0 & 47\% & 36\% \\
+\addlinespace
+Llama-3 & 1B & -3.1 & 10.0 & 44\% & 34\% \\
+Llama-3 & 8B & +1.2 & 10.4 & 40\% & 22\% \\
+\addlinespace
+Qwen-3.5 & 2B & -2.1 & 10.9 & 39\% & 26\% \\
+Qwen-3.5 & 9B & -4.6 & 12.4 & 43\% & 37\% \\
+Qwen-3.5 & 27B & -9.0 & 13.8 & 52\% & 54\% \\
+\bottomrule
+\end{tabular}
+\end{table}

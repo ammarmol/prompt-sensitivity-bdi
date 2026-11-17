@@ -371,6 +371,55 @@ def compute_fleiss_kappa(df_model: pd.DataFrame, n_personas: int) -> dict:
             "n_variants": int(d[key].drop_duplicates().shape[0])}
 
 
+def score_reliability(df_model: pd.DataFrame, n_personas: int) -> dict:
+    """Score-level reliability across prompt variants, independent of the severity cut-offs.
+
+    ICC(A,1) and ICC(C,1) with personas as targets and variants as raters, on the variants
+    valid for all personas (same listwise deletion as Fleiss' kappa). ICC(A,1) is the expected
+    agreement of the total score between two single prompts. MAD is the median absolute
+    deviation of the total from the persona's median, averaged over personas (BDI-II points).
+    """
+    key = ["name_id", "descriptor_order", "sympt_perm_id"]
+    complete = df_model.groupby(key)["persona_id"].transform("nunique") == n_personas
+    d = df_model[complete]
+    g = df_model.groupby("persona_id")["predicted_bdi_total"]
+    mad = g.apply(lambda x: float((x - x.median()).abs().median()))
+    out = {"mean_mad": float(mad.mean()), "icc_a1": None, "icc_c1": None, "n_variants": 0}
+    if d.empty:
+        return out
+    Y = d.pivot_table(index="persona_id", columns=key, values="predicted_bdi_total")
+    icc_c, icc_a = icc_two_way(Y.to_numpy())
+    out.update({"icc_a1": icc_a, "icc_c1": icc_c, "n_variants": int(Y.shape[1])})
+    return out
+
+
+def stability_ci(df_model: pd.DataFrame, n_personas: int, n_boot: int = 1000, seed: int = 0) -> dict:
+    """95% persona-bootstrap percentile intervals (personas resampled with replacement) for the
+    model-level stability metrics of Table 1: mean flip rate, Fleiss' kappa and ICC(A,1).
+    Kappa and ICC use the variants valid for all personas, as their point estimates."""
+    flips = df_model.groupby("persona_id")["predicted_category"].apply(
+        lambda c: float((c != modal_category(c)).mean()))
+    pids = list(flips.index)
+    key = ["name_id", "descriptor_order", "sympt_perm_id"]
+    complete = df_model.groupby(key)["persona_id"].transform("nunique") == n_personas
+    d = df_model[complete]
+    counts = (d.groupby(["persona_id", "predicted_category"]).size()
+                .unstack(fill_value=0).reindex(index=pids, columns=SEVERITY_ORDER, fill_value=0))
+    Y = d.pivot_table(index="persona_id", columns=key, values="predicted_bdi_total").reindex(pids)
+    rng = np.random.default_rng(seed)
+    f_b, k_b, i_b = [], [], []
+    P = len(pids)
+    for _ in range(n_boot):
+        idx = rng.integers(0, P, P)
+        f_b.append(float(flips.to_numpy()[idx].mean()))
+        if not d.empty:
+            k_b.append(float(fleiss_kappa(counts.to_numpy()[idx], method="fleiss")))
+            _, icc_a = icc_two_way(Y.to_numpy()[idx])
+            i_b.append(icc_a)
+    ci = lambda a: [float(v) for v in np.nanpercentile(np.asarray(a, float), [2.5, 97.5])] if a else None  # noqa: E731
+    return {"mean_flip_ci": ci(f_b), "fleiss_kappa_ci": ci(k_b), "icc_a1_ci": ci(i_b), "n_boot": n_boot}
+
+
 # Flip rate vs distance to the nearest cut-off
 
 def persona_metrics(df_model: pd.DataFrame, gold: dict) -> dict:
@@ -708,24 +757,130 @@ def top4_analysis(df_model: pd.DataFrame, S: np.ndarray, pos, gold: dict, sym_ma
             "ashr_by_tiebreak": ashr, "mean_jaccard_top4": jacc, "n_variants": int(V)}
 
 
-def flip_distance_pooled(all_summary: dict):
-    """Pooled flip ~ distance to the nearest cut-off + SD, with model fixed effects and
-    persona-clustered SEs (160 pairs)."""
+def load_transcript_lengths(path: Path) -> dict:
+    """Words (both roles, same tokenizer as dataset_info.py / Table A.1) and exchanges per LLM id."""
+    if not path.exists():
+        return {}
+    word_re = re.compile(r"[A-Za-z']+")
+    out = {}
+    for entry in json.load(open(path)):
+        conv = entry["conversation"]
+        out[str(entry["LLM"])] = {
+            "words": int(sum(len(word_re.findall(t["message"].lower())) for t in conv)),
+            "exchanges": int(sum(t["role"] == "assistant" for t in conv))}
+    return out
+
+
+def zero_coverage(df_model: pd.DataFrame, gold: dict, sym_map: dict):
+    """Items scored 0 and the underestimation. The gold profiles give only the
+    total and four key symptoms, so coverage is checked against what they imply:
+      zero_items          mean number of the 21 items scored 0 per variant,
+      key_at_zero         share of gold key symptoms scored 0 (list as released, as in ASHR),
+      gold_unreachable    share of variants whose non-zero items could not reach the gold total
+                          even at the maximum score of 3 (21 - zero_items < gold / 3).
+    per_persona keeps the mean signed error and the first two quantities per persona."""
+    if not gold:
+        return None
+    S, _ = item_matrices(df_model)
+    idx = {normalize_symptom(s, sym_map): i for i, s in enumerate(SYMPTOMS)}
+    pers = df_model["persona_id"].to_numpy()
+    gtot = np.array([gold[p]["bdi_score"] for p in pers], float)
+    zeros = (S == 0).sum(1)
+    key0 = np.full(len(S), np.nan)
+    for p in np.unique(pers):
+        keys = [idx.get(normalize_symptom(x, sym_map)) for x in gold[p].get("patient_key_symptoms", [])]
+        keys = [k for k in keys if k is not None]
+        if keys:
+            key0[pers == p] = (S[pers == p][:, keys] == 0).mean(1)
+    err = df_model["predicted_bdi_total"].to_numpy(float) - gtot
+    d = pd.DataFrame({"persona_id": pers, "err": err, "zero_items": zeros, "key_at_zero": key0})
+    pp = d.groupby("persona_id").mean()
+    return {"zero_items": float(zeros.mean()), "key_at_zero": float(np.nanmean(key0)),
+            "gold_unreachable": float(((21 - zeros) * 3 < gtot).mean()),
+            "per_persona": {str(p): {k: float(v) for k, v in r.items()} for p, r in pp.iterrows()}}
+
+
+def bias_length_pooled(all_summary: dict, gold: dict, lengths: dict | None = None):
+    """Signed error and items scored 0 of the 160 persona-model pairs against transcript length,
+    controlling for the gold total (the error falls with
+    severity) and model fixed effects, with persona-clustered SEs. Length as log(words) and as
+    exchanges, the same measures as the flip-rate analysis."""
+    rows = []
+    for model, m in all_summary.items():
+        if model.startswith("_") or not m.get("zero_coverage"):
+            continue
+        for pid, r in m["zero_coverage"]["per_persona"].items():
+            L = (lengths or {}).get(str(pid)) or {}
+            rows.append({"model": model, "persona_id": pid, "gold": gold[pid]["bdi_score"],
+                         "words": L.get("words"), "exchanges": L.get("exchanges"), **r})
+    d = pd.DataFrame(rows)
+    if len(d) < 30 or d["words"].isna().any():
+        return None
+    d["log_words"] = np.log(d["words"].astype(float))
+    d["exchanges"] = d["exchanges"].astype(float)
+    groups = pd.factorize(d["persona_id"])[0]
+    out = {"n_pairs": int(len(d))}
+    for y in ("err", "zero_items"):
+        for x in ("log_words", "exchanges"):
+            res = smf.ols(f"{y} ~ gold + {x} + C(model)", d).fit(cov_type="cluster", cov_kwds={"groups": groups})
+            out[f"{y}~{x}"] = {k: {"coef": float(res.params[k]), "se": float(res.bse[k]),
+                                   "ci": [float(v) for v in res.conf_int().loc[k]],
+                                   "p_value": float(res.pvalues[k])} for k in ("gold", x)}
+            out[f"{y}~{x}"]["r2"] = float(res.rsquared)
+    pp = d.groupby("persona_id").agg(err=("err", "mean"), gold=("gold", "first"), words=("words", "first"))
+    out["persona_level_spearman_words_gold"] = float(stats.spearmanr(pp["words"], pp["gold"])[0])
+    return out
+
+
+def flip_distance_pooled(all_summary: dict, lengths: dict | None = None):
+    """Flip rate of the 160 persona-model pairs against the distance of the mean score to the
+    nearest cut-off and against transcript length.
+
+    Spearman correlations (pooled and per model) and OLS flip ~ distance + SD + log(words)
+    + model fixed effects, with persona-clustered SEs. Length is a persona property, so it is
+    also tested at the persona level (mean flip over the eight models, n = 20)."""
     d = _pair_rows(all_summary)
     if len(d) < 30:
         return None
+    lengths = lengths or {}
+    d["words"] = d["persona_id"].map(lambda p: (lengths.get(str(p)) or {}).get("words"))
+    d["exchanges"] = d["persona_id"].map(lambda p: (lengths.get(str(p)) or {}).get("exchanges"))
     d = d.dropna(subset=["flip", "dist_to_cut", "sd"])
-    for c in ("flip", "dist_to_cut", "sd"):
+    for c in ("flip", "dist_to_cut", "sd", "words", "exchanges"):
         d[c] = d[c].astype(float)
+    groups = pd.factorize(d["persona_id"])[0]
+    out = {"n_pairs": int(len(d))}
+
+    def sp(x, y):
+        r, p = stats.spearmanr(x, y)
+        return {"rho": float(r), "p_value": float(p)}
+
+    out["spearman_dist_flip_pooled"] = sp(d["dist_to_cut"], d["flip"])
+    out["spearman_dist_flip_by_model"] = {m: sp(g["dist_to_cut"], g["flip"]) for m, g in d.groupby("model")}
     res = smf.ols("flip ~ dist_to_cut + sd + C(model)", d).fit(
-        cov_type="cluster", cov_kwds={"groups": pd.factorize(d["persona_id"])[0]})
-    rho, p = stats.spearmanr(d["dist_to_cut"], d["flip"])
-    return {"n_pairs": int(len(d)),
-            "dist_to_cut": {"coef": float(res.params["dist_to_cut"]), "se": float(res.bse["dist_to_cut"]),
-                            "p_value": float(res.pvalues["dist_to_cut"])},
-            "sd": {"coef": float(res.params["sd"]), "se": float(res.bse["sd"]),
-                   "p_value": float(res.pvalues["sd"])},
-            "spearman_dist_flip_pooled": float(rho), "p_spearman": float(p)}
+        cov_type="cluster", cov_kwds={"groups": groups})
+    out["ols_dist_sd"] = {k: {"coef": float(res.params[k]), "se": float(res.bse[k]),
+                              "ci": [float(v) for v in res.conf_int().loc[k]],
+                              "p_value": float(res.pvalues[k])} for k in ("dist_to_cut", "sd")}
+    out["ols_dist_sd"]["r2"] = float(res.rsquared)
+    if d["words"].notna().all():
+        out["spearman_words_flip_pooled"] = sp(d["words"], d["flip"])
+        out["spearman_exchanges_flip_pooled"] = sp(d["exchanges"], d["flip"])
+        out["spearman_words_flip_by_model"] = {m: sp(g["words"], g["flip"]) for m, g in d.groupby("model")}
+        pp = d.groupby("persona_id").agg(flip=("flip", "mean"), words=("words", "first"),
+                                         exchanges=("exchanges", "first"))
+        out["persona_level"] = {"n": int(len(pp)), "spearman_words_meanflip": sp(pp["words"], pp["flip"]),
+                                "spearman_exchanges_meanflip": sp(pp["exchanges"], pp["flip"])}
+        d["log_words"] = np.log(d["words"])
+        res2 = smf.ols("flip ~ dist_to_cut + sd + log_words + C(model)", d).fit(
+            cov_type="cluster", cov_kwds={"groups": groups})
+        out["ols_dist_sd_logwords"] = {k: {"coef": float(res2.params[k]), "se": float(res2.bse[k]),
+                                           "ci": [float(v) for v in res2.conf_int().loc[k]],
+                                           "p_value": float(res2.pvalues[k])}
+                                       for k in ("dist_to_cut", "sd", "log_words")}
+        out["ols_dist_sd_logwords"]["r2"] = float(res2.rsquared)
+    out["pairs"] = d[["model", "persona_id", "flip", "dist_to_cut", "sd", "words", "exchanges"]].to_dict("records")
+    return out
 
 
 # Descriptors used by the figures
@@ -767,13 +922,18 @@ def sampling_noise(df_model: pd.DataFrame, n_resamples: int = 20, seed: int = 0)
     statistics. Disagreement is the probability that two completions fall in different categories
     (pairs of completions of the same prompt, averaged over prompts, vs pairs of variants of the
     same persona, averaged over personas); it does not depend on the number of draws, unlike the
-    flip rate against the mode."""
+    flip rate against the mode.
+
+    For comparison with the median scores used elsewhere (Table 1), the between-variant
+    disagreement and flip are also computed on the median score of the same prompts."""
     rng = np.random.default_rng(seed)
     prompts = []
+    medians = defaultdict(list)
     for r in df_model.itertuples(index=False):
         y = np.asarray(r.sample_totals, float)
         if len(y) >= 2:
             prompts.append((r.persona_id, y))
+            medians[r.persona_id].append(r.predicted_bdi_total)
     if not prompts:
         return None
 
@@ -809,7 +969,10 @@ def sampling_noise(df_model: pd.DataFrame, n_resamples: int = 20, seed: int = 0)
     persona = max(0.0, total - within_persona)
     perturbation = max(0.0, within_persona - sigma2_w)
     within_dis, between_dis = float(np.mean(w_dis)), float(np.mean(b_dis))
+    med_c = [cat_idx(np.asarray(v, float)) for v in medians.values()]
     return {
+        "between_pair_disagreement_median": float(np.mean([pair_disagreement(c) for c in med_c])),
+        "between_variant_flip_median": float(np.mean([flip_vs_mode(c) for c in med_c])),
         "within_prompt_sd": float(np.sqrt(w_var).mean()),
         "between_variant_sd_single": float(np.mean(b_sd)),
         "within_prompt_flip": float(np.mean(w_flip)),
@@ -823,6 +986,45 @@ def sampling_noise(df_model: pd.DataFrame, n_resamples: int = 20, seed: int = 0)
         "share": {"persona": persona / total, "perturbation": perturbation / total,
                   "sampling": sigma2_w / total},
     }
+
+
+def valid_count_strata(df_model: pd.DataFrame, n_draws: int = 20, seed: int = 0, min_n: int = 50):
+    """Stability by number of valid completions per variant.
+
+    By stratum (1, 2 or 3 valid completions): share of variants whose category differs from the
+    modal category of the persona over all its valid variants, and mean absolute deviation from
+    the persona's median score (reported when the stratum has at least `min_n` variants).
+    Uniform counts: the flip rate and SD of Table 1 recomputed (i) on the variants with three
+    valid completions only and (ii) with one randomly chosen valid completion per variant
+    (mean over `n_draws` draws)."""
+    d = df_model.dropna(subset=["predicted_bdi_total"]).copy()
+    d["k"] = d["sample_totals"].map(len)
+    if d["k"].max() < 2:  # one completion per variant (greedy decoding): no strata to compare
+        return None
+    mode = d.groupby("persona_id")["predicted_category"].apply(modal_category)
+    med = d.groupby("persona_id")["predicted_bdi_total"].median()
+    d["off_mode"] = d["predicted_category"] != d["persona_id"].map(mode)
+    d["abs_dev"] = (d["predicted_bdi_total"] - d["persona_id"].map(med)).abs()
+    strata = {}
+    for k in (1, 2, 3):
+        g = d[d["k"] == k]
+        strata[str(k)] = {"n_variants": int(len(g)),
+                          "flip_vs_persona_mode": float(g["off_mode"].mean()) if len(g) >= min_n else None,
+                          "mean_abs_dev": float(g["abs_dev"].mean()) if len(g) >= min_n else None}
+    d3 = d[d["k"] == 3]
+    flip3 = d3.groupby("persona_id")["predicted_category"].apply(
+        lambda c: float((c != modal_category(c)).mean())).mean()
+    sd3 = d3.groupby("persona_id")["predicted_bdi_total"].std().mean()
+    rng = np.random.default_rng(seed)
+    f1, s1 = [], []
+    for _ in range(n_draws):
+        t = np.array([y[rng.integers(len(y))] for y in d["sample_totals"]], float)
+        c = pd.Series(cat_idx(t), index=d.index)
+        f1.append(c.groupby(d["persona_id"]).apply(lambda x: flip_vs_mode(x.to_numpy())).mean())
+        s1.append(pd.Series(t, index=d.index).groupby(d["persona_id"]).std().mean())
+    return {"strata": strata,
+            "uniform_three_valid": {"flip": float(flip3), "sd": float(sd3), "n_variants": int(len(d3))},
+            "uniform_one_completion": {"flip": float(np.mean(f1)), "sd": float(np.mean(s1)), "n_draws": n_draws}}
 
 
 def item_matrices(df_model: pd.DataFrame):
@@ -918,18 +1120,25 @@ def _aggregate(A: np.ndarray, how: str):
 
 
 def averaging_sim(df_model, gold, pool="all", ns=AVG_NS, n_draws=1000, seed=0,
-                  targets=AGREEMENT_TARGETS):
+                  targets=AGREEMENT_TARGETS, sym_map=None):
     """Aggregate n variants drawn without replacement from a pool with three aggregators
     (mean, median of the totals, majority vote of the categories) and report, per n:
       agreement  same category from two disjoint sets of n variants (needs 2n <= pool size
                  for every persona); reproducibility without reference to the gold standard,
-      dchr/adodl accuracy of the aggregated score (adodl undefined for the vote).
+      dchr/adodl accuracy of the aggregated score (adodl undefined for the vote),
+      ashr       (mean aggregator only) ASHR of the top four of the item scores averaged over
+                 the same n variants, ties broken by canonical item order as in compute_erisk.
     ``n_for_agreement`` is the smallest n of the grid reaching each agreement target (n_0.9 in
     the paper). ``bias`` (mean predicted - gold of the pool) is n-independent for the mean by
     construction, so it is a diagnostic, not a finding."""
     d = df_model if pool == "all" else df_model[(df_model["descriptor_order"] == "v1")
                                                  & (df_model["name_id"] == 0)]
     arr = {p: g["predicted_bdi_total"].to_numpy() for p, g in d.groupby("persona_id")}
+    items = {p: item_matrices(g)[0] for p, g in d.groupby("persona_id")}
+    # gold names and item names compared after the same normalisation as compute_erisk
+    sym_idx = {normalize_symptom(s, sym_map or {}): i for i, s in enumerate(SYMPTOMS)}
+    g_syms = {p: [sym_idx.get(normalize_symptom(x, sym_map or {}))
+                  for x in gold[p].get("patient_key_symptoms", [])] for p in arr if p in gold}
     missing = [p for p in arr if p not in gold]
     if missing:
         raise KeyError(f"personas without gold profile: {missing}")
@@ -942,11 +1151,17 @@ def averaging_sim(df_model, gold, pool="all", ns=AVG_NS, n_draws=1000, seed=0,
         if n > min_len:
             continue
         can_agree = all(2 * n <= len(v) for v in arr.values())
-        acc = {a: {"agreement": [], "dchr": [], "adodl": []} for a in AGGREGATORS}
+        acc = {a: {"agreement": [], "dchr": [], "adodl": [], "ashr": []} for a in AGGREGATORS}
         for p, v in arr.items():
-            perms = rng.permuted(np.tile(v, (n_draws, 1)), axis=1)
-            A = perms[:, :n]
-            B = perms[:, n:2 * n] if can_agree else None
+            # permute variant indices so totals and item scores come from the same variants
+            perms = rng.permuted(np.tile(np.arange(len(v)), (n_draws, 1)), axis=1)
+            A = v[perms[:, :n]]
+            B = v[perms[:, n:2 * n]] if can_agree else None
+            if g_syms.get(p):
+                # item sums (= n x item mean, exact ties); stable sort keeps canonical order on ties
+                top4 = np.argsort(-items[p][perms[:, :n]].sum(1), axis=1, kind="stable")[:, :4]
+                hits = sum(((top4 == j).any(1) for j in g_syms[p] if j is not None), np.zeros(n_draws))
+                acc["mean"]["ashr"].append((hits / len(g_syms[p])).mean())
             for how in AGGREGATORS:
                 ca, sa = _aggregate(A, how)
                 acc[how]["dchr"].append((ca == g_cat[p]).mean())
@@ -1146,6 +1361,8 @@ def parse_args():
                    help="JSON {symptom_order_id: [21 names in prompt order]}; only used by the "
                         "supplementary position / tie-break analyses.")
     p.add_argument("--output_file", default="results/summary_metrics.json")
+    p.add_argument("--transcripts", default="data/conversations/interactions_run1.json",
+                   help="transcripts, for the flip rate vs transcript length analysis")
     p.add_argument("--flip_threshold", type=float, default=0.5)
     p.add_argument("--fdr_alpha", type=float, default=0.05)
     p.add_argument("--n_draws", type=int, default=1000, help="draws of the averaging simulation")
@@ -1154,7 +1371,7 @@ def parse_args():
     p.add_argument("--supplementary", action="store_true",
                    help="also compute analyses not used in the paper (ICC, F/Wilcoxon tests with "
                         "BH-FDR, random-slope LMM, position effects, top-4 tie-breaks, per-factor "
-                        "SD, range/CV, pooled flip ~ distance)")
+                        "SD, range/CV)")
     return p.parse_args()
 
 
@@ -1214,17 +1431,24 @@ def main():
             "flip_rate_summary": flip_rate_summary(fbp, args.flip_threshold),
             "flip_rate_invalid_as_flip": flip_rate_invalid_as_flip(d, invalid_pp.get(model, {})),
             "fleiss_kappa": fk["kappa"], "fleiss_n_variants": fk["n_variants"],
+            "score_reliability": score_reliability(d, n_personas),
+            "stability_ci": run_analysis(errors, f"{model}/stability_ci", stability_ci, d, n_personas,
+                                         n_boot=args.n_boot, seed=args.seed),
+            "valid_count_strata": run_analysis(errors, f"{model}/valid_strata", valid_count_strata, d,
+                                               seed=args.seed),
             "variance_components": vc_tests[0],
             "per_persona_metrics": pm,
             "flip_threshold": flip_threshold_summary(pm),
             "symptom_descriptor_delta": symptom_descriptor_delta(d),
             "score_distribution": score_distribution(d),
             "erisk_metrics": erisk_metrics_for_model(d, gold, sym_map),
+            "zero_coverage": run_analysis(errors, f"{model}/zero_coverage", zero_coverage, d, gold, sym_map),
             "ashr_tie_rate": top4_tie_rate(S),
             "per_persona": per_persona_dispersion(d, gold),
             "sampling_noise": run_analysis(errors, f"{model}/noise", sampling_noise, d, 20, args.seed),
             "averaging_all": (run_analysis(errors, f"{model}/avg_all", averaging_sim, d, gold, "all",
-                                           n_draws=args.n_draws, seed=args.seed) if gold else None),
+                                           n_draws=args.n_draws, seed=args.seed, sym_map=sym_map)
+                              if gold else None),
             "averaging_symptom": (run_analysis(errors, f"{model}/avg_symptom", averaging_sim, d, gold,
                                                "symptom", n_draws=args.n_draws, seed=args.seed) if gold else None),
         }
@@ -1246,9 +1470,12 @@ def main():
         "rq3_persona_level": run_analysis(errors, "rq3_persona_level", rq3_persona_level, all_summary),
         "flip_rate_by_model": {m: v["flip_rate_summary"] for m, v in all_summary.items()},
     }
+    lengths = load_transcript_lengths(Path(args.transcripts))
+    all_summary["_cross_model"]["flip_distance"] = run_analysis(
+        errors, "flip_distance", flip_distance_pooled, all_summary, lengths)
+    all_summary["_cross_model"]["bias_length"] = (run_analysis(
+        errors, "bias_length", bias_length_pooled, all_summary, gold, lengths) if gold else None)
     if sup:
-        all_summary["_cross_model"]["flip_distance"] = run_analysis(
-            errors, "flip_distance", flip_distance_pooled, all_summary)
         all_summary = apply_fdr_correction(all_summary, alpha=args.fdr_alpha)
     all_summary["_meta"] = {
         "cuts": list(CUTS), "n_conditions": N_CONDITIONS, "n_personas": n_personas,

@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Second set of transcripts. The same 200 variants (T $=0.7$, three completions) scored on the conversations of our second eRisk 2026 system with the same 20 personas (Run 2), next to the main corpus (Run 1). Flip rate as in Table~\ref{tab:dispersion}; variance attributable to each factor (points$^2$) as in Table~\ref{tab:rq1_factors}; ratio as in Table~\ref{tab:noise}; bias as in Table~\ref{tab:erisk_metrics}. Invalid variants are imputed as in Table~\ref{tab:rq1_factors} (4.4\% in Llama-3 1B, 1.4\% in Gemma-3 1B, at most 0.6\% in the other models).}
+\label{tab:app_external}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Flip rate (\%)} & \multicolumn{3}{c}{Variance, Run 2} & \multicolumn{2}{c}{Ratio} & \multicolumn{2}{c}{Bias} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Model & Size & Run 1 & Run 2 & Symptom & Descriptor & Name & Run 1 & Run 2 & Run 1 & Run 2 \\
+\midrule
+Gemma-3 & 1B & 24.9 & 22.6 & 12.21 & 3.15 & 0.01 & 0.21 & 0.25 & +5.4 & +4.4 \\
+Gemma-3 & 12B & 13.5 & 21.6 & 2.20 & 0.45 & 0.03 & 0.39 & 0.32 & -8.6 & -7.8 \\
+Gemma-3 & 27B & 16.4 & 12.8 & 1.60 & 1.14 & 0.02 & 0.29 & 0.34 & -8.1 & -7.2 \\
+\addlinespace
+Llama-3 & 1B & 56.9 & 55.3 & 105.29 & 38.25 & 0.04 & 0.92 & 0.86 & -3.1 & -2.4 \\
+Llama-3 & 8B & 24.3 & 28.0 & 12.82 & 2.02 & 0.31 & 0.91 & 0.86 & +1.2 & +1.1 \\
+\addlinespace
+Qwen-3.5 & 2B & 30.2 & 36.8 & 21.53 & 1.63 & 0.21 & 0.91 & 0.89 & -2.1 & -2.7 \\
+Qwen-3.5 & 9B & 16.9 & 17.3 & 4.75 & 0.18 & 0.02 & 0.94 & 0.91 & -4.6 & -4.6 \\
+Qwen-3.5 & 27B & 10.9 & 12.4 & 2.17 & 0.09 & 0.01 & 0.94 & 0.98 & -9.0 & -7.9 \\
+\bottomrule
+\end{tabular}
+\end{table}

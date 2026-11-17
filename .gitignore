@@ -6,6 +6,11 @@ KBS/
 **/data/ground_truth/
 # Corpus statistics include gold scores and key symptoms (regenerate with dataset_info.py)
 **/results/corpus_stats/
+# Summaries keep per-persona gold totals and errors; regenerate them with compute_metrics.py
+**/results/summary_metrics.json
+**/results_revision/summaries/
+# Per-variant results of the control experiments are archived on Zenodo (too large for git)
+**/results_revision/
 
 # Code of our eRisk 2026 participation, kept local
 shared_task/

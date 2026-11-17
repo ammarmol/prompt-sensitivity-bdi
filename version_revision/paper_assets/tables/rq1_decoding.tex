@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Decoding control. All 200 variants were rescored under greedy decoding (one completion per prompt) and at temperatures 0.2 and 0.5 (three completions, seed 0); 0.7 is the main run. Flip rate as in Table~\ref{tab:dispersion}, on the median of the completions (the single completion under greedy decoding). Ratio is the within/between disagreement of Table~\ref{tab:noise}; it is not defined under greedy decoding, which gives one completion per prompt. Symptom order is the variance attributable to symptom order (points$^2$, as in Table~\ref{tab:rq1_factors}).}
+\label{tab:decoding}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+ & & \multicolumn{4}{c}{Flip rate (\%)} & \multicolumn{3}{c}{Ratio} & \multicolumn{2}{c}{Symptom order} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+Model & Size & Greedy & 0.2 & 0.5 & 0.7 & 0.2 & 0.5 & 0.7 & Greedy & 0.7 \\
+\midrule
+Gemma-3 & 1B & 25.3 & 25.2 & 24.9 & 24.9 & 0.06 & 0.14 & 0.21 & 9.68 & 9.31 \\
+Gemma-3 & 12B & 13.7 & 12.8 & 12.2 & 13.5 & 0.13 & 0.28 & 0.39 & 3.30 & 3.10 \\
+Gemma-3 & 27B & 16.6 & 16.7 & 16.8 & 16.4 & 0.09 & 0.22 & 0.29 & 3.11 & 2.92 \\
+\addlinespace
+Llama-3 & 1B & 33.2 & 39.8 & 46.9 & 56.9 & 0.50 & 0.78 & 0.92 & 68.10 & 40.50 \\
+Llama-3 & 8B & 26.3 & 25.5 & 25.2 & 24.3 & 0.55 & 0.85 & 0.91 & 10.04 & 4.86 \\
+\addlinespace
+Qwen-3.5 & 2B & 27.9 & 26.3 & 29.6 & 30.2 & 0.57 & 0.87 & 0.91 & 18.79 & 8.36 \\
+Qwen-3.5 & 9B & 19.8 & 17.9 & 15.5 & 16.9 & 0.60 & 0.91 & 0.94 & 4.35 & 0.97 \\
+Qwen-3.5 & 27B & 9.6 & 9.5 & 11.2 & 10.9 & 0.62 & 0.94 & 0.94 & 2.04 & 0.60 \\
+\bottomrule
+\end{tabular}
+\end{table}

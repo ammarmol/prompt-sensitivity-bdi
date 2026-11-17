@@ -66,22 +66,76 @@ OBSOLETE_FIGURES = [
     "rq1_flip_rate_by_persona.pdf", "rq1_noise_floor.pdf", "rq1_position_curve.pdf",
     "rq3_persona_scatter.pdf", "rq4_averaging_symptom_only.pdf", "rq3_icc_vs_dchr.pdf",
     "app_averaging_symptom_only.pdf",
+    # Figures are saved as PNG; remove old PDF versions.
+    "overview_score_distribution.pdf",
+    "rq1_factor_variance.pdf",
+    "rq1_persona_instability.pdf",
+    "rq4_averaging_all.pdf",
+    "rq1_flip_distance.pdf",
+    "app_symptom_descriptor_delta.pdf",
 ]
 
 CAPTIONS = {
     "overview_dispersion": (
-        rf"Score dispersion and category flip rate per model across the {N_VARIANTS} prompt variants. "
-        r"$\phi^{*}$: flip rate counting invalid variants as flips; $\kappa$: Fleiss' kappa over the "
-        r"variants valid for all personas."),
+        rf"Score dispersion, agreement and category flip rate per model across the {N_VARIANTS} prompt variants. "
+        r"SD and MAD are the standard deviation and the median absolute deviation of the total score within "
+        r"each persona (BDI-II points, mean over personas). $\kappa$ is Fleiss' kappa over the four categories "
+        r"and ICC is ICC(A,1) of the total score, both over the variants valid for all personas. "
+        r"$\phi^{*}$ is the flip rate counting invalid variants as flips."),
     "rq1_factors": (
         r"Variance of the total score attributable to each perturbation factor (main effect plus "
         r"persona$\times$factor interaction; points$^2$), signed descriptor effect (V2$-$V1, points) and "
         r"difference between symptom order and the other two factors. Brackets: 95\% persona-bootstrap "
         r"intervals. Full decomposition in Table~\ref{tab:app_variance_decomposition}."),
-    "noise": (r"Sampling noise vs.\ prompt effect, both from single completions (not medians). Disagreement: "
-              r"probability that two completions fall in different categories (same prompt vs.\ different "
-              r"variants of the same persona); ratio = within/between. Variance shares as a percentage of the "
-              r"total variance of the completion totals."),
+    "noise": (r"Sampling noise vs.\ prompt effect. Disagreement is the probability that two scores fall in "
+              r"different categories (same prompt vs.\ different variants of the same persona). The first block "
+              r"uses single completions and ratio = within/between. \textit{Median} gives the between-variant "
+              r"disagreement of the median scores used in Table~\ref{tab:dispersion}, on the same prompts. Variance "
+              r"shares are a percentage of the total variance of the completion totals. \textit{Serving stack} gives the "
+              r"category disagreement between two greedy runs of the same prompt (the larger of batch size 1 vs.\ batch "
+              r"size 1 and batch size 1 vs.\ batched, on 20 variants $\times$ 20 personas) and the ratio after "
+              r"subtracting it from the within-prompt disagreement, an approximate lower bound."),
+    "decoding": (r"Decoding control. All 200 variants were rescored under greedy decoding (one completion per "
+                 r"prompt) and at temperatures 0.2 and 0.5 (three completions, seed 0); 0.7 is the main run. Flip rate "
+                 r"as in Table~\ref{tab:dispersion}, on the median of the completions (the single completion under "
+                 r"greedy decoding). Ratio is the within/between disagreement of Table~\ref{tab:noise}; it is not "
+                 r"defined under greedy decoding, which gives one completion per prompt. Symptom order is the variance "
+                 r"attributable to symptom order (points$^2$, as in Table~\ref{tab:rq1_factors})."),
+    "zero_rule": (r"Ablation of the rule that assigns 0 to ambiguous or insufficient evidence. All 200 variants were "
+                  r"rescored without that sentence (T $=0.7$, three completions, seed 0), with the rest of the prompt "
+                  r"unchanged. Bias as in Table~\ref{tab:erisk_metrics}; change is the paired mean over personas "
+                  r"(no rule $-$ rule) with its 95\% persona-bootstrap interval. Items at 0 of the 21 and flip rate as "
+                  r"in Tables~\ref{tab:app_zero_coverage} and~\ref{tab:dispersion}."),
+    "fixed_prompt": (r"Averaging randomized prompts vs.\ repeated sampling of the baseline prompt at equal budget "
+                     r"(mean aggregator). \textit{Prompts}: $n$ variants of Table~\ref{tab:rq4}. \textit{Fixed}: $n$ sets "
+                     r"of three completions of the baseline prompt (120 completions per persona, 40 sets), each scored like "
+                     r"a variant. $n_{0.9}$ as in Table~\ref{tab:rq4} (-- if not reached with up to 40 variants or 20 sets). "
+                     r"Bias as in Table~\ref{tab:rq4}, over all variants or sets. Same category: share of personas "
+                     r"whose fixed-prompt mean (40 sets) falls in the category of the mean over the 200 variants."),
+    "new_variants": (r"Agreement of the averaged category on 40 new variants (10 new symptom orders, two names not "
+                     r"used as a name level, two descriptor orders; T $=0.7$, three completions), mean aggregator. "
+                     r"\textit{Main}: two disjoint sets of $n$ of the 200 variants, as in Table~\ref{tab:rq4}. "
+                     r"\textit{New}: two disjoint sets of $n$ new variants. \textit{Across}: $n$ new variants against "
+                     r"$n$ of the 200. Same category: share of personas whose mean over the new variants falls in the "
+                     r"category of the mean over the 200 variants."),
+    "external": (r"Second set of transcripts. The same 200 variants (T $=0.7$, three completions) scored on the "
+                 r"conversations of our second eRisk 2026 system with the same 20 personas (Run 2), next to the main "
+                 r"corpus (Run 1). Flip rate as in Table~\ref{tab:dispersion}; variance attributable to each factor "
+                 r"(points$^2$) as in Table~\ref{tab:rq1_factors}; ratio as in Table~\ref{tab:noise}; bias as in "
+                 r"Table~\ref{tab:erisk_metrics}. Invalid variants are imputed as in Table~\ref{tab:rq1_factors} "
+                 r"(4.4\% in Llama-3 1B, 1.4\% in Gemma-3 1B, at most 0.6\% in the other models)."),
+    "stability_ci": (r"Model-level stability metrics of Table~\ref{tab:dispersion} with 95\% persona-bootstrap "
+                     r"percentile intervals (1{,}000 resamples of the 20 personas with replacement)."),
+    "zero_coverage": (r"Items scored 0, averaged over all 200 variants. Bias: mean predicted minus gold total "
+                      r"(points). Items at 0: of the 21. Key symptoms at 0: share of the four gold key symptoms "
+                      r"scored 0. Gold total unreachable: share of variants whose items not scored 0 could not "
+                      r"reach the gold total even at the maximum score of 3."),
+    "valid_strata": (r"Stability by number of valid completions per variant. Variants with no valid completion (0) "
+                     r"are excluded from all statistics. The off-mode rate of a stratum is the share of its variants "
+                     r"whose category differs from the modal category of the persona over all its valid variants "
+                     r"(shown for strata with at least 50 variants). \textit{Three valid} recomputes the flip rate "
+                     r"on the variants with three valid completions only, and \textit{One completion} with one "
+                     r"randomly chosen valid completion per variant (mean of 20 draws)."),
     "tiers": (r"Stability by size tier (unweighted mean over the models of each tier). The lower block "
               r"excludes Llama-3, which has no Large model."),
     "erisk": (rf"Official eRisk metrics per model, for all {N_VARIANTS} variants and for the baseline prompt. "
@@ -91,7 +145,8 @@ CAPTIONS = {
             r"bootstrap interval over models; $p_{adj}$: Benjamini--Hochberg over the four tests "
             r"($^{*}$: $p_{adj}<0.05$)."),
     "rq4_all": (rf"Averaging $n$ variants (mean aggregator) drawn from all {N_VARIANTS}. Agreement: same category "
-                r"from two disjoint sets of $n$ variants. $n_{0.9}$: variants needed for agreement $\geq 0.90$. "
+                r"from two disjoint sets of $n$ variants. ASHR uses the top four of the item scores averaged over the same "
+                r"$n$ variants. $n_{0.9}$: variants needed for agreement $\geq 0.90$. "
                 r"Bias: mean predicted minus gold total (points); Bias/MAE: share of the mean absolute error "
                 r"accounted for by the absolute bias."),
     # Appendix
@@ -136,6 +191,8 @@ def load_models(summary_path):
             "mean_bdi": (m.get("descriptive") or {}).get("mean_bdi"),
             "mean_sd": (m.get("descriptive") or {}).get("mean_sd"),
             "fleiss_kappa": m.get("fleiss_kappa"),
+            "mean_mad": (m.get("score_reliability") or {}).get("mean_mad"),
+            "icc_a1": (m.get("score_reliability") or {}).get("icc_a1"),
             "flip_rate": m.get("category_flip_rate"), "flip_cons": m.get("flip_rate_invalid_as_flip"),
             "flip_summary": m.get("flip_rate_summary") or {},
             "flip_by_persona": m.get("flip_rate_by_persona") or {},
@@ -146,6 +203,9 @@ def load_models(summary_path):
             "per_persona": m.get("per_persona") or {},
             "erisk_all": erisk.get("all_conditions"), "erisk_baseline": erisk.get("baseline_only"),
             "noise": m.get("sampling_noise"),
+            "valid_strata": m.get("valid_count_strata"),
+            "stab_ci": m.get("stability_ci"),
+            "zero_cov": m.get("zero_coverage"),
             "avg_all": m.get("averaging_all"),
         })
     df = pd.DataFrame(rows)
@@ -214,7 +274,7 @@ def model_rows(df, cells_fn):
 def save_figure(fig, path, tight=True):
     if tight:
         fig.tight_layout()
-    fig.savefig(path, bbox_inches="tight")
+    fig.savefig(path, bbox_inches="tight", dpi=600)  # PNG for the journal, 600 dpi for text and lines
     plt.close(fig)
 
 
@@ -224,7 +284,8 @@ def table_overview_dispersion(df, path):
     def cells(r):
         flip, files = r["flip_summary"], r["file_stats"]
         n20 = flip.get("n_personas_over_20pct")
-        return [fmt(r["mean_bdi"], 1), fmt(r["mean_sd"], 2), fmt(r["fleiss_kappa"]),
+        return [fmt(r["mean_bdi"], 1), fmt(r["mean_sd"], 2), fmt(r["mean_mad"], 2),
+                fmt(r["fleiss_kappa"]), fmt(r["icc_a1"]),
                 pct(flip["mean_phi"]), pct(flip["median_phi"]),
                 "--" if n20 is None else str(n20),
                 str(flip.get("n_personas_over_threshold", "--")),
@@ -232,13 +293,13 @@ def table_overview_dispersion(df, path):
                 pct(r["flip_cons"]), pct(files.get("pct_invalid") or 0)]
 
     header = [
-        r" & & \multicolumn{2}{c}{Dispersion} & Agreement & \multicolumn{5}{c}{Flip rate ($\phi$)} & "
+        r" & & \multicolumn{3}{c}{Score dispersion} & \multicolumn{2}{c}{Agreement} & \multicolumn{5}{c}{Flip rate ($\phi$)} & "
         r"\multicolumn{2}{c}{Invalid variants} \\",
-        r"\cmidrule(lr){3-4} \cmidrule(lr){5-5} \cmidrule(lr){6-10} \cmidrule(lr){11-12}",
-        r"Model & Size & Mean BDI & SD & $\kappa$ & Mean & Median & \# Pers.\ $>20\%$ & "
+        r"\cmidrule(lr){3-5} \cmidrule(lr){6-7} \cmidrule(lr){8-12} \cmidrule(lr){13-14}",
+        r"Model & Size & Mean BDI & SD & MAD & $\kappa$ & ICC & Mean & Median & \# Pers.\ $>20\%$ & "
         r"\# Pers.\ $>50\%$ & Max (persona) & $\phi^{*}$ & Inv.\ \\"]
     write_table(path, CAPTIONS["overview_dispersion"], "tab:dispersion",
-                "ll" + "rr" + "r" + "rrrrl" + "rr", header, model_rows(df, cells), wide=True)
+                "ll" + "rrr" + "rr" + "rrrrl" + "rr", header, model_rows(df, cells), wide=True)
 
 
 def table_rq1_factor_variance(df, path):
@@ -260,20 +321,188 @@ def table_rq1_factor_variance(df, path):
                 model_rows(df, cells), wide=True)
 
 
-def table_rq1_noise(df, path):
+def serving_disagreement(serving, model):
+    """Larger category disagreement of the two serving-stack comparisons, or None."""
+    r = (serving or {}).get(model)
+    if not r:
+        return None
+    return max(r["rep1_vs_rep2"]["category_disagreement"], r["batch1_vs_batched"]["category_disagreement"])
+
+
+def table_rq1_noise(df, path, serving=None):
     def cells(r):
         n = r["noise"]
         if not n:
             return None
         s = n["share"]
-        return [pct(n["within_pair_disagreement"]), pct(n["between_pair_disagreement_single"]),
-                fmt(n["reproducible_fraction"], 2), pct(s["persona"], 0), pct(s["perturbation"], 0),
-                pct(s["sampling"], 0)]
+        row = [pct(n["within_pair_disagreement"]), pct(n["between_pair_disagreement_single"]),
+               fmt(n["reproducible_fraction"], 2), pct(n.get("between_pair_disagreement_median")), pct(s["persona"], 0), pct(s["perturbation"], 0),
+               pct(s["sampling"], 0)]
+        if serving:
+            sv = serving_disagreement(serving, r["model"])
+            lb = None if sv is None else max(0.0, n["within_pair_disagreement"] - sv) / n["between_pair_disagreement_single"]
+            row += [pct(sv), fmt(lb, 2)]
+        return row
 
-    header = [r" & & \multicolumn{3}{c}{Disagreement} & \multicolumn{3}{c}{Variance share} \\",
+    if serving:
+        header = [r" & & \multicolumn{3}{c}{Disagreement, single completions} & Median & \multicolumn{3}{c}{Variance share} & \multicolumn{2}{c}{Serving stack} \\",
+                  r"\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}",
+                  r"Model & Size & Within & Between & Ratio & Between & Persona & Perturbation & Sampling & Disagr. & Ratio \\"]
+        write_table(path, CAPTIONS["noise"], "tab:noise", "ll" + "r" * 9, header, model_rows(df, cells))
+        return
+    header = [r" & & \multicolumn{3}{c}{Disagreement, single completions} & Median & \multicolumn{3}{c}{Variance share} \\",
+              r"\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(lr){7-9}",
+              r"Model & Size & Within & Between & Ratio & Between & Persona & Perturbation & Sampling \\"]
+    write_table(path, CAPTIONS["noise"], "tab:noise", "ll" + "r" * 7, header, model_rows(df, cells))
+
+
+def table_decoding(df, decoding, path):
+    """Decoding control: flip rate, within/between ratio and symptom-order variance
+    under greedy decoding and temperatures 0.2, 0.5 and 0.7 (main run)."""
+    runs = {k: {r["model"]: r for _, r in d.iterrows()} for k, d in decoding.items()}
+    runs["0.7"] = {r["model"]: r for _, r in df.iterrows()}
+
+    def cells(r):
+        m = r["model"]
+        flips = [pct(runs[k][m]["flip_rate"]).replace(r"\%", "") for k in ("greedy", "0.2", "0.5", "0.7")]
+        ratios = [fmt(sub(runs[k][m]["noise"], "reproducible_fraction"), 2) for k in ("0.2", "0.5", "0.7")]
+        so = [fmt(sub(runs[k][m]["vc"], "factor_variance", "symptom_order"), 2) for k in ("greedy", "0.7")]
+        return flips + ratios + so
+
+    header = [r" & & \multicolumn{4}{c}{Flip rate (\%)} & \multicolumn{3}{c}{Ratio} & \multicolumn{2}{c}{Symptom order} \\",
+              r"\cmidrule(lr){3-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}",
+              r"Model & Size & Greedy & 0.2 & 0.5 & 0.7 & 0.2 & 0.5 & 0.7 & Greedy & 0.7 \\"]
+    write_table(path, CAPTIONS["decoding"], "tab:decoding", "ll" + "r" * 9, header, model_rows(df, cells))
+
+
+def table_zero_rule(df, ablation, changes, path):
+    """Ablation of the "ambiguous -> 0" rule."""
+    ab = {r["model"]: r for _, r in ablation.iterrows()}
+
+    def cells(r):
+        m, b = r["model"], ab.get(r["model"])
+        if b is None or m not in changes:
+            return None
+        c = changes[m]["bias_change"]
+        return [fmt(sub(r["erisk_all"], "bias"), 1), fmt(sub(b["erisk_all"], "bias"), 1),
+                f"{c['mean']:+.1f} [{c['ci'][0]:+.1f}, {c['ci'][1]:+.1f}]",
+                fmt(sub(r["zero_cov"], "zero_items"), 1), fmt(sub(b["zero_cov"], "zero_items"), 1),
+                pct(r["flip_rate"]).replace(r"\%", ""), pct(b["flip_rate"]).replace(r"\%", ""),
+                fmt(sub(r["erisk_all"], "dchr")), fmt(sub(b["erisk_all"], "dchr"))]
+
+    header = [r" & & \multicolumn{3}{c}{Bias (points)} & \multicolumn{2}{c}{Items at 0} & \multicolumn{2}{c}{Flip rate (\%)} & \multicolumn{2}{c}{DCHR} \\",
+              r"\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}",
+              r"Model & Size & Rule & No rule & Change & Rule & No rule & Rule & No rule & Rule & No rule \\"]
+    write_table(path, CAPTIONS["zero_rule"], "tab:zero_rule", "ll" + "r" * 9, header, model_rows(df, cells))
+
+
+def table_fixed_prompt(df, fixed, path):
+    """Fixed-prompt baseline at equal budget."""
+    def cells(r):
+        m = r["model"]
+        if m not in fixed or not r["avg_all"]:
+            return None
+        P, F = r["avg_all"], fixed[m]["averaging_fixed"]
+        g = lambda a, k: sub(a, "ns", "10", "mean", k)  # noqa: E731
+        n09 = lambda a: str(sub(a, "n_for_agreement", "mean", "0.9") or "--")  # noqa: E731
+        return [n09(P), n09(F), fmt(g(P, "agreement"), 2), fmt(g(F, "agreement"), 2),
+                fmt(g(P, "dchr")), fmt(g(F, "dchr")), f"{sub(r['erisk_all'], 'bias'):+.1f}", f"{fixed[m]['fixed_bias']:+.1f}",
+                pct(fixed[m]["fixed_mean_same_category_as_variant_mean"], 0).replace(r"\%", "")]
+
+    header = [r" & & \multicolumn{2}{c}{$n_{0.9}$} & \multicolumn{2}{c}{Agreement, $n{=}10$} & \multicolumn{2}{c}{DCHR, $n{=}10$} & \multicolumn{2}{c}{Bias} & Same \\",
+              r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}",
+              r"Model & Size & Prompts & Fixed & Prompts & Fixed & Prompts & Fixed & Prompts & Fixed & category (\%) \\"]
+    write_table(path, CAPTIONS["fixed_prompt"], "tab:fixed_prompt", "ll" + "r" * 9, header, model_rows(df, cells))
+
+
+def table_new_variants(df, new, path):
+    """Agreement over new perturbations at n = 5 and n = 10."""
+    def cells(r):
+        m = r["model"]
+        if m not in new or not r["avg_all"]:
+            return None
+        P, N, X = r["avg_all"], new[m]["averaging_new"], new[m]["cross_pool_agreement"]
+        g = lambda a, n: fmt(sub(a, "ns", n, "mean", "agreement"), 2)  # noqa: E731
+        return ([v for n in ("5", "10") for v in (g(P, n), g(N, n), fmt(X.get(n), 2))]
+                + [pct(new[m]["new_mean_same_category_as_main_mean"], 0).replace(r"\%", "")])
+
+    header = [r" & & \multicolumn{3}{c}{Agreement, $n{=}5$} & \multicolumn{3}{c}{Agreement, $n{=}10$} & Same \\",
               r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}",
-              r"Model & Size & Within & Between & Ratio & Persona & Perturbation & Sampling \\"]
-    write_table(path, CAPTIONS["noise"], "tab:noise", "ll" + "r" * 6, header, model_rows(df, cells))
+              r"Model & Size & Main & New & Across & Main & New & Across & category (\%) \\"]
+    write_table(path, CAPTIONS["new_variants"], "tab:new_variants", "ll" + "r" * 7, header, model_rows(df, cells))
+
+
+def table_app_valid_strata(df, path):
+    """Stability by number of valid completions per variant."""
+    def cells(r):
+        v = r["valid_strata"]
+        if not v:
+            return None
+        st = v["strata"]
+        n0 = (r["file_stats"] or {}).get("invalid")
+        return ([str(n0) if n0 is not None else "--"] + [str(st[k]["n_variants"]) for k in ("1", "2", "3")]
+                + [pct(st[k]["flip_vs_persona_mode"]) if st[k]["flip_vs_persona_mode"] is not None else "--"
+                   for k in ("1", "2", "3")]
+                + [pct(v["uniform_three_valid"]["flip"]), pct(v["uniform_one_completion"]["flip"]),
+                   pct(r["flip_rate"])])
+
+    header = [r" & & \multicolumn{4}{c}{Variants by valid completions} & \multicolumn{3}{c}{Off-mode rate by stratum} & "
+              r"\multicolumn{3}{c}{Flip rate $\phi$} \\",
+              r"\cmidrule(lr){3-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}",
+              r"Model & Size & 0 & 1 & 2 & 3 & 1 & 2 & 3 & Three valid & One completion & Table~\ref{tab:dispersion} \\"]
+    write_table(path, CAPTIONS["valid_strata"], "tab:app_valid_strata", "ll" + "r" * 10, header,
+                model_rows(df, cells), wide=True)
+
+
+def table_app_stability_ci(df, path):
+    """Model-level stability metrics with 95% persona-bootstrap intervals."""
+    def cells(r):
+        c = r["stab_ci"]
+        if not c:
+            return None
+        fl = c["mean_flip_ci"]
+        return [f"{pct(r['flip_rate'])} [{pct(fl[0])}, {pct(fl[1])}]",
+                fmt_ci(r["fleiss_kappa"], c["fleiss_kappa_ci"], 3),
+                fmt_ci(r["icc_a1"], c["icc_a1_ci"], 3)]
+
+    header = [r"Model & Size & Mean flip rate $\phi$ & Fleiss' $\kappa$ & ICC(A,1) \\"]
+    write_table(path, CAPTIONS["stability_ci"], "tab:app_stability_ci", "ll" + "rrr", header,
+                model_rows(df, cells))
+
+
+def table_app_external(df, ext, path):
+    """Main results on the transcripts of a second elicitation strategy."""
+    def cells(r):
+        m = r["model"]
+        if not ext or m not in ext:
+            return None
+        e = ext[m]
+        fv = sub(e, "variance_components", "factor_variance") or {}
+        ratio = lambda d: sub(d, "sampling_noise", "reproducible_fraction")  # noqa: E731
+        return [pct(r["flip_rate"]).replace(r"\%", ""), pct(e["category_flip_rate"]).replace(r"\%", ""),
+                fmt(fv.get("symptom_order"), 2), fmt(fv.get("descriptor_order"), 2), fmt(fv.get("patient_name"), 2),
+                fmt(r["noise"]["reproducible_fraction"] if r["noise"] else None, 2), fmt(ratio(e), 2),
+                f"{sub(r['erisk_all'], 'bias'):+.1f}", f"{sub(e, 'erisk_metrics', 'all_conditions', 'bias'):+.1f}"]
+
+    header = [r" & & \multicolumn{2}{c}{Flip rate (\%)} & \multicolumn{3}{c}{Variance, Run 2} & "
+              r"\multicolumn{2}{c}{Ratio} & \multicolumn{2}{c}{Bias} \\",
+              r"\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}",
+              r"Model & Size & Run 1 & Run 2 & Symptom & Descriptor & Name & Run 1 & Run 2 & Run 1 & Run 2 \\"]
+    write_table(path, CAPTIONS["external"], "tab:app_external", "ll" + "r" * 9, header, model_rows(df, cells))
+
+
+def table_app_zero_coverage(df, path):
+    """Items scored 0 against what the gold profiles imply."""
+    def cells(r):
+        z = r["zero_cov"]
+        er = r["erisk_all"] or {}
+        if not z or er.get("bias") is None:
+            return None
+        return [f"{er['bias']:+.1f}", fmt(z["zero_items"], 1), pct(z["key_at_zero"], 0), pct(z["gold_unreachable"], 0)]
+
+    header = [r"Model & Size & Bias & Items at 0 & Key symptoms at 0 & Gold total unreachable \\"]
+    write_table(path, CAPTIONS["zero_coverage"], "tab:app_zero_coverage", "ll" + "rrrr", header,
+                model_rows(df, cells))
 
 
 def table_rq2_tiers(df, path):
@@ -347,12 +576,13 @@ def table_averaging(df, path):
         bias = er.get("bias", d["bias"])
         share = er.get("bias_share_of_mae")
         return [g(1, "agreement"), g(5, "agreement"), g(10, "agreement"), g(10, "dchr"), g(10, "adodl", 3),
+                g(10, "ashr", 3),
                 "--" if n90 is None else str(n90), f"{bias:+.1f}", pct(share, 0)]
 
-    header = [r" & & \multicolumn{3}{c}{Agreement} & \multicolumn{2}{c}{Accuracy, $n{=}10$} & & \multicolumn{2}{c}{Systematic error} \\",
-              r"\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){9-10}",
-              r"Model & Size & $n{=}1$ & $n{=}5$ & $n{=}10$ & DCHR & ADODL & $n_{0.9}$ & Bias & Bias/MAE \\"]
-    write_table(path, CAPTIONS["rq4_all"], "tab:rq4", "ll" + "r" * 8, header, model_rows(df, cells), wide=True)
+    header = [r" & & \multicolumn{3}{c}{Agreement} & \multicolumn{3}{c}{Accuracy, $n{=}10$} & & \multicolumn{2}{c}{Systematic error} \\",
+              r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){10-11}",
+              r"Model & Size & $n{=}1$ & $n{=}5$ & $n{=}10$ & DCHR & ADODL & ASHR & $n_{0.9}$ & Bias & Bias/MAE \\"]
+    write_table(path, CAPTIONS["rq4_all"], "tab:rq4", "ll" + "r" * 9, header, model_rows(df, cells), wide=True)
 
 
 # Tables: appendix
@@ -456,6 +686,43 @@ def fig_score_distribution(df, path):
     save_figure(fig, path)
 
 
+def fig_flip_distance(df, cross, path):
+    """Flip rate of each persona-model pair against the distance of its mean score to the nearest
+    cut-off (a) and against transcript length (b)."""
+    fd = (cross or {}).get("flip_distance") or {}
+    pairs = pd.DataFrame(fd.get("pairs") or [])
+    if pairs.empty:
+        raise ValueError("flip_distance pairs missing in the summary")
+    meta = df.set_index("model")[["family", "tier"]]
+    pairs = pairs.join(meta, on="model")
+    markers = {"Small": "o", "Medium": "s", "Large": "^"}
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.1), sharey=True)
+    panels = (("dist_to_cut", "Distance of the mean score to the nearest cut-off (points)",
+               fd.get("spearman_dist_flip_pooled")),
+              ("words", "Transcript length (words)", fd.get("spearman_words_flip_pooled")))
+    for ax, (col, xlabel, rho), tag in zip(axes, panels, "ab"):
+        ax.grid(color="0.9", linewidth=0.6, zorder=0)
+        for (fam, tier), g in pairs.groupby(["family", "tier"]):
+            ax.scatter(g[col], g["flip"] * 100, s=16, marker=markers.get(tier, "o"),
+                       color=FAMILY_COLORS[fam], alpha=0.75, edgecolor="none", zorder=3)
+        ax.set_xlabel(xlabel, fontsize=8)
+        ax.tick_params(labelsize=7.5)
+        if rho:
+            ax.text(0.97, 0.95, rf"$\rho={rho['rho']:.2f}$", transform=ax.transAxes,
+                    ha="right", va="top", fontsize=8, zorder=5,
+                    bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
+        ax.set_title(f"({tag})", fontsize=8.5, loc="left")
+    axes[0].set_ylabel(r"Flip rate $\phi_{p,m}$ (\%)", fontsize=8)
+    handles = [Line2D([], [], color=FAMILY_COLORS[f], marker="o", linestyle="", markersize=5, label=f)
+               for f in FAMILY_ORDER]
+    handles += [Line2D([], [], color="0.4", marker=m, linestyle="", markersize=5, label=t)
+                for t, m in markers.items()]
+    fig.legend(handles=handles, loc="lower center", ncol=6, fontsize=7.5, frameon=False,
+               bbox_to_anchor=(0.5, -0.06))
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    save_figure(fig, path, tight=False)
+
+
 def fig_factor_variance(df, path):
     """Factor variance per model and perturbation factor with 95% persona-bootstrap intervals."""
     x, width = np.arange(len(df)), 0.26
@@ -508,9 +775,9 @@ def fig_persona_instability(df, path, threshold=50.0):
 
 
 def fig_averaging(df, path):
-    """Agreement, DCHR and ADODL as a function of the number of averaged variants (mean aggregator)."""
-    panels = (("agreement", "Agreement"), ("dchr", "DCHR"), ("adodl", "ADODL"))
-    fig, axes = plt.subplots(1, 3, figsize=(10, 3.4), sharex=True)
+    """Agreement, DCHR, ADODL and ASHR as a function of the number of averaged variants (mean aggregator)."""
+    panels = (("agreement", "Agreement"), ("dchr", "DCHR"), ("adodl", "ADODL"), ("ashr", "ASHR"))
+    fig, axes = plt.subplots(1, 4, figsize=(13, 3.4), sharex=True)
     for ax, (metric, ylabel) in zip(axes, panels):
         for _, r in df.iterrows():
             pool = r["avg_all"]
@@ -565,6 +832,8 @@ def main():
     parser = argparse.ArgumentParser(description="Generate the paper's tables and figures")
     parser.add_argument("--input", default="results/summary_metrics.json")
     parser.add_argument("--outdir", default=".")
+    parser.add_argument("--decoding_dir", default="results_revision/summaries",
+                        help="summaries of the decoding control (greedy.json, temp_0.2.json, temp_0.5.json)")
     args = parser.parse_args()
 
     tables, figures = Path(args.outdir) / "tables", Path(args.outdir) / "figures"
@@ -573,28 +842,52 @@ def main():
     remove_obsolete(tables, OBSOLETE_TABLES)
     remove_obsolete(figures, OBSOLETE_FIGURES)
     df, cross = load_models(Path(args.input))
+    dec_dir = Path(args.decoding_dir)
+    decoding = {k: load_models(dec_dir / f)[0] for k, f in
+                (("greedy", "greedy.json"), ("0.2", "temp_0.2.json"), ("0.5", "temp_0.5.json"))
+                if (dec_dir / f).exists()}
+    ablation = load_models(dec_dir / "no_zero_rule.json")[0] if (dec_dir / "no_zero_rule.json").exists() else None
+    changes_path = dec_dir / "zero_rule_ablation.json"
+    changes = json.loads(changes_path.read_text(encoding="utf-8")) if changes_path.exists() else None
+    fixed_path = dec_dir / "fixed_prompt.json"
+    fixed = json.loads(fixed_path.read_text(encoding="utf-8")) if fixed_path.exists() else None
+    new_path = dec_dir / "new_variants.json"
+    new = json.loads(new_path.read_text(encoding="utf-8")) if new_path.exists() else None
+    ext_path = dec_dir / "external_run2.json"
+    ext = json.loads(ext_path.read_text(encoding="utf-8")) if ext_path.exists() else None
+    serving_path = dec_dir / "serving_stack.json"
+    serving = json.loads(serving_path.read_text(encoding="utf-8")) if serving_path.exists() else None
 
     jobs = [ 
         # Main text: tables
         ("overview_dispersion", table_overview_dispersion, (df, tables / "overview_dispersion.tex")),
         ("rq1_factor_variance", table_rq1_factor_variance, (df, tables / "rq1_factor_variance.tex")),
-        ("rq1_noise_floor", table_rq1_noise, (df, tables / "rq1_noise_floor.tex")),
+        ("rq1_noise_floor", table_rq1_noise, (df, tables / "rq1_noise_floor.tex", serving)),
+        ("rq1_decoding", table_decoding, (df, decoding, tables / "rq1_decoding.tex")),
         ("rq2_tiers", table_rq2_tiers, (df, tables / "rq2_tiers.tex")),
         ("rq3_erisk_metrics", table_erisk_metrics, (df, cross, tables / "rq3_erisk_metrics.tex")),
         ("rq3_consistency_accuracy", table_rq3_consistency_accuracy,
          (cross, tables / "rq3_consistency_accuracy.tex")),
+        ("rq3_zero_rule", table_zero_rule, (df, ablation, changes, tables / "rq3_zero_rule.tex")),
         ("rq4_averaging_all", table_averaging, (df, tables / "rq4_averaging_all.tex")),
+        ("rq4_fixed_prompt", table_fixed_prompt, (df, fixed, tables / "rq4_fixed_prompt.tex")),
+        ("rq4_new_variants", table_new_variants, (df, new, tables / "rq4_new_variants.tex")),
         # Main text: figures
-        ("overview_score_distribution", fig_score_distribution, (df, figures / "overview_score_distribution.pdf")),
-        ("rq1_factor_variance_fig", fig_factor_variance, (df, figures / "rq1_factor_variance.pdf")),
-        ("rq1_persona_instability", fig_persona_instability, (df, figures / "rq1_persona_instability.pdf")),
-        ("rq4_averaging_all_fig", fig_averaging, (df, figures / "rq4_averaging_all.pdf")),
+        ("overview_score_distribution", fig_score_distribution, (df, figures / "overview_score_distribution.png")),
+        ("rq1_factor_variance_fig", fig_factor_variance, (df, figures / "rq1_factor_variance.png")),
+        ("rq1_persona_instability", fig_persona_instability, (df, figures / "rq1_persona_instability.png")),
+        ("rq4_averaging_all_fig", fig_averaging, (df, figures / "rq4_averaging_all.png")),
+        ("rq1_flip_distance", fig_flip_distance, (df, cross, figures / "rq1_flip_distance.png")),
         # Appendix
         ("app_variance_decomposition", table_app_variance_decomposition,
          (df, tables / "app_variance_decomposition.tex")),
         ("app_rq3_pairs", table_app_rq3_pairs, (cross, tables / "app_rq3_pairs.tex")),
+        ("app_valid_strata", table_app_valid_strata, (df, tables / "app_valid_strata.tex")),
+        ("app_stability_ci", table_app_stability_ci, (df, tables / "app_stability_ci.tex")),
+        ("app_zero_coverage", table_app_zero_coverage, (df, tables / "app_zero_coverage.tex")),
+        ("app_external", table_app_external, (df, ext, tables / "app_external.tex")),
         ("app_symptom_descriptor_delta", fig_app_symptom_delta,
-         (df, figures / "app_symptom_descriptor_delta.pdf")),
+         (df, figures / "app_symptom_descriptor_delta.png")),
     ]
     failed = []
     for label, fn, fn_args in jobs:

@@ -19,7 +19,10 @@ echo "  GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null || 
 echo "========================================"
 
 # Run evaluation
-python experiments/evaluate.py --config ${1}
+# ${1}: family config (e.g. config_llama.yaml). ${2} (optional): control experiment
+# from experiments/experiments_revision.yaml (e.g. greedy).
+python experiments/evaluate.py --config ${1} ${2:+--experiment ${2}}
+echo "  Finished: $(date)"
 
 # Compute metrics
 # echo ""

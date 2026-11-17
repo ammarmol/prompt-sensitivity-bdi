@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Model-level stability metrics of Table~\ref{tab:dispersion} with 95\% persona-bootstrap percentile intervals (1{,}000 resamples of the 20 personas with replacement).}
+\label{tab:app_stability_ci}
+\begin{tabular}{llrrr}
+\toprule
+Model & Size & Mean flip rate $\phi$ & Fleiss' $\kappa$ & ICC(A,1) \\
+\midrule
+Gemma-3 & 1B & 24.9\% [19.3\%, 30.4\%] & 0.253 [0.160, 0.312] & 0.321 [0.205, 0.416] \\
+Gemma-3 & 12B & 13.5\% [8.5\%, 18.9\%] & 0.668 [0.472, 0.793] & 0.892 [0.770, 0.937] \\
+Gemma-3 & 27B & 16.4\% [9.8\%, 23.1\%] & 0.647 [0.513, 0.764] & 0.930 [0.837, 0.963] \\
+\addlinespace
+Llama-3 & 1B & 56.9\% [49.3\%, 63.7\%] & 0.081 [0.032, 0.120] & 0.187 [0.079, 0.268] \\
+Llama-3 & 8B & 24.3\% [17.2\%, 31.1\%] & 0.558 [0.424, 0.661] & 0.880 [0.787, 0.923] \\
+\addlinespace
+Qwen-3.5 & 2B & 30.2\% [23.9\%, 35.9\%] & 0.410 [0.257, 0.514] & 0.759 [0.569, 0.836] \\
+Qwen-3.5 & 9B & 16.9\% [10.4\%, 23.7\%] & 0.665 [0.493, 0.770] & 0.938 [0.872, 0.962] \\
+Qwen-3.5 & 27B & 10.9\% [5.5\%, 17.3\%] & 0.739 [0.562, 0.850] & 0.953 [0.906, 0.969] \\
+\bottomrule
+\end{tabular}
+\end{table}

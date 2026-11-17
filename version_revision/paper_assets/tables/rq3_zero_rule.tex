@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Ablation of the rule that assigns 0 to ambiguous or insufficient evidence. All 200 variants were rescored without that sentence (T $=0.7$, three completions, seed 0), with the rest of the prompt unchanged. Bias as in Table~\ref{tab:erisk_metrics}; change is the paired mean over personas (no rule $-$ rule) with its 95\% persona-bootstrap interval. Items at 0 of the 21 and flip rate as in Tables~\ref{tab:app_zero_coverage} and~\ref{tab:dispersion}.}
+\label{tab:zero_rule}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Bias (points)} & \multicolumn{2}{c}{Items at 0} & \multicolumn{2}{c}{Flip rate (\%)} & \multicolumn{2}{c}{DCHR} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Model & Size & Rule & No rule & Change & Rule & No rule & Rule & No rule & Rule & No rule \\
+\midrule
+Gemma-3 & 1B & 5.4 & 7.3 & +2.0 [+1.7, +2.5] & 2.2 & 1.1 & 24.9 & 25.9 & 0.336 & 0.339 \\
+Gemma-3 & 12B & -8.6 & -7.5 & +1.1 [+0.8, +1.4] & 13.6 & 13.0 & 13.5 & 12.2 & 0.317 & 0.331 \\
+Gemma-3 & 27B & -8.1 & -7.5 & +0.6 [+0.4, +0.9] & 13.0 & 12.5 & 16.4 & 18.1 & 0.412 & 0.441 \\
+\addlinespace
+Llama-3 & 1B & -3.1 & 3.5 & +6.5 [+5.0, +7.8] & 10.0 & 6.6 & 56.9 & 54.4 & 0.335 & 0.333 \\
+Llama-3 & 8B & 1.2 & 2.0 & +0.8 [+0.2, +1.4] & 10.4 & 9.6 & 24.3 & 21.8 & 0.383 & 0.396 \\
+\addlinespace
+Qwen-3.5 & 2B & -2.1 & -1.3 & +0.8 [+0.2, +1.3] & 10.9 & 10.3 & 30.2 & 30.4 & 0.385 & 0.412 \\
+Qwen-3.5 & 9B & -4.6 & -3.9 & +0.6 [+0.4, +0.9] & 12.4 & 12.0 & 16.9 & 14.6 & 0.427 & 0.417 \\
+Qwen-3.5 & 27B & -9.0 & -8.6 & +0.4 [+0.3, +0.6] & 13.8 & 13.5 & 10.9 & 14.0 & 0.376 & 0.389 \\
+\bottomrule
+\end{tabular}
+\end{table}
