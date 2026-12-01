@@ -1,19 +1,14 @@
-# Reviews, response letter and manuscript sources stay local (public repo)
-KBS/
-**/manuscript/
-
 # eRisk gold profiles are distributed by the organizers, never commit them
-**/data/ground_truth/
+data/ground_truth/
 # Corpus statistics include gold scores and key symptoms (regenerate with dataset_info.py)
-**/results/corpus_stats/
+results/corpus_stats/
 # Summaries keep per-persona gold totals and errors; regenerate them with compute_metrics.py
-**/results/summary_metrics.json
-**/results_revision/summaries/
+results/summary_metrics.json
+results/summaries/
 # Per-variant results of the control experiments are archived on Zenodo (too large for git)
-**/results_revision/
+results/*/
+!results/main/
 
-# Code of our eRisk 2026 participation, kept local
-shared_task/
 slurm-out/
 logs/
 results_dep/

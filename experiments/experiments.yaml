@@ -1,0 +1,70 @@
+# Control experiments
+# Run with:  python experiments/evaluate.py --config config_<family>.yaml --experiment <name>
+# Each block overrides the family config. Results go to results/<name>/<family>/.
+# All of them score only the complete transcript (the paper uses the final-turn prediction).
+# Seeds are per request; retries use seed + attempt - 1.
+# All of them use the system prompt of the paper; the main results are those of results/main/.
+
+experiments:
+
+  # Greedy decoding on the 200 variants.
+  greedy:
+    sampling: {temperature: 0.0, n_samples: 1, seed: 0}
+    design: {final_turn_only: true}
+
+  # Lower temperatures with a fixed seed, same 200 variants and n = 3.
+  temp_0.2:
+    sampling: {temperature: 0.2, n_samples: 3, seed: 0}
+    design: {final_turn_only: true}
+  temp_0.5:
+    sampling: {temperature: 0.5, n_samples: 3, seed: 0}
+    design: {final_turn_only: true}
+
+  # Serving-stack control. 20 variants (2 descriptor orders x 10 symptom
+  # orders, anonymous name) x 20 personas, greedy, batch size 1, run twice.
+  batch1_rep1:
+    sampling: {temperature: 0.0, n_samples: 1, seed: 0}
+    design:
+      final_turn_only: true
+      name_levels: [{id: 0, name: null}]
+    vllm: {max_num_seqs: 1}
+  batch1_rep2:
+    sampling: {temperature: 0.0, n_samples: 1, seed: 0}
+    design:
+      final_turn_only: true
+      name_levels: [{id: 0, name: null}]
+    vllm: {max_num_seqs: 1}
+
+  # Same 200 variants and sampling as the paper
+  # (T = 0.7, n = 3) without the sentence "If evidence is ambiguous or insufficient, assign 0."
+  no_zero_rule:
+    prompt_variant: no_zero_rule
+    sampling: {temperature: 0.7, n_samples: 3, seed: 0}
+    design: {final_turn_only: true}
+
+  # Fixed baseline prompt (V1, canonical order, anonymous)
+  # with the budget of 40 variants (3 x 40 = 120 completions), to compare averaging over
+  # randomized prompts with repeated sampling of one prompt under the same aggregation rule.
+  fixed_prompt:
+    sampling: {temperature: 0.7, n_samples: 120, seed: 0}
+    design:
+      final_turn_only: true
+      descriptors: [v1]
+      symptom_orders: [0]
+      name_levels: [{id: 0, name: null}]
+
+  # New, independent perturbations. 10 new symptom shuffles (seeds
+  # 101-110) x 2 names not used as levels in the paper x 2 descriptor orders = 40 variants.
+  new_variants:
+    sampling: {temperature: 0.7, n_samples: 3, seed: 0}
+    design:
+      final_turn_only: true
+      symptom_orders: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110]
+      name_levels: [{id: 10, name: Gabriel}, {id: 11, name: James}]
+
+  # Transcripts of our second eRisk 2026 system (Pool of Experts,
+  # same 20 personas, different elicitation strategy), same 200 variants and sampling.
+  external_run2:
+    paths: {conversations: data/conversations/interactions_run2.json}
+    sampling: {temperature: 0.7, n_samples: 3, seed: 0}
+    design: {final_turn_only: true}

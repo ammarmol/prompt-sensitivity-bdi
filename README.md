@@ -4,29 +4,20 @@ Code, prompts and per-variant scores for *Same Patient, Different Score*.
 
 ## Layout
 
-| Folder | Content |
-|---|---|
-| `version_inicial/` | Snapshot of the submitted version (code, results, manuscript). Kept unchanged. |
-| `version_revision/` | Revised version, with the control experiments. |
-
-Each version is self-contained. Run the scripts from inside the version folder, for example
+Run the scripts from the repository root, for example
 
 ```bash
-cd version_revision
 sbatch run_experiment.sh experiments/config_llama.yaml
 python experiments/compute_metrics.py
 ```
 
-Inside each version
-
 - `data/conversations/` transcripts (`interactions_run1.json` is the corpus of the paper).
 - `data/ground_truth/` eRisk 2026 gold profiles. Not redistributed, request them from the eRisk organizers.
 - `experiments/` scoring (`evaluate.py`) and analysis (`compute_metrics.py`).
-- `results/` per-variant predictions with every completion. The summary `summary_metrics.json` is not distributed, because it contains per-persona gold totals and errors; it is regenerated with `python experiments/compute_metrics.py` once the gold profiles are in `data/ground_truth/`.
+- `results/main/` per-variant predictions of the main run with every completion. The summary `results/summary_metrics.json` is not distributed, because it contains per-persona gold totals and errors; it is regenerated with `python experiments/compute_metrics.py` once the gold profiles are in `data/ground_truth/`.
 - `paper/`, `paper_assets/` table and figure generation.
-- `manuscript/` LaTeX source.
 
-Persona identifiers. The `LLM` field of the transcripts is the index of the official eRisk adapter (`patient-00` … `patient-19`). The eRisk persona id is `LLM + 1` (`patient_id` in the gold file). In `version_revision/` the official id is also stored in every file, as `patient_id` in the transcripts, `erisk_patient_id` in the per-variant results and `erisk_patient_ids` in each `manifest.json`. The field `persona_id` of the results keeps the `LLM` index. The full correspondence is in `version_revision/data/persona_ids.csv`.
+Persona identifiers. The `LLM` field of the transcripts is the index of the official eRisk adapter (`patient-00` … `patient-19`). The eRisk persona id is `LLM + 1` (`patient_id` in the gold file). The official id is also stored in every file, as `patient_id` in the transcripts, `erisk_patient_id` in the per-variant results and `erisk_patient_ids` in each `manifest.json`. The field `persona_id` of the results keeps the `LLM` index. The full correspondence is in `data/persona_ids.csv`.
 
 | LLM | patient_id | name | | LLM | patient_id | name |
 |---|---|---|---|---|---|---|
@@ -45,7 +36,7 @@ The agent that produced the transcripts addressed every persona as "assistant", 
 
 ## Control experiments
 
-All of them live in `version_revision/` and use the system prompt of the paper. The main results are those of `results/`; the per-variant results of the control experiments below (`results_revision/<experiment>/<family>/`) are archived on Zenodo because of their size (link to be added). Their summaries (`results_revision/summaries/`) are not distributed and are regenerated with the commands below.
+All of them use the system prompt of the paper. The main results are those of `results/main/`; the per-variant results of the control experiments below (`results/<experiment>/<family>/`) are archived on Zenodo because of their size (https://doi.org/10.5281/zenodo.24715228). Unzip `results.zip` in the repository root to restore them. Their summaries (`results/summaries/`) are not distributed and are regenerated with the commands below.
 
 | Experiment | What changes with respect to the main run | Paper |
 |---|---|---|
@@ -56,15 +47,14 @@ All of them live in `version_revision/` and use the system prompt of the paper. 
 | `new_variants` | 40 new variants: symptom orders with seeds 101-110, names Gabriel and James, both descriptor orders | Table 11 |
 | `external_run2` | Same 200 variants on `interactions_run2.json`, the transcripts of our second eRisk 2026 system (same personas) | Table C.6 |
 
-Settings of each experiment are in `experiments/experiments_revision.yaml`. The main run uses no fixed seed; the controls use seed 0, and a regenerated prompt uses the next seed.
+Settings of each experiment are in `experiments/experiments.yaml`. The main run uses no fixed seed; the controls use seed 0, and a regenerated prompt uses the next seed.
 
 ```bash
-cd version_revision
-bash submit_revision.sh greedy                 # or no argument for all experiments (SLURM)
-python experiments/compute_metrics.py --results_dir results_revision/greedy \
-       --output_file results_revision/summaries/greedy.json
-python experiments/compute_metrics.py --results_dir results_revision/external_run2 \
-       --output_file results_revision/summaries/external_run2.json \
+bash submit.sh greedy                 # or no argument for all experiments (SLURM)
+python experiments/compute_metrics.py --results_dir results/greedy \
+       --output_file results/summaries/greedy.json
+python experiments/compute_metrics.py --results_dir results/external_run2 \
+       --output_file results/summaries/external_run2.json \
        --transcripts data/conversations/interactions_run2.json
 python experiments/serving_stack.py            # serving-stack control
 python experiments/zero_rule_ablation.py       # paired change of the bias without the rule

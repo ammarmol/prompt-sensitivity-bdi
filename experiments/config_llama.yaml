@@ -1,0 +1,34 @@
+# BDI-II scoring consistency experiment. Model and sampling configuration
+
+models:
+  Llama-3.2-1B-Instruct:
+    path: meta-llama/Llama-3.2-1B-Instruct
+    gpu_memory_utilization: 0.90
+    tensor_parallel_size: 1
+    max_model_len: 4096
+
+  Llama-3.1-8B-Instruct:
+    path: meta-llama/Llama-3.1-8B-Instruct
+    gpu_memory_utilization: 0.90
+    tensor_parallel_size: 1
+    max_model_len: 4096
+
+  # Llama-3-70B-Instruct:
+  #   path: meta-llama/Llama-3-70B-Instruct
+  #   gpu_memory_utilization: 0.90
+  #   tensor_parallel_size: 4
+  #   max_model_len: 4096
+
+sampling:
+  temperature: 0.7
+  n_samples: 3          # Número de pasadas estocásticas por prompt (para mediana/consenso)
+  max_tokens: 1024       # Suficiente para el desglose JSON de los 21 síntomas
+
+paths:
+  conversations: data/conversations/interactions_run1.json
+  ground_truth: data/ground_truth/patients_data.jsonl
+  symptoms_list: data/ground_truth/bdi_symptoms_list.json
+  symptom_mappings: data/ground_truth/symptom_mappings.json
+  results_dir: results/main/llama
+  error_log: results/main/llama/errors.log
+  io_log: results/main/llama/model_io.log
