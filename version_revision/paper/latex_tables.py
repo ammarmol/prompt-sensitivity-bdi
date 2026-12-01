@@ -37,13 +37,14 @@ GOLD_SCORES = [26, 15, 8, 16, 37, 33, 35, 24, 12, 13, 22, 15, 23, 28, 38, 40, 6,
 GOLD_COLOR = "0.65"
 CUT_EDGES = (9.5, 18.5, 29.5)
 SEVERITY_BANDS = [
-    (0.0, 9.5, "#b7d9b0", "Minimal"), (9.5, 18.5, "#f3e8a0", "Mild"),
-    (18.5, 29.5, "#f6c58f", "Moderate"), (29.5, 63.0, "#eaa3a3", "Severe"),
+    (0.0, 9.5, "0.97", "Minimal"), (9.5, 18.5, "0.91", "Mild"),
+    (18.5, 29.5, "0.97", "Moderate"), (29.5, 63.0, "0.91", "Severe"),
 ]
 FACTORS = ("descriptor_order", "symptom_order", "patient_name")
 FACTOR_LABELS = {"descriptor_order": "Descriptor order", "symptom_order": "Symptom order",
                  "patient_name": "Patient name"}
-FACTOR_COLORS = {"descriptor_order": "#E69F00", "symptom_order": "#009E73", "patient_name": "#0072B2"}
+# Purple and grey, so that factor colours are not confused with the family colours
+FACTOR_COLORS = {"descriptor_order": "#a99bd1", "symptom_order": "#4b3a8c", "patient_name": "0.72"}
 ERISK_METRICS = ["dchr", "adodl", "ashr"]
 
 
@@ -161,8 +162,17 @@ CAPTIONS = {
                       r"the modal category is wrong (linear probability model), controlling for the gold score."),
 }
 
-plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+# Common figure style. Figures are drawn at their printed width (text width of the cas-sc class,
+# 164.6 mm), so the font sizes below are the sizes on the page.
+TEXT_WIDTH = 6.48
+FS_SMALL = 6.5
+plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 7,
+                     "ytick.labelsize": 7, "legend.fontsize": 7, "legend.title_fontsize": 7.5,
+                     "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.7,
+                     "xtick.major.width": 0.7, "ytick.major.width": 0.7, "lines.linewidth": 1.2,
                      "figure.dpi": 150})
+CMAP_FLIP = "Reds"        # sequential: flip rate
+CMAP_DELTA = "RdBu_r"     # diverging: signed differences
 
 
 # Loading
@@ -636,7 +646,11 @@ def annotate_cells(ax, matrix, fmt_str, color_fn, fontsize=7.5):
         for j in range(matrix.shape[1]):
             if not np.isnan(matrix[i, j]):
                 ax.text(j, i, fmt_str.format(matrix[i, j]), ha="center", va="center",
-                        fontsize=fontsize, fontweight="bold", color=color_fn(matrix[i, j]))
+                        fontsize=fontsize, color=color_fn(matrix[i, j]))
+
+
+def panel_label(ax, tag):
+    ax.set_title(f"({tag})", loc="left", fontsize=8, fontweight="bold")
 
 
 def family_tier_legend_handles():
@@ -652,13 +666,13 @@ def fig_score_distribution(df, path):
     stats = [{**gold_stats, "label": "eRisk\ngold"}]
     colors = [GOLD_COLOR]
     for _, r in df.iterrows():
-        stats.append({**r["score_distribution"], "label": model_label(r, "\n")})
+        stats.append({**r["score_distribution"], "label": r["size_label"]})
         colors.append(FAMILY_COLORS[r["family"]])
     positions = [0] + [i + 1.5 for i in range(len(df))]
 
-    fig, ax = plt.subplots(figsize=(6.6, 4.2))
+    fig, ax = plt.subplots(figsize=(0.8 * TEXT_WIDTH, 3.3))
     for low, high, color, _ in SEVERITY_BANDS:
-        ax.axhspan(low, high, color=color, alpha=0.25, zorder=0, linewidth=0)
+        ax.axhspan(low, high, color=color, zorder=0, linewidth=0)
     for cut in CUT_EDGES:
         ax.axhline(cut, color="0.55", linewidth=0.6, linestyle="--", zorder=1)
     ax.axvline(0.75, color="0.7", linewidth=0.8, linestyle=":", zorder=1)
@@ -672,11 +686,16 @@ def fig_score_distribution(df, path):
     ax.set_ylabel("BDI-II total score")
     ax.set_ylim(-2, 65)
     ax.set_xlim(-0.6, positions[-1] + 0.6)
-    ax.tick_params(axis="x", labelsize=7.5)
+    # family names under the size labels, centred on each family
+    fam_pos = {}
+    for pos, (_, r) in zip(positions[1:], df.iterrows()):
+        fam_pos.setdefault(r["family"], []).append(pos)
+    for fam, ps in fam_pos.items():
+        ax.text(np.mean(ps), -0.11, fam, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=7)
     band_axis = ax.twinx()
     band_axis.set_ylim(ax.get_ylim())
     band_axis.set_yticks([(lo + hi) / 2 for lo, hi, _, _ in SEVERITY_BANDS])
-    band_axis.set_yticklabels([name for *_, name in SEVERITY_BANDS], fontsize=7.5, color="0.35")
+    band_axis.set_yticklabels([name for *_, name in SEVERITY_BANDS], fontsize=7, color="0.3")
     band_axis.tick_params(length=0)
     for spine in band_axis.spines.values():
         spine.set_visible(False)
@@ -693,8 +712,8 @@ def fig_flip_distance(df, cross, path):
     meta = df.set_index("model")[["family", "tier"]]
     pairs = pairs.join(meta, on="model")
     markers = {"Small": "o", "Medium": "s", "Large": "^"}
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.1), sharey=True)
-    panels = (("dist_to_cut", "Distance of the mean score to the nearest cut-off (points)",
+    fig, axes = plt.subplots(1, 2, figsize=(0.85 * TEXT_WIDTH, 2.7), sharey=True)
+    panels = (("dist_to_cut", "Distance to the nearest cut-off (points)",
                fd.get("spearman_dist_flip_pooled")),
               ("words", "Transcript length (words)", fd.get("spearman_words_flip_pooled")))
     for ax, (col, xlabel, rho), tag in zip(axes, panels, "ab"):
@@ -702,40 +721,36 @@ def fig_flip_distance(df, cross, path):
         for (fam, tier), g in pairs.groupby(["family", "tier"]):
             ax.scatter(g[col], g["flip"] * 100, s=16, marker=markers.get(tier, "o"),
                        color=FAMILY_COLORS[fam], alpha=0.75, edgecolor="none", zorder=3)
-        ax.set_xlabel(xlabel, fontsize=8)
-        ax.tick_params(labelsize=7.5)
+        ax.set_xlabel(xlabel)
         if rho:
-            ax.text(0.97, 0.95, rf"$\rho={rho['rho']:.2f}$", transform=ax.transAxes,
-                    ha="right", va="top", fontsize=8, zorder=5,
-                    bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
-        ax.set_title(f"({tag})", fontsize=8.5, loc="left")
-    axes[0].set_ylabel(r"Flip rate $\phi_{p,m}$ (\%)", fontsize=8)
+            ax.set_title(rf"Spearman $\rho={rho['rho']:.2f}$", loc="right", fontsize=7)
+        panel_label(ax, tag)
+    axes[0].set_ylabel(r"Flip rate $\phi_{p,m}$ (%)")
     handles = [Line2D([], [], color=FAMILY_COLORS[f], marker="o", linestyle="", markersize=5, label=f)
                for f in FAMILY_ORDER]
     handles += [Line2D([], [], color="0.4", marker=m, linestyle="", markersize=5, label=t)
                 for t, m in markers.items()]
-    fig.legend(handles=handles, loc="lower center", ncol=6, fontsize=7.5, frameon=False,
-               bbox_to_anchor=(0.5, -0.06))
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.legend(handles=handles, loc="lower center", ncol=6, frameon=False, bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     save_figure(fig, path, tight=False)
 
 
 def fig_factor_variance(df, path):
     """Factor variance per model and perturbation factor with 95% persona-bootstrap intervals."""
     x, width = np.arange(len(df)), 0.26
-    fig, ax = plt.subplots(figsize=(6.8, 3.8))
+    fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 3.0))
     ax.grid(axis="y", color="0.88", linewidth=0.7, zorder=0)
     ax.set_axisbelow(True)
     for i, f in enumerate(FACTORS):
         est = np.array([sub(r["vc"], "factor_variance", f) or np.nan for _, r in df.iterrows()])
         ci = np.array([sub(r["vc"], "factor_variance_ci", f) or [np.nan, np.nan] for _, r in df.iterrows()])
         err = np.vstack([np.clip(est - ci[:, 0], 0, None), np.clip(ci[:, 1] - est, 0, None)])
-        ax.bar(x + (i - 1) * width, est, width, yerr=err, label=FACTOR_LABELS[f], color=FACTOR_COLORS[f], alpha=0.88,
-               edgecolor="white", linewidth=0.6, error_kw=dict(lw=0.8, capsize=1.5), zorder=3)
+        ax.bar(x + (i - 1) * width, est, width, yerr=err, label=FACTOR_LABELS[f], color=FACTOR_COLORS[f],
+               edgecolor="white", linewidth=0.5, error_kw=dict(lw=0.7, capsize=1.5), zorder=3)
     ax.set_xticks(x)
-    ax.set_xticklabels([model_label(r, "\n") for _, r in df.iterrows()], fontsize=7.5)
+    ax.set_xticklabels([model_label(r, "\n") for _, r in df.iterrows()])
     ax.set_ylabel(r"Factor variance (points$^2$)")
-    ax.legend(title="Perturbation", fontsize=7.5, title_fontsize=8, frameon=False, loc="upper left")
+    ax.legend(title="Perturbation", frameon=False, loc="upper left")
     save_figure(fig, path)
 
 
@@ -748,24 +763,28 @@ def fig_persona_instability(df, path, threshold=50.0):
     gold_cat = [int(np.searchsorted(CUT_EDGES, gold[pid]["gold_bdi"])) for pid in personas]
     n_p, n_m = len(personas), len(df)
 
-    fig, ax = plt.subplots(figsize=(0.34 * n_p + 2.6, 0.32 * n_m + 1.8))
-    img = ax.imshow(flip, cmap="RdYlGn_r", aspect="auto", vmin=0, vmax=100)
+    fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 0.26 * n_m + 1.3))
+    img = ax.imshow(flip, cmap=CMAP_FLIP, aspect="auto", vmin=0, vmax=100)
     ax.set_yticks(range(n_m))
-    ax.set_yticklabels([model_label(r) for _, r in df.iterrows()], fontsize=7.5)
+    ax.set_yticklabels([model_label(r) for _, r in df.iterrows()])
     ax.set_xticks(range(n_p))
-    ax.set_xticklabels([persona_name(p) for p in personas], fontsize=7, rotation=60, ha="right")
+    ax.set_xticklabels([persona_name(p) for p in personas], rotation=60, ha="right")
 
     def text_color(value):
         red, green, blue, _ = img.cmap(img.norm(value))
         return "white" if 0.299 * red + 0.587 * green + 0.114 * blue < 0.45 else "black"
 
-    annotate_cells(ax, flip, "{:.1f}", text_color, fontsize=7)
+    annotate_cells(ax, flip, "{:.1f}", text_color, fontsize=5.5)
     for i, j in zip(*np.where(flip > threshold)):
-        ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor="black", linewidth=1.4))
-    for j in range(1, n_p):
-        if gold_cat[j] != gold_cat[j - 1]:
-            ax.axvline(j - 0.5, color="black", linewidth=1.6)
-    cb = fig.colorbar(img, ax=ax, fraction=0.03, pad=0.02, label="% variants outside\nmodal category")
+        ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor="black", linewidth=1.0))
+    bounds = [0] + [j for j in range(1, n_p) if gold_cat[j] != gold_cat[j - 1]] + [n_p]
+    for j in bounds[1:-1]:
+        ax.axvline(j - 0.5, color="black", linewidth=1.2)
+    for a, b in zip(bounds[:-1], bounds[1:]):
+        ax.text((a + b - 1) / 2, -0.7, SEVERITY_BANDS[gold_cat[a]][3], ha="center", va="bottom", fontsize=7)
+    cb = fig.colorbar(img, ax=ax, fraction=0.03, pad=0.02)
+    cb.set_label("% variants outside\nmodal category", fontsize=7)
+    cb.ax.tick_params(labelsize=FS_SMALL)
     cb.ax.axhline(threshold, color="black", linewidth=0.8)
     ax.tick_params(length=0)
     save_figure(fig, path)
@@ -774,8 +793,8 @@ def fig_persona_instability(df, path, threshold=50.0):
 def fig_averaging(df, path):
     """Agreement, DCHR, ADODL and ASHR as a function of the number of averaged variants (mean aggregator)."""
     panels = (("agreement", "Agreement"), ("dchr", "DCHR"), ("adodl", "ADODL"), ("ashr", "ASHR"))
-    fig, axes = plt.subplots(1, 4, figsize=(13, 3.4), sharex=True)
-    for ax, (metric, ylabel) in zip(axes, panels):
+    fig, axes = plt.subplots(2, 2, figsize=(TEXT_WIDTH, 4.6), sharex=True)
+    for ax, (metric, ylabel), tag in zip(axes.flat, panels, "abcd"):
         for _, r in df.iterrows():
             pool = r["avg_all"]
             if not pool:
@@ -785,16 +804,20 @@ def fig_averaging(df, path):
                 continue
             x, y = zip(*pts)
             ax.plot(x, y, color=FAMILY_COLORS[r["family"]], linestyle=TIER_LINESTYLES[r["tier"]],
-                    marker="o", markersize=3, linewidth=1.2)
+                    marker="o", markersize=2.5, linewidth=1.1)
         ax.set_xscale("log")
         ax.set_xticks([1, 2, 5, 10, 20, 40])
         ax.xaxis.set_major_formatter(ScalarFormatter())
         ax.minorticks_off()
-        ax.set_xlabel("Number of aggregated variants ($n$)")
+        ax.grid(color="0.92", linewidth=0.6)
         ax.set_ylabel(ylabel)
-    fig.legend(handles=family_tier_legend_handles(), loc="lower center", ncol=6, frameon=False, fontsize=8,
-               bbox_to_anchor=(0.5, -0.08))
-    save_figure(fig, path)
+        panel_label(ax, tag)
+    for ax in axes[1]:
+        ax.set_xlabel("Number of aggregated variants ($n$)")
+    fig.legend(handles=family_tier_legend_handles(), loc="lower center", ncol=6, frameon=False,
+               bbox_to_anchor=(0.5, -0.01))
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    save_figure(fig, path, tight=False)
 
 
 # Figures: appendix
@@ -802,16 +825,19 @@ def fig_averaging(df, path):
 def fig_app_symptom_delta(df, path):
     matrix = np.array([[r["symptom_delta"].get(s) for s in BDI_SYMPTOMS] for _, r in df.iterrows()], dtype=float)
     vmax = np.nanmax(np.abs(matrix))
-    fig, ax = plt.subplots(figsize=(0.38 * len(BDI_SYMPTOMS) + 2, 0.35 * len(df) + 1.5))
-    image = ax.imshow(matrix, cmap="RdBu_r", norm=TwoSlopeNorm(vmin=-vmax, vcenter=0, vmax=vmax), aspect="auto")
+    fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 0.26 * len(df) + 1.9))
+    image = ax.imshow(matrix, cmap=CMAP_DELTA, norm=TwoSlopeNorm(vmin=-vmax, vcenter=0, vmax=vmax), aspect="auto")
     ax.set_xticks(range(len(BDI_SYMPTOMS)))
-    ax.set_xticklabels(BDI_SYMPTOMS, rotation=60, ha="right", fontsize=7)
+    ax.set_xticklabels(BDI_SYMPTOMS, rotation=60, ha="right")
     ax.set_yticks(range(len(df)))
-    ax.set_yticklabels([model_label(r) for _, r in df.iterrows()], fontsize=7.5)
+    ax.set_yticklabels([model_label(r) for _, r in df.iterrows()])
+    ax.tick_params(length=0)
     annotate_cells(ax, np.where(np.abs(matrix) < 0.005, 0.0, matrix), "{:.2f}",
-                   lambda v: "white" if abs(v) > 0.6 * vmax else "black", fontsize=6.5)
+                   lambda v: "white" if abs(v) > 0.6 * vmax else "black", fontsize=5)
     # Same sign convention as the descriptor effect in Table 2 (V2 - V1).
-    fig.colorbar(image, ax=ax, fraction=0.025, pad=0.02).set_label(r"Mean $\Delta$ ($V_2 - V_1$)", fontsize=7)
+    cb = fig.colorbar(image, ax=ax, fraction=0.03, pad=0.02)
+    cb.set_label(r"Mean $\Delta$ ($V_2 - V_1$)", fontsize=7)
+    cb.ax.tick_params(labelsize=FS_SMALL)
     save_figure(fig, path)
 
 
