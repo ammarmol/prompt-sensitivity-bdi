@@ -1,5 +1,7 @@
 # eRisk gold profiles are distributed by the organizers, never commit them
 data/ground_truth/
+# Transcripts of our third eRisk 2026 system, not used in the paper
+data/conversations/interactions_run3.json
 # Corpus statistics include gold scores and key symptoms (regenerate with dataset_info.py)
 results/corpus_stats/
 # Summaries keep per-persona gold totals and errors; regenerate them with compute_metrics.py
