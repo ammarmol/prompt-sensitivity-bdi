@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Same Patient, Different Score</title>
+<meta name="description" content="How prompt order and decoding noise change LLM-based BDI-II depression scoring: design, results and takeaways.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: project page. Centred hero with authors and links, sticky anchor nav, ~70ch reading column, wide tables/figures. Severity colours of the BDI-II scale are the motif. */
+:root{
+  --bg:#f6f8f9; --surface:#ffffff; --fg:#17212b; --muted:#5a6773; --line:#dbe2e7;
+  --accent:#1f6f8b; --accent-soft:#e3f0f4; --on-accent:#ffffff;
+  --sev-min:#4f9d69; --sev-mild:#d1a326; --sev-mod:#d9762b; --sev-sev:#c2413b;
+  --good:#2f7d4f;
+  --fam-g:#3f8fb0; --fam-l:#b06a3f; --fam-q:#7c66b5;
+  --f-display:"Space Grotesk",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11181e; --surface:#18222a; --fg:#e4eaee; --muted:#9aa8b3; --line:#2a3741;
+  --accent:#6cc0dc; --accent-soft:#1c3440; --on-accent:#0d1a20;
+  --sev-min:#64b882; --sev-mild:#e0b843; --sev-mod:#ea8c45; --sev-sev:#e2625b;
+  --good:#6cc08d; --fam-g:#5fb0d0; --fam-l:#d08a5c; --fam-q:#9d88d6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11181e; --surface:#18222a; --fg:#e4eaee; --muted:#9aa8b3; --line:#2a3741;
+  --accent:#6cc0dc; --accent-soft:#1c3440; --on-accent:#0d1a20;
+  --sev-min:#64b882; --sev-mild:#e0b843; --sev-mod:#ea8c45; --sev-sev:#e2625b;
+  --good:#6cc08d; --fam-g:#5fb0d0; --fam-l:#d08a5c; --fam-q:#9d88d6; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:4rem}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.prose{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:1.6rem;margin-top:3.4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+h3{font-size:1.15rem;margin-top:2rem}
+p{margin:.7rem 0}
+a{color:var(--accent)}
+/* hero */
+.hero{background:var(--surface);border-bottom:1px solid var(--line);text-align:center;padding-block:3rem 2rem}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);letter-spacing:-.01em;max-width:22ch;margin:0 auto}
+.hero .sub{font-size:1.1rem;color:var(--muted);max-width:52ch;margin:1rem auto 0}
+.authors{margin-top:1.4rem;font-size:1rem}
+.authors span{white-space:nowrap}
+.affil{color:var(--muted);font-size:.9rem;margin-top:.2rem}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:.9rem;text-decoration:none;padding:.55rem 1rem;border-radius:999px;background:var(--fg);color:var(--bg);border:1px solid var(--fg)}
+.btn:hover,.btn:focus-visible{background:var(--accent);border-color:var(--accent);color:var(--on-accent);outline:none}
+.btn.off{background:transparent;color:var(--muted);border-color:var(--line);cursor:default}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.hero .scale{max-width:560px;margin:2rem auto 0}
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:.2rem;overflow-x:auto;padding-block:.45rem;scrollbar-width:none}
+nav.top a{font-size:.85rem;color:var(--muted);text-decoration:none;padding:.3rem .7rem;border-radius:6px;white-space:nowrap}
+nav.top a:hover,nav.top a:focus-visible{color:var(--accent);background:var(--accent-soft);outline:none}
+main{padding-block:1rem 4rem}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.rq{display:inline-block;font-family:var(--f-mono);font-size:.78rem;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:.1rem .5rem;border-radius:4px;margin-right:.4rem;vertical-align:middle}
+.take{background:var(--accent-soft);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.2rem 0;border-radius:0 6px 6px 0}
+.take strong:first-child{display:block;font-family:var(--f-display);margin-bottom:.2rem}
+.note{color:var(--muted);font-size:.9rem}
+ul{padding-left:1.2rem;margin:.6rem 0} li{margin:.3rem 0}
+.abstract{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.2rem 1.4rem;margin-top:1rem}
+.abstract p{margin:0}
+/* key findings */
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:1.2rem 0}
+.finding{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem}
+.finding .big{font-family:var(--f-display);font-size:1.7rem;font-weight:700;line-height:1.1;color:var(--accent)}
+.finding p{margin:.4rem 0 0;font-size:.9rem;color:var(--muted)}
+/* BDI scale */
+.scale{display:grid;grid-template-columns:10fr 9fr 11fr 34fr;margin:1rem 0 .3rem;border-radius:6px;overflow:hidden;font-size:.8rem;font-weight:600;color:#fff}
+.scale div{padding:.45rem .5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.scale .a{background:var(--sev-min)}.scale .b{background:var(--sev-mild);color:#1d1a10}.scale .c{background:var(--sev-mod)}.scale .d{background:var(--sev-sev)}
+.scale-ticks{display:grid;grid-template-columns:10fr 9fr 11fr 34fr;font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-align:left}
+.hero .scale-ticks{max-width:560px;margin:0 auto}
+/* design */
+.factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:1.2rem 0}
+.factor{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem}
+.factor .n{font-family:var(--f-display);font-size:1.8rem;font-weight:700;color:var(--accent);line-height:1}
+.factor h4{margin:.4rem 0 .2rem;font-family:var(--f-display);font-size:1rem}
+.factor p{margin:0;font-size:.88rem;color:var(--muted)}
+.mult{font-family:var(--f-mono);text-align:center;color:var(--muted);font-size:.95rem;margin:.2rem 0 1rem}
+.mult b{color:var(--fg)}
+/* tables */
+.tbl{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:.45rem .7rem;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+tr.sep td{border-top:2px solid var(--line)}
+td.hi{color:var(--accent);font-weight:600}
+td.bad{color:var(--sev-sev);font-weight:600}
+td.ok{color:var(--good);font-weight:600}
+caption{caption-side:bottom;text-align:left;padding:.5rem .7rem;font-size:.8rem;color:var(--muted);white-space:normal}
+/* bars */
+.bars{display:grid;gap:.45rem;margin:1.2rem 0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem}
+.bar{display:grid;grid-template-columns:7.5rem 1fr 3.5rem;align-items:center;gap:.6rem;font-size:.85rem}
+.bar .track{height:14px;background:var(--line);border-radius:3px}
+.bar .fill{height:100%;border-radius:3px}
+.bar.g .fill{background:var(--fam-g)}.bar.l .fill{background:var(--fam-l)}.bar.q .fill{background:var(--fam-q)}
+.bar .v{font-family:var(--f-mono);font-size:.8rem;text-align:right}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.35rem;vertical-align:-1px;background:var(--c)}
+/* figures (paper figures have a white background) */
+figure{margin:1.4rem 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.7rem;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.82rem;color:#4a5560;margin-top:.5rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;min-width:0}
+.card h4{margin:0 0 .3rem;font-family:var(--f-display);font-size:1rem}
+.card p{margin:.3rem 0;font-size:.9rem}
+ol.final li{margin:.6rem 0}
+dl{display:grid;grid-template-columns:minmax(7rem,max-content) 1fr;gap:.4rem 1rem;font-size:.92rem}
+dt{font-family:var(--f-mono);font-weight:500;color:var(--accent)}
+dd{margin:0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding-block:1.5rem 2.5rem}
+@media (max-width:520px){.bar{grid-template-columns:6rem 1fr 3rem}dl{grid-template-columns:1fr}dd{margin-bottom:.5rem}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Same Patient, Different Score</h1>
+    <p class="sub">How prompt order and decoding noise shake LLM-based depression scoring</p>
+    <div class="authors">
+      <span>Alba María Mármol-Romero</span> · <span>Jaime Collado-Montañez</span> · <span>Arturo Montejo-Ráez</span>
+    </div>
+    <div class="affil">University of Jaén, Spain</div>
+    <div class="btns">
+      <a class="btn" href="https://github.com/ammarmol/prompt-sensitivity-bdi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Code</a>
+      <a class="btn" href="https://doi.org/10.5281/zenodo.24715228"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1C4.1 1 1 2.3 1 4v8c0 1.7 3.1 3 7 3s7-1.3 7-3V4c0-1.7-3.1-3-7-3Zm0 1.5c3.3 0 5.5 1 5.5 1.5S11.3 5.5 8 5.5 2.5 4.5 2.5 4 4.7 2.5 8 2.5ZM13.5 12c0 .5-2.2 1.5-5.5 1.5S2.5 12.5 2.5 12V9.9C3.8 10.6 5.8 11 8 11s4.2-.4 5.5-1.1V12Zm0-4c0 .5-2.2 1.5-5.5 1.5S2.5 8.5 2.5 8V5.9C3.8 6.6 5.8 7 8 7s4.2-.4 5.5-1.1V8Z"/></svg>Data (Zenodo)</a>
+      <span class="btn off" title="The paper is under review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h5l4 4v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Zm5 1.5V5h2.5L9 2.5ZM5 8v1h6V8H5Zm0 2.5v1h6v-1H5Z"/></svg>Paper (under review)</span>
+    </div>
+    <div class="scale" aria-hidden="true"><div class="a">Minimal</div><div class="b">Mild</div><div class="c">Moderate</div><div class="d">Severe</div></div>
+    <div class="scale-ticks" aria-hidden="true"><span>0–9</span><span>10–18</span><span>19–29</span><span>30–63</span></div>
+  </div>
+</header>
+
+<nav class="top" aria-label="Sections"><div class="wrap">
+  <a href="#overview">Overview</a><a href="#design">Design</a><a href="#metrics">Metrics</a>
+  <a href="#rq1">RQ1 Factors</a><a href="#rq2">RQ2 Size</a><a href="#rq3">RQ3 Accuracy</a><a href="#rq4">RQ4 Averaging</a>
+  <a href="#takeaways">Takeaways</a><a href="#limitations">Limitations</a><a href="#glossary">Glossary</a>
+</div></nav>
+
+<main class="wrap">
+<section id="overview">
+<h2>Overview</h2>
+<div class="abstract prose"><p>LLM-based scorers of the Beck Depression Inventory-II (BDI-II) are typically evaluated with a single prompt, yet the order of rating descriptors, the order of symptoms or the name given to the patient carry no clinical meaning. We measure how much these choices, and stochastic decoding, change the severity category. Using 20 fixed eRisk 2026 conversational transcripts, eight open-source models (1–27B parameters) and 200 prompt variants per persona (32,000 scored instances), we find that clinically irrelevant changes alter the category in every model (on average, 10.9–56.9% of the variants fall outside the most frequent category). In these transcripts and in a second set of conversations with the same personas, symptom order has the largest effect, patient name is negligible, and the effect of descriptor order changes sign across models. At temperature 0.7, resampling the same prompt reproduces most of the disagreement in Llama-3 and Qwen-3.5 but little of it in Gemma-3. Under greedy decoding, however, the share of variants that change category stays similar in seven of the eight models, so the prompt effect remains in all three families. Stability improves mainly from the Small to the Medium model of each family. No clear association between stability and accuracy was detected across the eight models, and the most stable models share a large underestimation. Averaging randomized prompts makes the category reproducible without tying it to one prompt, but cannot correct this systematic offset.</p></div>
+
+<div class="findings">
+  <div class="finding"><div class="big">8 / 8</div><p>models change the severity category under clinically irrelevant prompt changes</p></div>
+  <div class="finding"><div class="big">Symptom order</div><p>is the largest factor in every model; patient name is negligible</p></div>
+  <div class="finding"><div class="big">Greedy ≠ fix</div><p>removing sampling noise leaves the prompt effect in all three families</p></div>
+  <div class="finding"><div class="big">−8 to −9 pts</div><p>shared underestimation of the three most stable models</p></div>
+</div>
+
+<div class="prose">
+<h3>Why it matters</h3>
+<p>Whoever writes a scoring prompt makes arbitrary choices: the order of the 21 symptoms, the order of the 0–3 rubric levels, the label used for the patient. If these choices change the severity category, the result depends on the prompt author and not only on the patient, and another team using an equivalent prompt could not reproduce it. We keep the <strong>conversations fixed</strong> and change only the prompt, so any variation in the score comes from the scorer.</p>
+<p>The BDI-II sums 21 items scored 0–3 (total 0–63), and the total maps to a category with the cut-offs shown above. The mild and moderate bands are only 9–11 points wide, so a small change in the total can cross a cut-off.</p>
+<ul>
+<li><span class="rq">RQ1</span>Which prompt factors destabilize scoring, and how much of the variation is due to the prompt rather than to decoding noise?</li>
+<li><span class="rq">RQ2</span>Does stability improve with model size and differ across families?</li>
+<li><span class="rq">RQ3</span>Are more consistent models also more accurate against the eRisk ground truth?</li>
+<li><span class="rq">RQ4</span>Does averaging several randomized prompts restore stability and accuracy?</li>
+</ul>
+</div>
+</section>
+
+<section id="design">
+<h2>Experimental design</h2>
+<div class="prose">
+<h3>Data</h3>
+<ul>
+<li><strong>Main corpus:</strong> 20 conversations that our eRisk 2026 system held with 20 synthetic personas (5 per severity level), 3–10 exchanges and 199–808 words each. Gold totals range from 5 to 40.</li>
+<li><strong>Second set:</strong> the conversations of our second eRisk 2026 system with the <em>same</em> personas, produced with a different elicitation strategy. It is used separately, as a robustness check.</li>
+<li>Each complete transcript is scored once, after the conversation has ended.</li>
+</ul>
+<h3>Models</h3>
+<p>Eight open-source instruction-tuned models from three families, served with vLLM in non-thinking mode.</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Family</th><th>Small (1–2B)</th><th>Medium (8–12B)</th><th>Large (27B)</th></tr></thead>
+<tbody>
+<tr><td>Gemma-3</td><td>1B</td><td>12B</td><td>27B</td></tr>
+<tr><td>Llama-3</td><td>1B (3.2)</td><td>8B (3.1)</td><td>—</td></tr>
+<tr><td>Qwen-3.5</td><td>2B</td><td>9B</td><td>27B</td></tr>
+</tbody></table></div>
+
+<div class="prose"><h3>200 prompt variants</h3><p>Three clinically irrelevant factors are fully crossed.</p></div>
+<div class="factors">
+  <div class="factor"><div class="n">2</div><h4>Descriptor order</h4><p>The 0→3 rubric listed in ascending (V1) or descending (V2) order.</p></div>
+  <div class="factor"><div class="n">10</div><h4>Symptom order</h4><p>The canonical BDI-II order plus nine shuffles with fixed seeds.</p></div>
+  <div class="factor"><div class="n">10</div><h4>Patient name</h4><p>“patient” or one of nine first names. Only the speaker label changes; the messages are identical.</p></div>
+</div>
+<p class="mult"><b>2 × 10 × 10 = 200</b> variants per persona · × 20 personas · × 8 models = <b>32,000 scored instances</b></p>
+
+<div class="prose">
+<h3>Scoring</h3>
+<ul>
+<li>Temperature 0.7 and <strong>three completions</strong> per prompt, each a JSON object with 21 scores in 0–3.</li>
+<li>The score of a variant is the <strong>per-item median</strong> of its valid completions; the total is their sum.</li>
+<li>Baseline prompt: V1 descriptors, canonical symptom order, anonymous name.</li>
+</ul>
+<h3>Control experiments</h3>
+<ul>
+<li><strong>Decoding:</strong> all 200 variants rescored under greedy decoding and at temperatures 0.2 and 0.5.</li>
+<li><strong>Serving stack:</strong> 20 variants run twice under greedy decoding with batch size 1.</li>
+<li><strong>Zero rule:</strong> all variants rescored without the instruction “if evidence is ambiguous or insufficient, assign 0”.</li>
+<li><strong>Fixed prompt:</strong> the baseline prompt sampled 120 times (40 sets of three), to compare with averaging different prompts at equal cost.</li>
+<li><strong>New variants:</strong> 40 variants outside the 200 (new symptom orders and names), to test averaging out of sample.</li>
+<li><strong>Second set of transcripts</strong>, described above.</li>
+</ul>
+</div>
+</section>
+
+<section id="metrics">
+<h2>How we measure</h2>
+<div class="two">
+  <div class="card"><h4>Stability</h4>
+  <p><strong>Flip rate (φ):</strong> share of a persona's variants whose category differs from its most frequent (modal) category. Our primary metric, because it states how often an irrelevant change alters the reported severity.</p>
+  <p><strong>SD, MAD:</strong> dispersion of the total in BDI-II points, independent of the cut-offs.</p>
+  <p><strong>ICC(A,1):</strong> agreement of the total across prompts relative to the differences between personas.</p>
+  <p><strong>Fleiss' κ:</strong> agreement between variants over the four categories.</p></div>
+  <div class="card"><h4>Sources of variation</h4>
+  <p><strong>Variance decomposition:</strong> splits the variance of the total into persona, each factor and its interaction with persona (in points², since it is a variance).</p>
+  <p><strong>Within/between ratio:</strong> category disagreement between two completions of the <em>same</em> prompt, divided by that between <em>different</em> variants. Close to 1, sampling noise alone produces as much disagreement; close to 0, the disagreement comes from the prompt.</p></div>
+  <div class="card"><h4>Accuracy (official eRisk metrics)</h4>
+  <p><strong>DCHR:</strong> share of personas with the correct category.</p>
+  <p><strong>ADODL:</strong> (63 − |total error|)/63, rewards small numerical errors.</p>
+  <p><strong>ASHR:</strong> share of the four gold key symptoms among the four highest-scored items.</p>
+  <p><strong>Bias:</strong> mean predicted minus gold total. Negative means underestimation.</p></div>
+  <div class="card"><h4>Uninformative references</h4>
+  <p>A scorer that ignores the conversation and always outputs the median gold total (19) obtains <strong>DCHR 0.25</strong> and <strong>ADODL 0.839</strong>. A random top-four ranking gives <strong>ASHR 0.19</strong>.</p>
+  <p class="note">ADODL looks high for almost any scorer, which is why the reference is needed.</p></div>
+</div>
+<p class="note">The unit of inference is the persona (n = 20), because the 200 variants of a persona share one conversation. Intervals come from bootstrapping the 20 personas.</p>
+</section>
+
+<section>
+<h2>Raw scores</h2>
+<div class="prose"><p>The scorers differ in level and spread. Gemma-3 1B assigns high totals, Gemma-3 12B/27B and Qwen-3.5 27B low ones, and Llama-3 1B covers almost the whole scale. The analyses below separate differences between personas from differences between prompts.</p></div>
+<figure><img src="figs/overview_score_distribution.png" alt="Distribution of the predicted BDI-II total per model next to the gold totals" loading="lazy"><figcaption>Predicted total over all valid variants of each model, next to the gold totals of the 20 personas. Shaded bands are the severity categories.</figcaption></figure>
+</section>
+
+<section id="rq1">
+<h2><span class="rq">RQ1</span>Which factors destabilize scoring, and is it the prompt or the decoding?</h2>
+
+<h3>Every model changes category</h3>
+<div class="bars" role="img" aria-label="Mean flip rate per model">
+  <div class="bar q"><span>Qwen-3.5 27B</span><div class="track"><div class="fill" style="width:19.2%"></div></div><span class="v">10.9%</span></div>
+  <div class="bar g"><span>Gemma-3 12B</span><div class="track"><div class="fill" style="width:23.7%"></div></div><span class="v">13.5%</span></div>
+  <div class="bar g"><span>Gemma-3 27B</span><div class="track"><div class="fill" style="width:28.8%"></div></div><span class="v">16.4%</span></div>
+  <div class="bar q"><span>Qwen-3.5 9B</span><div class="track"><div class="fill" style="width:29.7%"></div></div><span class="v">16.9%</span></div>
+  <div class="bar l"><span>Llama-3 8B</span><div class="track"><div class="fill" style="width:42.7%"></div></div><span class="v">24.3%</span></div>
+  <div class="bar g"><span>Gemma-3 1B</span><div class="track"><div class="fill" style="width:43.8%"></div></div><span class="v">24.9%</span></div>
+  <div class="bar q"><span>Qwen-3.5 2B</span><div class="track"><div class="fill" style="width:53.1%"></div></div><span class="v">30.2%</span></div>
+  <div class="bar l"><span>Llama-3 1B</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">56.9%</span></div>
+  <div class="legend"><span style="--c:var(--fam-g)">Gemma-3</span><span style="--c:var(--fam-l)">Llama-3</span><span style="--c:var(--fam-q)">Qwen-3.5</span></div>
+</div>
+<div class="prose">
+<p>Even the most stable model changes category in one of ten variants. At the score level, however, the five Medium and Large models look stable (ICC 0.88–0.95, MAD 1–2.4 points). <strong>Nearly identical scores, different categories.</strong> With 20 personas the intervals of these five models overlap, so they cannot be ranked; Llama-3 1B is clearly the least stable.</p>
+</div>
+
+<h3>Concentration in some personas and dependence on the cut-offs</h3>
+<div class="prose"><p>The instability is concentrated in some personas, and the same personas tend to be unstable across models. Much of this follows from where a persona's score falls relative to the cut-offs. Distance to the nearest cut-off and the SD together explain 82% of the variance of the flip rate over the 160 persona–model pairs (ρ = −0.68 with distance alone). Transcript length adds nothing.</p></div>
+<figure><img src="figs/rq1_persona_instability.png" alt="Heatmap of flip rate per persona and model" loading="lazy"><figcaption>Flip rate per persona (columns, ordered by gold BDI-II) and model (rows).</figcaption></figure>
+<figure><img src="figs/rq1_flip_distance.png" alt="Flip rate against distance to the nearest cut-off and transcript length" loading="lazy"><figcaption>(a) The closer the mean score to a cut-off, the higher the flip rate. (b) Transcript length shows no relation.</figcaption></figure>
+
+<h3>Which factor</h3>
+<div class="tbl"><table>
+<thead><tr><th>Model</th><th>Descriptor</th><th>Symptom</th><th>Name</th><th>V2−V1 (points)</th></tr></thead>
+<tbody>
+<tr><td>Gemma-3 1B</td><td>5.37</td><td class="hi">9.31</td><td>0.06</td><td>+2.9</td></tr>
+<tr><td>Gemma-3 12B</td><td>0.75</td><td class="hi">3.10</td><td>0.04</td><td>+0.6</td></tr>
+<tr><td>Gemma-3 27B</td><td>0.98</td><td class="hi">2.92</td><td>0.03</td><td>−1.1</td></tr>
+<tr class="sep"><td>Llama-3 1B</td><td>31.72</td><td class="hi">40.50</td><td>0.22</td><td>−7.7</td></tr>
+<tr><td>Llama-3 8B</td><td>0.13</td><td class="hi">4.86</td><td>0.21</td><td>+0.4</td></tr>
+<tr class="sep"><td>Qwen-3.5 2B</td><td>1.50</td><td class="hi">8.36</td><td>0.42</td><td>−1.5</td></tr>
+<tr><td>Qwen-3.5 9B</td><td>0.04</td><td class="hi">0.97</td><td>0.01</td><td>+0.1 (n.s.)</td></tr>
+<tr><td>Qwen-3.5 27B</td><td>0.08</td><td class="hi">0.60</td><td>0.01</td><td>−0.2</td></tr>
+</tbody>
+<caption>Variance of the total attributable to each factor (points², main effect plus persona interaction). V2−V1: change of the total when the rubric is reversed.</caption>
+</table></div>
+<figure><img src="figs/rq1_factor_variance.png" alt="Variance attributable to each factor per model" loading="lazy"><figcaption>Factor variances with 95% persona-bootstrap intervals.</figcaption></figure>
+<div class="prose"><ul>
+<li><strong>Symptom order</strong> is the largest factor in all eight models. In the Medium and Large models it acts almost entirely through the persona interaction: a new order moves each persona in a different direction, so the mean stays the same while categories change.</li>
+<li><strong>Descriptor order</strong> shifts the total in a direction that depends on the model, even within a family (Gemma-3 12B up, 27B down).</li>
+<li><strong>Patient name</strong> is negligible in every model.</li>
+</ul></div>
+
+<h3>Prompt or decoding</h3>
+<div class="tbl"><table>
+<thead><tr><th>Model</th><th>Same prompt</th><th>Different variants</th><th>Ratio</th><th>Ratio, serving noise removed</th></tr></thead>
+<tbody>
+<tr><td>Gemma-3 1B</td><td>7.4%</td><td>35.9%</td><td class="ok">0.21</td><td>0.09</td></tr>
+<tr><td>Gemma-3 12B</td><td>8.6%</td><td>21.9%</td><td class="ok">0.39</td><td>0.30</td></tr>
+<tr><td>Gemma-3 27B</td><td>6.8%</td><td>23.2%</td><td class="ok">0.29</td><td>0.21</td></tr>
+<tr class="sep"><td>Llama-3 1B</td><td>60.9%</td><td>66.5%</td><td class="bad">0.92</td><td>0.85</td></tr>
+<tr><td>Llama-3 8B</td><td>37.2%</td><td>40.7%</td><td class="bad">0.91</td><td>0.78</td></tr>
+<tr class="sep"><td>Qwen-3.5 2B</td><td>46.7%</td><td>51.2%</td><td class="bad">0.91</td><td>0.84</td></tr>
+<tr><td>Qwen-3.5 9B</td><td>30.1%</td><td>31.9%</td><td class="bad">0.94</td><td>0.89</td></tr>
+<tr><td>Qwen-3.5 27B</td><td>21.2%</td><td>22.6%</td><td class="bad">0.94</td><td>0.87</td></tr>
+</tbody>
+<caption>Probability that two single completions fall in different categories at temperature 0.7.</caption>
+</table></div>
+<div class="prose">
+<p>At temperature 0.7, repeating the same prompt rarely changes the category in Gemma-3, while in Llama-3 and Qwen-3.5 it produces almost as much disagreement as changing the prompt. Taking the median of three completions attenuates this sampling noise without removing it. Does that mean the prompt does not matter for Llama-3 and Qwen-3.5? Greedy decoding says otherwise.</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Model</th><th>Flip, greedy</th><th>Flip, 0.7</th><th>Symptom var., greedy</th><th>Symptom var., 0.7</th></tr></thead>
+<tbody>
+<tr><td>Gemma-3 1B</td><td>25.3</td><td>24.9</td><td>9.68</td><td>9.31</td></tr>
+<tr><td>Gemma-3 12B</td><td>13.7</td><td>13.5</td><td>3.30</td><td>3.10</td></tr>
+<tr><td>Gemma-3 27B</td><td>16.6</td><td>16.4</td><td>3.11</td><td>2.92</td></tr>
+<tr class="sep"><td>Llama-3 1B</td><td class="ok">33.2</td><td>56.9</td><td>68.10</td><td>40.50</td></tr>
+<tr><td>Llama-3 8B</td><td>26.3</td><td>24.3</td><td class="hi">10.04</td><td>4.86</td></tr>
+<tr class="sep"><td>Qwen-3.5 2B</td><td>27.9</td><td>30.2</td><td class="hi">18.79</td><td>8.36</td></tr>
+<tr><td>Qwen-3.5 9B</td><td>19.8</td><td>16.9</td><td class="hi">4.35</td><td>0.97</td></tr>
+<tr><td>Qwen-3.5 27B</td><td>9.6</td><td>10.9</td><td class="hi">2.04</td><td>0.60</td></tr>
+</tbody>
+<caption>Flip rate (%) and variance attributable to symptom order (points²) under greedy decoding and at temperature 0.7.</caption>
+</table></div>
+<div class="prose">
+<p>Without sampling noise the flip rate hardly changes, and in Llama-3 8B and Qwen-3.5 the symptom-order variance is 2.1–4.5 times larger. Sampling noise at 0.7 <strong>masked</strong> the prompt effect rather than replacing it. Only Llama-3 1B becomes more stable, while also scoring much lower. Greedy decoding is not fully deterministic either: two identical greedy runs disagree on at most 5.5% of the prompts, far less than the 11.9–47.1% between variants.</p>
+<p>The <strong>second set of transcripts</strong> reproduces the pattern: symptom order is again the largest factor, the name stays negligible, the family difference in the ratio holds, flip-rate intervals overlap with the main corpus and the bias keeps its sign.</p>
+</div>
+<div class="take"><strong>RQ1 in short</strong>Clinically irrelevant prompt changes alter the severity category in every model, mostly for personas whose score lies near a cut-off. Symptom order is the main source, patient name is negligible, and descriptor order shifts the total in a model-dependent direction. At temperature 0.7 decoding noise adds much of the disagreement in Llama-3 and Qwen-3.5, but the prompt effect remains in all three families without it.</div>
+</section>
+
+<section id="rq2">
+<h2><span class="rq">RQ2</span>Does stability improve with size?</h2>
+<div class="tbl"><table>
+<thead><tr><th>Tier</th><th>Flip rate</th><th>κ</th><th>SD (points)</th><th>Flip, without Llama-3</th></tr></thead>
+<tbody>
+<tr><td>Small</td><td>37%</td><td>0.25</td><td>7.26</td><td>28%</td></tr>
+<tr><td>Medium</td><td>18%</td><td>0.63</td><td>2.66</td><td>15%</td></tr>
+<tr><td>Large</td><td>14%</td><td>0.69</td><td>1.72</td><td>14%</td></tr>
+</tbody>
+<caption>Unweighted mean over the models of each tier. Size and family are confounded, so sizes are compared within each family.</caption>
+</table></div>
+<div class="prose"><ul>
+<li>In every family the Medium model is clearly more stable than the Small one (non-overlapping intervals).</li>
+<li>Beyond the Medium tier the gain is small: Gemma-3 27B is not more stable than 12B, and Qwen-3.5 27B improves on 9B with overlapping intervals.</li>
+<li>Across families only Llama-3 1B stands out as less stable; the data do not rank the families.</li>
+</ul></div>
+<div class="take"><strong>RQ2 in short</strong>Stability improves mainly from the Small to the Medium model of each family, and little beyond.</div>
+</section>
+
+<section id="rq3">
+<h2><span class="rq">RQ3</span>Does stability mean accuracy?</h2>
+<div class="tbl"><table>
+<thead><tr><th>Model</th><th>DCHR</th><th>ADODL</th><th>ASHR</th><th>Bias</th><th>Flip</th></tr></thead>
+<tbody>
+<tr><td>Gemma-3 1B</td><td>0.336</td><td class="bad">0.832</td><td>0.210</td><td>+5.4</td><td>24.9%</td></tr>
+<tr><td>Gemma-3 12B</td><td>0.317</td><td>0.840</td><td>0.290</td><td class="bad">−8.6</td><td class="ok">13.5%</td></tr>
+<tr><td>Gemma-3 27B</td><td>0.412</td><td>0.858</td><td>0.319</td><td class="bad">−8.1</td><td class="ok">16.4%</td></tr>
+<tr class="sep"><td>Llama-3 1B</td><td>0.335</td><td class="bad">0.804</td><td>0.217</td><td>−3.1</td><td>56.9%</td></tr>
+<tr><td>Llama-3 8B</td><td>0.383</td><td>0.872</td><td>0.247</td><td>+1.2</td><td>24.3%</td></tr>
+<tr class="sep"><td>Qwen-3.5 2B</td><td>0.385</td><td>0.866</td><td>0.248</td><td>−2.1</td><td>30.2%</td></tr>
+<tr><td>Qwen-3.5 9B</td><td>0.427</td><td>0.878</td><td>0.270</td><td>−4.6</td><td>16.9%</td></tr>
+<tr><td>Qwen-3.5 27B</td><td>0.376</td><td>0.846</td><td>0.321</td><td class="bad">−9.0</td><td class="ok">10.9%</td></tr>
+<tr class="sep"><td><em>Uninformative reference</em></td><td><em>0.250</em></td><td><em>0.839</em></td><td><em>0.190</em></td><td></td><td></td></tr>
+</tbody>
+<caption>Averaged over the 200 variants. Red ADODL: below the constant predictor.</caption>
+</table></div>
+<div class="prose">
+<ul>
+<li>Every model beats the reference in DCHR, but in <strong>ADODL two models fall below</strong> a constant prediction of 19 points and two are level with it.</li>
+<li>With the baseline prompt alone, DCHR differs from the all-variant average by about 0.12 in two models, in opposite directions. A single-prompt ranking is fragile.</li>
+<li><strong>No clear association</strong> between stability and accuracy was detected across the eight models or across the 160 persona–model pairs. With eight models the intervals are wide, so this does not show that the two are unrelated.</li>
+</ul>
+<h3>Underestimation and items scored 0</h3>
+<p>The three most stable models (Qwen-3.5 27B, Gemma-3 12B and 27B) underestimate by 8–9 points and leave about 13–14 of the 21 items at 0. Removing the instruction to assign 0 to ambiguous evidence barely changes this:</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Model</th><th>Bias, with rule</th><th>Bias, without rule</th><th>Items at 0 (with / without)</th></tr></thead>
+<tbody>
+<tr><td>Gemma-3 12B</td><td>−8.6</td><td>−7.5</td><td>13.6 / 13.0</td></tr>
+<tr><td>Gemma-3 27B</td><td>−8.1</td><td>−7.5</td><td>13.0 / 12.5</td></tr>
+<tr><td>Qwen-3.5 27B</td><td>−9.0</td><td>−8.6</td><td>13.8 / 13.5</td></tr>
+<tr class="sep"><td>Llama-3 1B</td><td>−3.1</td><td>+3.5</td><td>10.0 / 6.6</td></tr>
+</tbody>
+<caption>In the three most biased models the rule accounts for only 5–13% of the offset.</caption>
+</table></div>
+<div class="prose"><p>The underestimation is larger in shorter transcripts (each extra exchange is associated with 1.4 points less underestimation), consistent with evidence missing from short conversations.</p></div>
+<div class="take"><strong>RQ3 in short</strong>No clear association between stability and accuracy was detected. The most stable models are reproducibly wrong by a similar offset, and the zero rule does not explain it.</div>
+</section>
+
+<section id="rq4">
+<h2><span class="rq">RQ4</span>Does averaging prompts help?</h2>
+<div class="prose"><p>We average the totals of n randomly drawn variants and map the mean to a category. <strong>Agreement</strong> is the share of personas that receive the same category from two disjoint sets of n variants; n<sub>0.9</sub> is the smallest n with agreement ≥ 0.90.</p></div>
+<figure><img src="figs/rq4_averaging_all.png" alt="Agreement, DCHR, ADODL and ASHR as a function of the number of averaged variants" loading="lazy"><figcaption>(a) Agreement rises with n. (b–d) Accuracy barely moves.</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>Model</th><th>Agreement n=1</th><th>n=10</th><th>n<sub>0.9</sub>, prompts</th><th>n<sub>0.9</sub>, fixed prompt</th><th>Same category</th></tr></thead>
+<tbody>
+<tr><td>Gemma-3 1B</td><td>0.65</td><td>0.86</td><td>40</td><td>1</td><td>70%</td></tr>
+<tr><td>Gemma-3 12B</td><td>0.80</td><td>0.97</td><td>5</td><td>1</td><td>85%</td></tr>
+<tr><td>Gemma-3 27B</td><td>0.77</td><td>0.93</td><td>10</td><td>1</td><td>80%</td></tr>
+<tr class="sep"><td>Llama-3 1B</td><td>0.33</td><td>0.58</td><td class="bad">—</td><td>—</td><td>65%</td></tr>
+<tr><td>Llama-3 8B</td><td>0.67</td><td>0.85</td><td>40</td><td>5</td><td>85%</td></tr>
+<tr class="sep"><td>Qwen-3.5 2B</td><td>0.59</td><td>0.85</td><td>20</td><td>10</td><td>75%</td></tr>
+<tr><td>Qwen-3.5 9B</td><td>0.77</td><td>0.91</td><td>10</td><td>2</td><td>100%</td></tr>
+<tr><td>Qwen-3.5 27B</td><td>0.84</td><td>0.95</td><td>3</td><td>2</td><td>100%</td></tr>
+</tbody>
+<caption>“Fixed prompt”: sets of three completions of the baseline prompt at equal cost. “Same category”: share of personas whose fixed-prompt mean falls in the category of the mean over the 200 variants.</caption>
+</table></div>
+<div class="prose"><ul>
+<li><strong>Stability:</strong> 3–10 variants suffice for the four most stable models; others need 20–40 (120 model calls per persona), and Llama-3 1B never reaches 0.90.</li>
+<li><strong>Out of sample:</strong> on 40 new variants, agreement matches the simulated value.</li>
+<li><strong>Accuracy:</strong> barely changes (ADODL within 0.013 except Llama-3 1B), and the bias does not change with n.</li>
+<li><strong>Fixed prompt:</strong> repeating one prompt is reproducible at a lower cost, but around its own category, which in six models differs from the all-variant category for up to a third of the personas. It gives repeatability, not robustness to the prompt.</li>
+</ul></div>
+<div class="take"><strong>RQ4 in short</strong>Averaging randomized prompts makes the category reproducible without tying it to one prompt, but it does not correct the offset from the gold scores. Reproducibility and accuracy are separate objectives.</div>
+</section>
+
+<section id="takeaways" class="prose">
+<h2>Takeaways</h2>
+<p>A BDI-II scorer evaluated with one prompt says little about how it behaves under another equally valid one. We suggest three practices:</p>
+<ol class="final">
+<li><strong>Report stability alongside accuracy:</strong> the flip rate (or agreement) across equivalent prompts together with a score-level measure such as the ICC.</li>
+<li><strong>Randomize and average prompts</strong> when the result should not depend on the prompt chosen: 3–10 variants for the most stable models, up to 40 for others.</li>
+<li><strong>Calibrate the scorer's level</strong> against gold scores, since averaging leaves the bias untouched.</li>
+</ol>
+<p>Deterministic decoding is not a remedy: it removes the sampling noise but leaves the dependence on the prompt.</p>
+</section>
+
+<section id="limitations" class="prose">
+<h2>Limitations</h2>
+<ul>
+<li>20 synthetic personas: results may not generalize to real patients, and the tests have little power for moderate associations.</li>
+<li>The second set of transcripts changes the conversations, not the personas.</li>
+<li>Eight open-source models of 1–27B parameters; size is confounded with family.</li>
+<li>Non-thinking mode and temperatures up to 0.7 only.</li>
+<li>One generic rubric shared by all items; item-specific BDI-II descriptors and paraphrased instructions were not tested.</li>
+<li>Nine first names are a narrow probe of identity framing, not an audit of demographic bias.</li>
+</ul>
+</section>
+
+<section id="glossary">
+<h2>Glossary</h2>
+<dl>
+<dt>Variant</dt><dd>One of the 200 combinations of descriptor order, symptom order and name.</dd>
+<dt>Completion</dt><dd>One model response to a prompt. Each variant has three; their per-item median is used.</dd>
+<dt>Flip rate φ</dt><dd>Share of variants outside the modal category of a persona.</dd>
+<dt>Within/between</dt><dd>Disagreement of the same prompt divided by that of different prompts. ≈1 sampling, ≈0 prompt.</dd>
+<dt>Greedy</dt><dd>Temperature 0: always the most likely token, no sampling.</dd>
+<dt>DCHR / ADODL / ASHR</dt><dd>Category hit rate / closeness of the total / key-symptom hit rate (official eRisk metrics).</dd>
+<dt>n<sub>0.9</sub></dt><dd>Variants to average so that two independent sets agree for 90% of personas.</dd>
+</dl>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>Code and per-variant scores: <a href="https://github.com/ammarmol/prompt-sensitivity-bdi">github.com/ammarmol/prompt-sensitivity-bdi</a>. Control experiments: <a href="https://doi.org/10.5281/zenodo.24715228">doi.org/10.5281/zenodo.24715228</a>. The eRisk gold profiles are distributed by the eRisk 2026 organizers.</p>
+</div></footer>
+
+</body>
+</html>
