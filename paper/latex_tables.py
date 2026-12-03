@@ -170,7 +170,11 @@ plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "
                      "ytick.labelsize": 7, "legend.fontsize": 7, "legend.title_fontsize": 7.5,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.7,
                      "xtick.major.width": 0.7, "ytick.major.width": 0.7, "lines.linewidth": 1.2,
-                     "figure.dpi": 150})
+                     "figure.dpi": 150, "font.family": "sans-serif",
+                     "font.sans-serif": ["Nimbus Sans", "Helvetica", "Arial", "Liberation Sans", "DejaVu Sans"],
+                     "mathtext.fontset": "custom", "mathtext.rm": "sans", "mathtext.it": "sans:italic",
+                     "mathtext.bf": "sans:bold", "legend.handletextpad": 0.4, "legend.columnspacing": 1.2,
+                     "pdf.fonttype": 42})
 CMAP_FLIP = "Reds"        # sequential: flip rate
 CMAP_DELTA = "RdBu_r"     # diverging: signed differences
 
@@ -289,6 +293,16 @@ def save_figure(fig, path, tight=True):
         fig.tight_layout()
     fig.savefig(path, bbox_inches="tight", dpi=600)  # PNG for the journal, 600 dpi for text and lines
     plt.close(fig)
+
+
+def cell_grid(ax, n_rows, n_cols, color="white", lw=0.6):
+    """Thin separators between heatmap cells."""
+    for i in range(1, n_rows):
+        ax.axhline(i - 0.5, color=color, linewidth=lw)
+    for j in range(1, n_cols):
+        ax.axvline(j - 0.5, color=color, linewidth=lw)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
 
 
 # Tables: main text
@@ -677,7 +691,7 @@ def fig_score_distribution(df, path):
         ax.axhline(cut, color="0.55", linewidth=0.6, linestyle="--", zorder=1)
     ax.axvline(0.75, color="0.7", linewidth=0.8, linestyle=":", zorder=1)
     boxes = ax.bxp(stats, positions=positions, showfliers=True, patch_artist=True, zorder=3, widths=0.55,
-                   flierprops=dict(marker="o", markersize=3, markerfacecolor="none", markeredgecolor="0.35", alpha=0.6),
+                   flierprops=dict(marker="o", markersize=2.2, markerfacecolor="none", markeredgecolor="0.45", markeredgewidth=0.5, alpha=0.5),
                    medianprops=dict(color="black", linewidth=1.4), whiskerprops=dict(color="0.3", linewidth=1.0),
                    capprops=dict(color="0.3", linewidth=1.0), boxprops=dict(linewidth=1.0, edgecolor="0.25"))
     for patch, color in zip(boxes["boxes"], colors):
@@ -720,7 +734,7 @@ def fig_flip_distance(df, cross, path):
         ax.grid(color="0.9", linewidth=0.6, zorder=0)
         for (fam, tier), g in pairs.groupby(["family", "tier"]):
             ax.scatter(g[col], g["flip"] * 100, s=16, marker=markers.get(tier, "o"),
-                       color=FAMILY_COLORS[fam], alpha=0.75, edgecolor="none", zorder=3)
+                       color=FAMILY_COLORS[fam], alpha=0.8, edgecolor="white", linewidth=0.3, zorder=3)
         ax.set_xlabel(xlabel)
         if rho:
             ax.set_title(rf"Spearman $\rho={rho['rho']:.2f}$", loc="right", fontsize=7)
@@ -746,7 +760,7 @@ def fig_factor_variance(df, path):
         ci = np.array([sub(r["vc"], "factor_variance_ci", f) or [np.nan, np.nan] for _, r in df.iterrows()])
         err = np.vstack([np.clip(est - ci[:, 0], 0, None), np.clip(ci[:, 1] - est, 0, None)])
         ax.bar(x + (i - 1) * width, est, width, yerr=err, label=FACTOR_LABELS[f], color=FACTOR_COLORS[f],
-               edgecolor="white", linewidth=0.5, error_kw=dict(lw=0.7, capsize=1.5), zorder=3)
+               edgecolor="none", error_kw=dict(lw=0.6, capsize=1.2, ecolor="0.25"), zorder=3)
     ax.set_xticks(x)
     ax.set_xticklabels([model_label(r, "\n") for _, r in df.iterrows()])
     ax.set_ylabel(r"Factor variance (points$^2$)")
@@ -775,8 +789,9 @@ def fig_persona_instability(df, path, threshold=50.0):
         return "white" if 0.299 * red + 0.587 * green + 0.114 * blue < 0.45 else "black"
 
     annotate_cells(ax, flip, "{:.1f}", text_color, fontsize=5.5)
+    cell_grid(ax, n_m, n_p)
     for i, j in zip(*np.where(flip > threshold)):
-        ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor="black", linewidth=1.0))
+        ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor="black", linewidth=0.9, zorder=4))
     bounds = [0] + [j for j in range(1, n_p) if gold_cat[j] != gold_cat[j - 1]] + [n_p]
     for j in bounds[1:-1]:
         ax.axvline(j - 0.5, color="black", linewidth=1.2)
@@ -834,6 +849,7 @@ def fig_app_symptom_delta(df, path):
     ax.tick_params(length=0)
     annotate_cells(ax, np.where(np.abs(matrix) < 0.005, 0.0, matrix), "{:.2f}",
                    lambda v: "white" if abs(v) > 0.6 * vmax else "black", fontsize=5)
+    cell_grid(ax, *matrix.shape)
     # Same sign convention as the descriptor effect in Table 2 (V2 - V1).
     cb = fig.colorbar(image, ax=ax, fraction=0.03, pad=0.02)
     cb.set_label(r"Mean $\Delta$ ($V_2 - V_1$)", fontsize=7)
