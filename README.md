@@ -62,5 +62,3 @@ python experiments/fixed_prompt_control.py     # fixed prompt at equal budget
 python experiments/new_variants_check.py       # agreement on new variants
 python paper/latex_tables.py --outdir paper_assets   # tables and figures of the paper
 ```
-
-Two corrections were made to the released code. The per-symptom median of a variant with two valid completions is now rounded half up, as stated in the paper (`evaluate.py`); `experiments/recompute_half_up.py` applied this rule to the stored completions without generating new outputs. `compute_metrics.py` no longer stops at start-up because of a missing module docstring.

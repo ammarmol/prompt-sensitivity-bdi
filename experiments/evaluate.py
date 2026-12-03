@@ -62,7 +62,7 @@ class Condition:
 
 def iter_conditions(corpus_names: list[str], design: dict | None = None):
     """
-    Default design (submitted paper): 2 descriptor orders x 10 name levels x 10 symptom orders.
+    Default design (paper): 2 descriptor orders x 10 name levels x 10 symptom orders.
       - name_id 0   : Anonymous (target_name = None -> "patient")
       - name_id 1..9: names of the first 9 personas of the eRisk corpus
       - order_id 0  : canonical order; order_id > 0: shuffle seeded with order_id

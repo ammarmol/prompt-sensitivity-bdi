@@ -303,7 +303,7 @@ def descriptive_dispersion(df_model: pd.DataFrame, supplementary: bool = False) 
     sd = per_persona.std()
     mean_score = df_model["predicted_bdi_total"].mean()
     out = {"mean_bdi": float(mean_score), "mean_sd": float(sd.mean())}
-    if supplementary:  # Range and CV are no longer reported in the paper
+    if supplementary:  # Range and CV are not reported in the paper
         out["mean_range"] = float(per_persona.apply(lambda x: x.max() - x.min()).mean())
         out["cv"] = float(sd.mean() / mean_score) if mean_score != 0 else None
     return out
