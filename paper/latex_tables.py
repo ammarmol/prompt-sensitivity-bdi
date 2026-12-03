@@ -8,7 +8,7 @@ import matplotlib.cbook as cbook
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.colors import TwoSlopeNorm
+from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 from matplotlib.ticker import ScalarFormatter
@@ -17,7 +17,7 @@ from matplotlib.ticker import ScalarFormatter
 
 N_VARIANTS = 200
 FAMILY_ORDER = ["Gemma-3", "Llama-3", "Qwen-3.5"]
-FAMILY_COLORS = {"Gemma-3": "#1f4e8c", "Llama-3": "#c0622a", "Qwen-3.5": "#2e8b57"}
+FAMILY_COLORS = {"Gemma-3": "#2f6fd6", "Llama-3": "#d1495b", "Qwen-3.5": "#12a38a"}
 TIER_LINESTYLES = {"Small": ":", "Medium": "--", "Large": "-"}
 
 BDI_SYMPTOMS = [
@@ -44,7 +44,8 @@ FACTORS = ("descriptor_order", "symptom_order", "patient_name")
 FACTOR_LABELS = {"descriptor_order": "Descriptor order", "symptom_order": "Symptom order",
                  "patient_name": "Patient name"}
 # Purple and grey, so that factor colours are not confused with the family colours
-FACTOR_COLORS = {"descriptor_order": "#a99bd1", "symptom_order": "#4b3a8c", "patient_name": "0.72"}
+PERTURBATION_ORANGE = "#f26b1d"
+FACTOR_COLORS = {"descriptor_order": "#fdb874", "symptom_order": PERTURBATION_ORANGE, "patient_name": "0.72"}
 ERISK_METRICS = ["dchr", "adodl", "ashr"]
 
 
@@ -175,8 +176,10 @@ plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "
                      "mathtext.fontset": "custom", "mathtext.rm": "sans", "mathtext.it": "sans:italic",
                      "mathtext.bf": "sans:bold", "legend.handletextpad": 0.4, "legend.columnspacing": 1.2,
                      "pdf.fonttype": 42})
-CMAP_FLIP = "Reds"        # sequential: flip rate
-CMAP_DELTA = "RdBu_r"     # diverging: signed differences
+# Palette. Model families: blue, raspberry, teal. Prompt perturbations and the instability they cause:
+# orange (factor bars, flip-rate heatmap); grey is neutral (gold, patient name, severity bands).
+CMAP_FLIP = LinearSegmentedColormap.from_list("flip", ["#ffffff", "#fee6cc", "#fdb874", "#f26b1d", "#a63603"])
+CMAP_DELTA = LinearSegmentedColormap.from_list("delta", ["#1d4f9c", "#8fb8ea", "#ffffff", "#fdb874", "#a63603"])
 
 
 # Loading
