@@ -100,8 +100,10 @@ CAPTIONS = {
               r"disagreement of the median scores used in Table~\ref{tab:dispersion}, on the same prompts. Variance "
               r"shares are a percentage of the total variance of the completion totals. \textit{Serving stack} gives the "
               r"category disagreement between two greedy runs of the same prompt (the larger of batch size 1 vs.\ batch "
-              r"size 1 and batch size 1 vs.\ batched, on 20 variants $\times$ 20 personas) and the ratio after "
-              r"subtracting it from the within-prompt disagreement, an approximate lower bound."),
+              r"size 1 and batch size 1 vs.\ batched, on 20 variants $\times$ 20 personas). \textit{Adj.\ ratio} subtracts it "
+               r"from the within-prompt disagreement before dividing by the between disagreement. It is a heuristic "
+               r"point estimate, not a bound, because the control ran under greedy decoding on 20 of the variants. "
+               r"Brackets give 95\% persona-bootstrap percentile intervals."),
     "decoding": (r"Decoding control. All 200 variants were rescored under greedy decoding (one completion per "
                  r"prompt) and at temperatures 0.2 and 0.5 (three completions, seed 0); 0.7 is the main run. Flip rate "
                  r"as in Table~\ref{tab:dispersion}, on the median of the completions (the single completion under "
@@ -130,7 +132,9 @@ CAPTIONS = {
                  r"corpus (Run 1). Flip rate as in Table~\ref{tab:dispersion}; variance attributable to each factor "
                  r"(points$^2$) as in Table~\ref{tab:rq1_factors}; ratio as in Table~\ref{tab:noise}; bias as in "
                  r"Table~\ref{tab:erisk_metrics}. Invalid variants are imputed as in Table~\ref{tab:rq1_factors} "
-                 r"(4.4\% in Llama-3 1B, 1.4\% in Gemma-3 1B, at most 0.6\% in the other models)."),
+                 r"(4.4\% in Llama-3 1B, 1.4\% in Gemma-3 1B, at most 0.6\% in the other models). Brackets give 95\% "
+                  r"persona-bootstrap percentile intervals; \textit{R2/R1} is the symptom-order variance of Run 2 divided "
+                  r"by that of Run 1, with the same personas resampled in both runs."),
     "zero_coverage": (r"Items scored 0, averaged over all 200 variants. Bias: mean predicted minus gold total "
                       r"(points). Items at 0: of the 21. Key symptoms at 0: share of the four gold key symptoms "
                       r"scored 0. Gold total unreachable: share of variants whose items not scored 0 could not "
@@ -357,7 +361,7 @@ def serving_disagreement(serving, model):
     return max(r["rep1_vs_rep2"]["category_disagreement"], r["batch1_vs_batched"]["category_disagreement"])
 
 
-def table_rq1_noise(df, path, serving=None):
+def table_rq1_noise(df, path, serving=None, checks=None):
     def cells(r):
         n = r["noise"]
         if not n:
@@ -367,15 +371,14 @@ def table_rq1_noise(df, path, serving=None):
                fmt(n["reproducible_fraction"], 2), pct(n.get("between_pair_disagreement_median")), pct(s["persona"], 0), pct(s["perturbation"], 0),
                pct(s["sampling"], 0)]
         if serving:
-            sv = serving_disagreement(serving, r["model"])
-            lb = None if sv is None else max(0.0, n["within_pair_disagreement"] - sv) / n["between_pair_disagreement_single"]
-            row += [pct(sv), fmt(lb, 2)]
+            adj = sub(checks, "adjusted_ratio", r["model"], "adjusted_ratio") or {}
+            row += [pct(serving_disagreement(serving, r["model"])), fmt_ci(adj.get("est"), adj.get("ci"))]
         return row
 
     if serving:
         header = [r" & & \multicolumn{3}{c}{Disagreement, single completions} & Median & \multicolumn{3}{c}{Variance share} & \multicolumn{2}{c}{Serving stack} \\",
                   r"\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}",
-                  r"Model & Size & Within & Between & Ratio & Between & Persona & Perturbation & Sampling & Disagr. & Ratio \\"]
+                  r"Model & Size & Within & Between & Ratio & Between & Persona & Perturbation & Sampling & Disagr. & Adj.\ ratio \\"]
         write_table(path, CAPTIONS["noise"], "tab:noise", "ll" + "r" * 9, header, model_rows(df, cells))
         return
     header = [r" & & \multicolumn{3}{c}{Disagreement, single completions} & Median & \multicolumn{3}{c}{Variance share} \\",
@@ -494,7 +497,7 @@ def table_app_dispersion_extra(df, path):
                 model_rows(df, cells))
 
 
-def table_app_external(df, ext, path):
+def table_app_external(df, ext, path, checks=None):
     """Main results on the transcripts of a second elicitation strategy."""
     def cells(r):
         m = r["model"]
@@ -503,16 +506,20 @@ def table_app_external(df, ext, path):
         e = ext[m]
         fv = sub(e, "variance_components", "factor_variance") or {}
         ratio = lambda d: sub(d, "sampling_noise", "reproducible_fraction")  # noqa: E731
-        return [pct(r["flip_rate"]).replace(r"\%", ""), pct(e["category_flip_rate"]).replace(r"\%", ""),
+        flip = lambda s: fmt_ci(100 * s["category_flip_rate"], [100 * v for v in s["stability_ci"]["mean_flip_ci"]], 1)  # noqa: E731
+        so = sub(checks, "symptom_variance_run2_over_run1", m, "ratio") or {}
+        return [flip({"category_flip_rate": r["flip_rate"], "stability_ci": r["stab_ci"]}), flip(e),
                 fmt(fv.get("symptom_order"), 2), fmt(fv.get("descriptor_order"), 2), fmt(fv.get("patient_name"), 2),
+                fmt_ci(so.get("est"), so.get("ci")),
                 fmt(r["noise"]["reproducible_fraction"] if r["noise"] else None, 2), fmt(ratio(e), 2),
                 f"{sub(r['erisk_all'], 'bias'):+.1f}", f"{sub(e, 'erisk_metrics', 'all_conditions', 'bias'):+.1f}"]
 
-    header = [r" & & \multicolumn{2}{c}{Flip rate (\%)} & \multicolumn{3}{c}{Variance, Run 2} & "
+    header = [r" & & \multicolumn{2}{c}{Flip rate (\%)} & \multicolumn{3}{c}{Variance, Run 2} & Symptom & "
               r"\multicolumn{2}{c}{Ratio} & \multicolumn{2}{c}{Bias} \\",
-              r"\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}",
-              r"Model & Size & Run 1 & Run 2 & Symptom & Descriptor & Name & Run 1 & Run 2 & Run 1 & Run 2 \\"]
-    write_table(path, CAPTIONS["external"], "tab:app_external", "ll" + "r" * 9, header, model_rows(df, cells))
+              r"\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}",
+              r"Model & Size & Run 1 & Run 2 & Symptom & Descriptor & Name & R2/R1 & Run 1 & Run 2 & Run 1 & Run 2 \\"]
+    write_table(path, CAPTIONS["external"], "tab:app_external", "ll" + "r" * 10, header, model_rows(df, cells),
+                wide=True)
 
 
 def table_app_zero_coverage(df, path):
@@ -899,12 +906,14 @@ def main():
     ext = json.loads(ext_path.read_text(encoding="utf-8")) if ext_path.exists() else None
     serving_path = dec_dir / "serving_stack.json"
     serving = json.loads(serving_path.read_text(encoding="utf-8")) if serving_path.exists() else None
+    checks_path = dec_dir / "interval_checks.json"
+    checks = json.loads(checks_path.read_text(encoding="utf-8")) if checks_path.exists() else None
 
     jobs = [ 
         # Main text: tables
         ("overview_dispersion", table_overview_dispersion, (df, tables / "overview_dispersion.tex")),
         ("rq1_factor_variance", table_rq1_factor_variance, (df, tables / "rq1_factor_variance.tex")),
-        ("rq1_noise_floor", table_rq1_noise, (df, tables / "rq1_noise_floor.tex", serving)),
+        ("rq1_noise_floor", table_rq1_noise, (df, tables / "rq1_noise_floor.tex", serving, checks)),
         ("rq1_decoding", table_decoding, (df, decoding, tables / "rq1_decoding.tex")),
         ("rq3_erisk_metrics", table_erisk_metrics, (df, cross, tables / "rq3_erisk_metrics.tex")),
         ("rq3_consistency_accuracy", table_rq3_consistency_accuracy,
@@ -925,7 +934,7 @@ def main():
         ("app_valid_strata", table_app_valid_strata, (df, tables / "app_valid_strata.tex")),
         ("app_dispersion_extra", table_app_dispersion_extra, (df, tables / "app_dispersion_extra.tex")),
         ("app_zero_coverage", table_app_zero_coverage, (df, tables / "app_zero_coverage.tex")),
-        ("app_external", table_app_external, (df, ext, tables / "app_external.tex")),
+        ("app_external", table_app_external, (df, ext, tables / "app_external.tex", checks)),
         ("rq2_tiers", table_rq2_tiers, (df, tables / "rq2_tiers.tex")),
         ("rq4_new_variants", table_new_variants, (df, new, tables / "rq4_new_variants.tex")),
         ("app_symptom_descriptor_delta", fig_app_symptom_delta,

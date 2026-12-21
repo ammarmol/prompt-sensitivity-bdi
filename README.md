@@ -60,5 +60,6 @@ python experiments/serving_stack.py            # serving-stack control
 python experiments/zero_rule_ablation.py       # paired change of the bias without the rule
 python experiments/fixed_prompt_control.py     # fixed prompt at equal budget
 python experiments/new_variants_check.py       # agreement on new variants
+python experiments/interval_checks.py          # persona-bootstrap intervals and nested-model test
 python paper/latex_tables.py --outdir paper_assets   # tables and figures of the paper
 ```
