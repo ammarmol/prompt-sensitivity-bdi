@@ -155,7 +155,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 <main class="wrap">
 <section id="overview">
 <h2>Overview</h2>
-<div class="abstract prose"><p>LLM-based scorers of the Beck Depression Inventory-II (BDI-II) are typically evaluated with a single prompt, yet the order of rating descriptors, the order of symptoms or the name given to the patient carry no clinical meaning. We measure how much these choices, and stochastic decoding, change the severity category. Using 20 fixed eRisk 2026 conversational transcripts, eight open-source models (1–27B parameters) and 200 prompt variants per persona (32,000 scored instances), we find that clinically irrelevant changes alter the category in every model (on average, 10.9–56.9% of the variants fall outside the most frequent category). In these transcripts and in a second set of conversations with the same personas, symptom order has the largest effect, patient name is negligible, and the effect of descriptor order changes sign across models. At temperature 0.7, resampling the same prompt reproduces most of the disagreement in Llama-3 and Qwen-3.5 but little of it in Gemma-3. Under greedy decoding, however, the share of variants that change category stays similar in seven of the eight models, so the prompt effect remains in all three families. Stability improves mainly from the Small to the Medium model of each family. No clear association between stability and accuracy was detected across the eight models, and the most stable models share a large underestimation. Averaging randomized prompts makes the category reproducible without tying it to one prompt, but cannot correct this systematic offset.</p></div>
+<div class="abstract prose"><p>LLM-based scorers of the Beck Depression Inventory-II (BDI-II) are typically evaluated with a single prompt, yet the order of rating descriptors, the order of symptoms or the name given to the patient carry no clinical meaning. We measure how much these choices, and stochastic decoding, change the severity category. Using 20 fixed eRisk 2026 conversational transcripts, eight open-source models (1–27B parameters) and 200 prompt variants per persona (32,000 scored instances), we find that clinically irrelevant changes alter the category in every model (on average, 10.9–56.9% of the variants fall outside the most frequent category). In these transcripts and in a second set of conversations with the same personas, symptom order has the largest effect, patient name is negligible, and the effect of descriptor order changes sign across models. At temperature 0.7, resampling the same prompt reproduces most of the disagreement in Llama-3 and Qwen-3.5 but little of it in Gemma-3. Under greedy decoding, however, the share of variants that change category stays similar in seven of the eight models, so the prompt effect remains in all three families. Stability improves mainly from the Small to the Medium model of each family. No clear association between stability and accuracy was detected across the eight models, and the most stable models share a large underestimation. Averaging randomized prompts makes the category reproducible without tying it to one prompt, but cannot correct this underestimation.</p></div>
 
 <div class="findings">
   <div class="finding"><div class="big">8 / 8</div><p>models change the severity category under clinically irrelevant prompt changes</p></div>
@@ -216,7 +216,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 <ul>
 <li><strong>Decoding:</strong> all 200 variants rescored under greedy decoding and at temperatures 0.2 and 0.5.</li>
 <li><strong>Serving stack:</strong> 20 variants run twice under greedy decoding with batch size 1.</li>
-<li><strong>Zero rule:</strong> all variants rescored without the instruction “if evidence is ambiguous or insufficient, assign 0”.</li>
+<li><strong>Zero rule:</strong> all variants rescored without the instruction “if evidence is ambiguous or insufficient, assign 0”. The requirement of explicit evidence and the rubric level “0 = not mentioned” are kept.</li>
 <li><strong>Fixed prompt:</strong> the baseline prompt sampled 120 times (40 sets of three), to compare with averaging different prompts at equal cost.</li>
 <li><strong>New variants:</strong> 40 variants outside the 200 (new symptom orders and names), to test averaging out of sample.</li>
 <li><strong>Second set of transcripts</strong>, described above.</li>
@@ -273,9 +273,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 </div>
 
 <h3>Concentration in some personas and dependence on the cut-offs</h3>
-<div class="prose"><p>The instability is concentrated in some personas, and the same personas tend to be unstable across models. Much of this follows from where a persona's score falls relative to the cut-offs. Distance to the nearest cut-off and the SD together explain 82% of the variance of the flip rate over the 160 persona–model pairs (ρ = −0.68 with distance alone). Transcript length adds nothing.</p></div>
+<div class="prose"><p>The instability is concentrated in some personas, and the same personas tend to be unstable across models. Much of this follows from where a persona's score falls relative to the cut-offs. Distance to the nearest cut-off and the SD together explain 82% of the variance of the flip rate over the 160 persona–model pairs (ρ = −0.68 with distance alone). No clear association with transcript length was detected, and adding it to the model raises R² by only 0.003.</p></div>
 <figure><img src="figs/rq1_persona_instability.png" alt="Heatmap of flip rate per persona and model" loading="lazy"><figcaption>Flip rate per persona (columns, ordered by gold BDI-II) and model (rows).</figcaption></figure>
-<figure><img src="figs/rq1_flip_distance.png" alt="Flip rate against distance to the nearest cut-off and transcript length" loading="lazy"><figcaption>(a) The closer the mean score to a cut-off, the higher the flip rate. (b) Transcript length shows no relation.</figcaption></figure>
+<figure><img src="figs/rq1_flip_distance.png" alt="Flip rate against distance to the nearest cut-off and transcript length" loading="lazy"><figcaption>(a) The closer the mean score to a cut-off, the higher the flip rate. (b) No clear association with transcript length.</figcaption></figure>
 
 <h3>Which factor</h3>
 <div class="tbl"><table>
@@ -301,7 +301,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 
 <h3>Prompt or decoding</h3>
 <div class="tbl"><table>
-<thead><tr><th>Model</th><th>Same prompt</th><th>Different variants</th><th>Ratio</th><th>Ratio, serving noise removed</th></tr></thead>
+<thead><tr><th>Model</th><th>Same prompt</th><th>Different variants</th><th>Ratio</th><th>Ratio, serving noise subtracted*</th></tr></thead>
 <tbody>
 <tr><td>Gemma-3 1B</td><td>7.4%</td><td>35.9%</td><td class="ok">0.21</td><td>0.09</td></tr>
 <tr><td>Gemma-3 12B</td><td>8.6%</td><td>21.9%</td><td class="ok">0.39</td><td>0.30</td></tr>
@@ -312,7 +312,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 <tr><td>Qwen-3.5 9B</td><td>30.1%</td><td>31.9%</td><td class="bad">0.94</td><td>0.89</td></tr>
 <tr><td>Qwen-3.5 27B</td><td>21.2%</td><td>22.6%</td><td class="bad">0.94</td><td>0.87</td></tr>
 </tbody>
-<caption>Probability that two single completions fall in different categories at temperature 0.7.</caption>
+<caption>Probability that two single completions fall in different categories at temperature 0.7. *Heuristic point estimate, not a bound, because the serving-stack control ran under greedy decoding on 20 of the variants.</caption>
 </table></div>
 <div class="prose">
 <p>At temperature 0.7, repeating the same prompt rarely changes the category in Gemma-3, while in Llama-3 and Qwen-3.5 it produces almost as much disagreement as changing the prompt. Taking the median of three completions attenuates this sampling noise without removing it. Does that mean the prompt does not matter for Llama-3 and Qwen-3.5? Greedy decoding says otherwise.</p>
@@ -332,8 +332,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 <caption>Flip rate (%) and variance attributable to symptom order (points²) under greedy decoding and at temperature 0.7.</caption>
 </table></div>
 <div class="prose">
-<p>Without sampling noise the flip rate hardly changes, and in Llama-3 8B and Qwen-3.5 the symptom-order variance is 2.1–4.5 times larger. Sampling noise at 0.7 <strong>masked</strong> the prompt effect rather than replacing it. Only Llama-3 1B becomes more stable, while also scoring much lower. Greedy decoding is not fully deterministic either: two identical greedy runs disagree on at most 5.5% of the prompts, far less than the 11.9–47.1% between variants.</p>
-<p>The <strong>second set of transcripts</strong> reproduces the pattern: symptom order is again the largest factor, the name stays negligible, the family difference in the ratio holds, flip-rate intervals overlap with the main corpus and the bias keeps its sign.</p>
+<p>Without sampling noise the flip rate hardly changes, and in Llama-3 8B and Qwen-3.5 the symptom-order variance is 2.1–4.5 times larger (part of this may come from scoring one completion instead of the median of three). Sampling noise at 0.7 <strong>masked</strong> the prompt effect rather than replacing it. Only Llama-3 1B becomes more stable, while also scoring much lower. Greedy decoding is not fully deterministic either: two identical greedy runs disagree on at most 5.5% of the prompts, far less than the 11.9–47.1% between variants.</p>
+<p>The <strong>second set of transcripts</strong> reproduces the ordering of the factors: symptom order is again the largest factor, the name stays negligible, the family difference in the ratio holds, flip-rate intervals overlap with the main corpus and the bias keeps its sign. The magnitude, however, depends on the transcripts, since symptom order weighs 2.6–4.9 times more in Llama-3 and Qwen-3.5 and not clearly more in Gemma-3.</p>
 </div>
 <div class="take"><strong>RQ1 in short</strong>Clinically irrelevant prompt changes alter the severity category in every model, mostly for personas whose score lies near a cut-off. Symptom order is the main source, patient name is negligible, and descriptor order shifts the total in a model-dependent direction. At temperature 0.7 decoding noise adds much of the disagreement in Llama-3 and Qwen-3.5, but the prompt effect remains in all three families without it.</div>
 </section>
@@ -391,10 +391,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 <tr><td>Qwen-3.5 27B</td><td>−9.0</td><td>−8.6</td><td>13.8 / 13.5</td></tr>
 <tr class="sep"><td>Llama-3 1B</td><td>−3.1</td><td>+3.5</td><td>10.0 / 6.6</td></tr>
 </tbody>
-<caption>In the three most biased models the rule accounts for only 5–13% of the offset.</caption>
+<caption>In the three most biased models, removing the rule reduces their underestimation by only 5–13%.</caption>
 </table></div>
 <div class="prose"><p>The underestimation is larger in shorter transcripts (each extra exchange is associated with 1.4 points less underestimation), consistent with evidence missing from short conversations.</p></div>
-<div class="take"><strong>RQ3 in short</strong>No clear association between stability and accuracy was detected. The most stable models are reproducibly wrong by a similar offset, and the zero rule does not explain it.</div>
+<div class="take"><strong>RQ3 in short</strong>No clear association between stability and accuracy was detected. The most stable models reproducibly underestimate the gold scores, and removing the instruction to assign 0 to ambiguous evidence reduces this only slightly.</div>
 </section>
 
 <section id="rq4">
@@ -421,7 +421,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 <li><strong>Accuracy:</strong> barely changes (ADODL within 0.013 except Llama-3 1B), and the bias does not change with n.</li>
 <li><strong>Fixed prompt:</strong> repeating one prompt is reproducible at a lower cost, but around its own category, which in six models differs from the all-variant category for up to a third of the personas. It gives repeatability, not robustness to the prompt.</li>
 </ul></div>
-<div class="take"><strong>RQ4 in short</strong>Averaging randomized prompts makes the category reproducible without tying it to one prompt, but it does not correct the offset from the gold scores. Reproducibility and accuracy are separate objectives.</div>
+<div class="take"><strong>RQ4 in short</strong>Averaging randomized prompts makes the category reproducible without tying it to one prompt, but it does not correct the underestimation of the gold scores. Reproducibility and accuracy are separate objectives.</div>
 </section>
 
 <section id="takeaways" class="prose">
@@ -456,7 +456,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padd
 <dt>Within/between</dt><dd>Disagreement of the same prompt divided by that of different prompts. ≈1 sampling, ≈0 prompt.</dd>
 <dt>Greedy</dt><dd>Temperature 0: always the most likely token, no sampling.</dd>
 <dt>DCHR / ADODL / ASHR</dt><dd>Category hit rate / closeness of the total / key-symptom hit rate (official eRisk metrics).</dd>
-<dt>n<sub>0.9</sub></dt><dd>Variants to average so that two independent sets agree for 90% of personas.</dd>
+<dt>n<sub>0.9</sub></dt><dd>Variants to average so that two disjoint sets agree for 90% of personas.</dd>
 </dl>
 </section>
 </main>
